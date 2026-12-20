@@ -8,7 +8,7 @@
     var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
     var items=slides.map(function(s,i){var h=s.querySelector('h2,h1'),k=s.querySelector('[data-k]');
       var t=clean(h?h.textContent:'')||s.getAttribute('aria-label')||('สไลด์ '+(i+1));
-      var g=k?clean(k.getAttribute('data-k')):(s.classList.contains('cover')?(i===0?'เปิด':'ปิด'):'');
+      var g=k?clean(k.getAttribute('data-k')).replace(/\s*·\s*[\d.]+\s*นาที$/,'').replace(/\s*·\s*ก่อนเริ่ม$/,'').replace(/\s*\d+\/\d+$/,''):(s.classList.contains('cover')?(i===0?'เปิด':'ปิด'):'');
       return {t:t,g:g,lab:s.classList.contains('lab'),cover:s.classList.contains('cover'),extra:/สำรอง/.test(g)}});
     var css=document.createElement('style');css.textContent=
       '.tocbtn{font:inherit;font-size:13.5px;color:#eee;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:5px 11px;cursor:pointer;white-space:nowrap}'+
