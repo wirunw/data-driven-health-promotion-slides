@@ -123,8 +123,6 @@ button{font:inherit;cursor:pointer}
 .nav button{min-width:44px;min-height:40px;border:1px solid #555;background:#2a2a2a;color:#fff;border-radius:8px;padding:0 12px}
 .nav button:focus-visible,.cp:focus-visible,.rv:focus-visible,.timer button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #pos{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
-.notes{position:fixed;left:50%;transform:translateX(-50%);bottom:60px;width:min(780px,calc(100vw - 24px));max-height:40vh;overflow:auto;background:#fffdf3;color:var(--ink);border:2px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
-.notes.on{display:block}.notes b{color:var(--red)}
 .n{display:none}
 .big1 .pbox pre{font-size:2.1cqw;line-height:1.4}
 #lab3 .pbox pre{font-size:1.3cqw;line-height:1.26}
@@ -197,7 +195,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
   <div class="agenda"><span>1 · Gemini: หน้าจอ ฟีเจอร์ Connected Apps Task</span><span>2 · Gemini Notebook: หน้าจอ Studio</span><span>3 · เลือกให้ถูกงาน</span></div>
   <img class="cbear" src="mascot.webp" alt="อ.หมี เภสัชกรหมีโบกมือทักทาย">
-  <aside class="n">(30 วินาที) สิบนาทีแรกของวันใช้แทนช่วงเปิดและตรวจการเข้าใช้เดิม คำถามแรกที่ทุกคนมีคือ "Gemini ทำอะไรได้บ้าง" หัวข้อนี้ตอบคำถามนั้นแบบแผนที่ เพื่อให้รู้ว่าเครื่องมือแต่ละชิ้นจะได้ใช้ตอนไหนของวัน เรียงเป็น 3 ส่วน ส่วนที่ 1 แอป Gemini ส่วนที่ 2 Gemini Notebook ส่วนที่ 3 ผังเลือกเครื่องมือและเส้นทางทั้งวัน ถ้าเสวนาช่วงเช้าเลยเวลา ใช้ฉบับย่อ 5 นาที คือห้องลองทำ 0 ผังเลือกเครื่องมือ และเส้นทางทั้งวัน</aside>
 </section>
 
 <!-- 2 LOGIN LAB -->
@@ -222,7 +219,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       <img class="bear" src="mascot.webp" alt="">
     </div>
   </div>
-  <aside class="n">(1.5 นาที) แทนการตรวจการเข้าใช้ในแผนเดิม ให้ทำพร้อมกันทั้งห้อง ทีมงานเดินดูว่าทุกคนผ่านข้อ 3 ส่วน Gemini Notebook จะให้เปิดตามในส่วนที่ 2 Tasks ใช้ได้เฉพาะผู้ใช้อายุ 18 ปีขึ้นไป ถ้าบางบัญชียังไม่เห็นแท็บ Task ไม่เป็นไร วันนี้ใช้แค่ตอนสาธิตในหัวข้อ H ทีมงานควรเตรียมบัญชีสำรอง 3 บัญชีตามที่ระบุในหัวข้อ D</aside>
 </section>
 
 <!-- 3 UI TOUR -->
@@ -267,7 +263,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       </div>
     </div>
   </div>
-  <aside class="n">(1 นาที) ภาพจำลอง ตำแหน่งและชื่อเมนูอาจต่างกันตามบัญชีและอุปกรณ์ ให้ผู้เรียนชี้ตามบนจอของตัวเองทีละจุด จุด 2 สำคัญที่สุดของวัน เพราะเป็นทางเข้าของการแนบไฟล์ (หัวข้อ C และ D) และเครื่องมือพิเศษอย่าง Deep Research กับ Canvas จุด 6 จะกลับมาเปิดจริงในหัวข้อ B</aside>
 </section>
 
 <!--ID:plus-->
@@ -311,7 +306,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ปุ่ม + คือประตูหลังร้าน ของดีอยู่ในนั้นหมด</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ภาพจำลอง เมนูจริงอาจเรียงหรือใช้ชื่อต่างจากนี้ บางบัญชีแยกเครื่องมือไว้ในปุ่ม Tools ข้างปุ่ม + ให้ผู้เรียนกดปุ่ม + บนจอตัวเองแล้วดูตาม ครึ่งบนคือการให้ AI อ่านของเรา ซึ่งต้องผ่านกติกาลบตัวตนในหัวข้อ B ก่อนทุกครั้ง ครึ่งล่างคือเครื่องมือสร้างงาน การดึงสมุดจาก Gemini Notebook มาใช้ในแอปอ้างตามบล็อก Google วันที่ 16 ก.ค. 2569 ที่ว่าสมุดใช้ได้ในแอป Gemini และซิงก์กัน ควรตรวจหน้าจอจริงก่อนวันงาน</aside>
 </section>
 
 <!--ID:gmap-->
@@ -336,7 +330,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ยิ่งไปทางขวา ยิ่งทำแทนเราได้มาก และยิ่งเห็นข้อมูลเรามาก</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) อ่านจากซ้ายไปขวา ป้ายเขียวบอกสิทธิ์ของบัญชีฟรี ป้ายแดงคือฟีเจอร์ที่มองเห็นข้อมูลส่วนตัวเรา ต้องรอฟังหัวข้อ B ก่อนใช้ ข้อเท็จจริง: ความจำ 32k token และการสร้างวิดีโอที่ต้องเป็นสมาชิก มาจาก 9to5Google เดือน ก.ค. 2569 · Deep Research ประมาณ 5 รายงานต่อเดือนมาจากหน้า Help ขีดจำกัดของ Gemini Apps · Task 15 งานมาจาก 9to5Google 2 ธ.ค. · Personal Intelligence เริ่มเปิดให้บัญชีฟรีตั้งแต่ มิ.ย. 2569 แต่ทยอยเปิด · Skills อาจารย์ทดสอบเองแล้ว โควตาเปลี่ยนได้ ดูของตัวเองที่ gemini.google.com/usage การแบ่ง 3 หมวดเป็นการจัดของวิทยากร</aside>
 </section>
 
 <!--ID:drcv-->
@@ -391,7 +384,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">Deep Research คือผู้ช่วยค้นห้องสมุด Canvas คือกระดาษร่างที่แก้ได้ไม่รู้จบ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ภาพจำลองทั้งสองฝั่ง ชื่อปุ่มอาจต่างจากนี้ Deep Research จะเสนอแผนการค้นให้ดูและแก้ได้ก่อนกดเริ่ม ใช้เวลาหลายนาที ได้รายงานพร้อมลิงก์ จำนวนเว็บที่อ่านขึ้นกับหัวข้อ ตัวเลข 40+ ในภาพเป็นตัวอย่าง ลิงก์ยังอาจไม่ตรงกับข้อความ จึงต้องเปิดตรวจ Canvas แยกพื้นที่แชตกับเอกสาร เลือกข้อความแล้วสั่งแก้เฉพาะจุดได้ และส่งออกเป็น Google Docs Canvas จะได้ใช้จริงในหัวข้อ G ส่วน Deep Research มีคำสั่งสำเร็จรูปท้ายชุดไว้ลองที่บ้าน</aside>
 </section>
 
 <!--ID:cui-->
@@ -442,7 +434,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">Connected Apps คือการยื่นกุญแจห้องให้ผู้ช่วย เลือกห้องให้ดี</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ภาพจำลอง ข้อเท็จจริงจากหน้า Help ของ Gemini: เปิดได้ที่ Settings &amp; help › Connected Apps ถ้าไม่เห็นให้เข้าทาง Personal Intelligence › Connected Apps แอป Google Workspace รวม Gmail, Calendar, Docs, Drive, Keep และ Tasks ไว้ด้วยกัน Gemini ใช้ข้อมูลสาธารณะจาก Search, Flights, Hotels, Maps และ YouTube ได้เอง แต่ Flights, Hotels, Maps และ YouTube ต้องเปิด Keep Activity ไว้ ซึ่งคนละสวิตช์กับการให้ใช้ฝึกโมเดลที่ปิดในหัวข้อ B แอปภายนอกต้องล็อกอินแยก Google ทยอยเพิ่มแอปภายนอกเป็นระลอกตั้งแต่ ส.ค. และ ก.ย. 2569 และเชื่อมแอปเองผ่าน MCP ได้ แอปที่เห็นต่างกันตามประเทศ ภาษา อุปกรณ์ และประเภทบัญชี บัญชีองค์กรหรือสถานศึกษาต้องให้ผู้ดูแลระบบอนุญาตก่อน</aside>
 </section>
 
 <!--ID:sec-->
@@ -472,7 +463,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">เลขาที่ดีต้องเปิดดูของจริง ไม่ใช่เดาตารางให้เรา</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) สามคำสั่งนี้กดคัดลอกไปลองได้เลย ข้อเท็จจริง: หน้า Help ของ Google ยกตัวอย่างการใช้ Connected Apps ว่าสรุปอีเมลจาก Gmail และสร้างนัดใน Google Calendar ได้ ส่วน YouTube หน้า Help ระบุว่า Gemini ใช้ข้อมูลสาธารณะจาก YouTube เพื่อค้นวิดีโอและช่วยให้เข้าใจเนื้อหาของวิดีโอได้ วางลิงก์แล้วสั่งสรุปได้ทันที ช่วงนาทีที่ AI บอกอาจคลาดเคลื่อน ให้กดดูช่วงนั้นก่อนอ้างอิง สองใบแรกต้องเชื่อม Google Workspace ก่อน และ Gemini จะเห็นข้อมูลส่วนตัวในปฏิทินและอีเมล ใบที่สองจึงติดป้ายแดงไว้ ถ้าใช้อีเมลเดียวกับที่รับรายชื่อหรือผลตรวจของผู้รับบริการ ไม่ควรเชื่อม</aside>
 </section>
 
 <!--ID:tui-->
@@ -544,7 +534,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">Chat เหมือนโทรถาม Task เหมือนฝากงานผู้ช่วยแล้วไปทำอย่างอื่น</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ภาพจำลอง ชื่อเมนูจริงอาจต่างจากนี้ ข้อเท็จจริง: Task คือ Gemini Spark ที่ Google เปิดตัวในงาน I/O เดือน พ.ค. 2569 ทำงานบนเครื่องในคลาวด์ จึงทำต่อได้แม้ปิดเครื่อง 9to5Google รายงานว่าเปิดให้ใช้ฟรีใน 190 ประเทศตั้งแต่ 2 ธ.ค. 2569 มีปุ่ม Task ข้างปุ่ม Chat ส่งแจ้งเตือนเมื่อมีความคืบหน้า งานแสดงอยู่ในประวัติร่วมกับแชตและในแท็บ Scheduled ที่หยุดพักหรือสั่งต่อได้ ทำพร้อมกันได้ 15 งาน หน้า Help ของ Google ระบุว่าบัญชีที่ไม่มี Pro หรือ Ultra ตั้งเวลาได้ 10 งาน รันได้วันละครั้งในช่วงเวลากว้าง ๆ และเวลาที่รันจริงคลาดได้ หน้า Help เดียวกันแนะนำให้เลี่ยงงานหรือตารางเวลาที่ใช้ข้อมูลอ่อนไหว เพราะ Gemini ยังทำพลาดได้ ซึ่งตรงกับกติกาในหัวข้อ B</aside>
 </section>
 
 <!--ID:tuse-->
@@ -571,7 +560,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ฝากงานได้ แต่อย่าฝากกุญแจตู้เวชระเบียนไปด้วย</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ฝั่งซ้ายคือสามกลุ่มตัวอย่างที่ 9to5Google สรุปจากประกาศของ Google ฝั่งขวาเป็นคำแนะนำของวิทยากรว่าภาคีจะยืมไปใช้อย่างไร คำสั่งสำเร็จรูป 6 แบบอยู่ท้ายชุดนี้ และท้ายหัวข้อ H หน้า Help ของ Google ระบุว่าพิมพ์ set up, get started หรือ interview me ในแท็บ Task เพื่อให้ Gemini ช่วยตั้งงานแรกแบบถามตอบ ส่วนตารางเวลาแบบเฝ้า Gmail และเฝ้าหัวข้อข่าว หน้า Help ระบุว่าสำหรับแผน Pro และ Ultra บัญชีฟรีจึงควรใช้แบบตั้งเวลาธรรมดา ถ้าเวลาตึง ให้ข้ามหน้านี้ได้ เพราะหัวข้อ B และ H พูดเรื่อง Task ซ้ำอีกครั้ง</aside>
 </section>
 
 <!-- NB UI -->
@@ -625,7 +613,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">เปิดแท็บใหม่ตามได้เลย ตู้นี้ตอบจากหนังสือที่เราวางเอง</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ให้ผู้เรียนเปิด notebook.google.com ในแท็บใหม่ระหว่างที่อธิบาย ถ้าหน้าแรกขึ้นได้ถือว่าผ่านการตรวจเข้าใช้ ภาพจำลอง ชื่อเมนูภาษาไทยอาจต่างจากนี้ Google เปลี่ยนชื่อ NotebookLM เป็น Gemini Notebook เมื่อ 16 ก.ค. 2569 ยังเป็นผลิตภัณฑ์แยกเหมือนเดิม และสร้างสมุดจากในแอป Gemini ได้ด้วย โดยสมุดซิงก์กันทั้งสองที่ จุดเด่นที่ต้องจำมีข้อเดียว คือเลขในวงกลมที่กดย้อนดูประโยคต้นฉบับได้ ภาคบ่ายหัวข้อ E จะใช้ส่วน 1 กับ 2 อย่างละเอียด Gemini Notebook เขียนและรันโค้ดในสมุดได้แล้ว แต่ตอนเปิดตัวให้เฉพาะ AI Ultra และ Workspace บางแผน บัญชีฟรียังไม่ได้</aside>
 </section>
 
 <!-- NB STUDIO -->
@@ -647,7 +634,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">วัตถุดิบเดียว ทำได้หลายเมนู แต่คนชิมต้องเป็นเรา</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ชี้แค่สามใบที่ภาคีน่าจะใช้บ่อย คือ Audio Overview, Infographic และ Mind Map แล้วบอกว่าวันนี้ในหัวข้อ E ใช้แค่แชตกับที่มา ส่วน Studio ไว้ลองเองหลังอบรม มีคำสั่งสำเร็จรูปท้ายชุด ข้อเท็จจริง: ตั้งแต่ 2 ก.ย. 2569 Gemini Notebook เปลี่ยนจากโควตารายวันแบบตายตัว เป็นโควตาตามปริมาณการประมวลผลเหมือนแอป Gemini คำถามสั้นใช้โควตาน้อย ส่วนการทำ Video Overview จากหลายแหล่งใช้มาก Google ไม่ได้บอกตัวเลขแน่นอน Cinematic Video Overview มีเฉพาะแผนเสียเงิน ตัวอย่างการใช้งานในป้ายเหลืองเป็นคำแนะนำของวิทยากร เสียงภาษาไทยใน Audio Overview ควรทดสอบก่อนวันงาน</aside>
 </section>
 
 <!-- 6 CHOOSE -->
@@ -702,7 +688,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">เครื่องมือถูกงาน เหมือนเลือกรูปแบบยาถูกโรค</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) นี่คือหน้าที่สำคัญที่สุดของหัวข้อ 0 เพราะเป็นฐานของ workflow ทั้งวัน ถามห้องว่างานของแต่ละคนอยู่ช่องไหนมากที่สุด ส่วนใหญ่จะอยู่ช่องแรกกับช่องสอง ซึ่งตรงกับภาคบ่าย หัวข้อ D และ E แถบแดงล่างคือกติกาที่ใช้กับทุกเส้นทาง จะลงรายละเอียดในหัวข้อ A และ B ผังนี้เป็นคำแนะนำของวิทยากร Deep Research ยังตอบผิดหรืออ้างลิงก์ที่ไม่ตรงได้ จึงต้องเปิดลิงก์ตรวจเสมอ</aside>
 </section>
 
 <!-- 7 JOURNEY -->
@@ -736,7 +721,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">เช้าเรียนอ่านแผนที่ บ่ายออกเดินทางจริง</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(30 วินาที) เวลาตามแผนการสอน ช่วง 15.50–16.10 เป็นการนำเสนอ 4 กลุ่ม จึงไม่มีในเส้นนี้ ชี้ว่าเช้าเป็นการวางฐาน ส่วนบ่ายใช้ฟีเจอร์จากหน้าแผนที่จริงทีละตัว ทุกช่วงใช้กรณีศึกษาเดียวกัน ข้อมูลเป็นข้อมูลสมมติทั้งหมด จึงใส่ใน Gemini ได้ จบหน้านี้แล้วเข้าหัวข้อ A ได้เลย</aside>
 </section>
 
 <!-- READY -->
@@ -753,7 +737,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ภาพที่ AI วาด ตรวจมือ ตรวจหน้า ก่อนเอาไปใช้</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(ตัวอย่างสำเร็จรูป ไม่นับเวลา) คำสั่ง Gemini Live ให้กดไอคอน Live แล้วพูดตาม ไม่ต้องพิมพ์ ทั้งสี่คำสั่งใช้ข้อมูลเขียว Deep Research บัญชีฟรีได้ราว 5 รายงานต่อเดือน อย่าให้ทั้งห้องลองพร้อมกันระหว่างคลาส ภาพที่ AI สร้างควรบอกผู้อ่านว่าเป็นภาพที่สร้างด้วย AI ยังไม่ได้ทดสอบว่าภาพมีตัวอักษรไทยได้ดีแค่ไหน จึงสั่งว่าไม่ให้มีตัวหนังสือ</aside>
 </section>
 
 <!--ID:tready-->
@@ -773,7 +756,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ทุกคำสั่งบอกครบ: ทำอะไร เมื่อไร ได้ผลแบบไหน</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(ตัวอย่างสำเร็จรูป ไม่นับเวลา) โครงของทุกคำสั่งคือ เมื่อไร ทำอะไร ส่งผลแบบไหน และถ้าไม่พบหรือไม่แน่ใจให้ทำอย่างไร บัญชีฟรีตั้งเวลาได้วันละครั้งในช่วงเวลากว้าง ๆ คำว่า "ทุกเช้า" จึงอาจรันช้ากว่าที่ตั้งใจ คำสั่งจัดกล่องอีเมลตั้งใจให้รอยืนยันก่อน ตามหลักของ Google ที่ออกแบบให้ถามก่อนทำเรื่องใหญ่ ยังไม่ได้ทดสอบว่า Task ทำ PPTX ภาษาไทยได้สวยเพียงใด</aside>
 </section>
 
 <!-- NB READY -->
@@ -801,7 +783,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ทั้งสี่แบบใช้กับรายงานภาคสนามในหัวข้อ E ได้เลย</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(ตัวอย่างสำเร็จรูป ไม่นับเวลา) ช่องปรับแต่งอยู่ก่อนกดสร้างแต่ละรายการใน Studio ใช้กับไฟล์รายงานภาคสนาม 9 ฉบับในหัวข้อ E ได้ทันที เพราะเป็นข้อมูลสมมติ ปุ่มปรับแต่งอยู่ข้างแต่ละรายการใน Studio ชื่อปุ่มอาจต่างกันตามบัญชี ยังไม่ได้ทดสอบว่า Infographic แสดงภาษาไทยได้สวยเพียงใด</aside>
 </section>
 
 <!-- 8 RECAP -->
@@ -818,7 +799,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">รู้ว่ามีอะไรในกล่องแล้ว ต่อไปมาดูว่ามันคิดอย่างไร</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(สำรอง) ใช้ปิดเมื่อมีเวลาเหลือ ถ้าเวลาตึงให้ข้ามจากหน้าเส้นทางทั้งวันไปหัวข้อ A เลย</aside>
 </section>
 
 <!-- 5 FREE VS PAID -->
@@ -851,7 +831,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">32,000 token คือกระเป๋าใบเล็ก ใส่ได้ราว 50 หน้า</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(สำรอง) ตารางอ้างอิงรวม ใช้เมื่อมีคนถามเรื่องบัญชีฟรีกับแผนเสียเงิน ข้อเท็จจริงจากหลายแหล่ง สถานะ ณ ต้น ธ.ค. 2569: ความจำ 32,000 token, วิดีโอ 5 นาที เสียง 10 นาที, การสร้างวิดีโอและการอัปโหลดไฟล์โค้ดต้องเป็นสมาชิก มาจากบทความ 9to5Google เดือน ก.ค. 2569 ที่อ้างหน้า Help · Gemini Notebook เลิกใช้ตัวเลขโควตาตายตัวตั้งแต่ 2 ก.ย. 2569 · Deep Research 5 รายงานต่อเดือนมาจากหน้า Help ขีดจำกัดของ Gemini Apps · Hydrogen ผ่าน Auto มาจาก 9to5Google 12 พ.ย. · Task 15 งานมาจาก 9to5Google 2 ธ.ค. · Skills อาจารย์ทดสอบเองแล้ว ตัวเลขเหล่านี้เปลี่ยนได้ทุกเดือน ให้เปิด gemini.google.com/usage ดูก่อนวันงาน คำว่า "ราว 50 หน้า" ใช้กับภาษาอังกฤษ ภาษาไทยจะได้น้อยกว่านี้</aside>
 </section>
 
 <!-- BACKUP PI -->
@@ -876,7 +855,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ต้องการคุยเรื่องเดียวแบบไม่ดึงอะไรเลย ใช้แชตชั่วคราว</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(สำรอง) ใช้เมื่อมีคนถามเรื่อง Personal Intelligence ตามหน้า Help ของ Google ผู้ใช้เลือกได้ว่าจะเชื่อมแอปไหน และปิดได้ตลอดเวลาจากหน้า Connected Apps ปิดการปรับให้เป็นส่วนตัวรายแชตได้ หรือใช้แชตชั่วคราว ฟีเจอร์นี้ทยอยเปิดและชื่อเมนูอาจต่างกันตามบัญชี เกณฑ์เปิดหรือปิดในการ์ดสองใบล่างเป็นคำแนะนำของวิทยากร</aside>
 </section>
 
 </main>
@@ -885,31 +863,29 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   <button id="prev" aria-label="สไลด์ก่อนหน้า">‹</button>
   <span id="pos">1</span>
   <button id="next" aria-label="สไลด์ถัดไป">›</button>
-  <button id="nb">บทพูด (N)</button>
+  
   <button id="fs">เต็มจอ (F)</button>
 </nav>
-<div class="notes" id="notes" role="region" aria-label="บทพูดของวิทยากร"></div>
 
 <script>
 {
 const deck=document.getElementById('deck');
 const slides=[...deck.querySelectorAll('.s')];
 const pos=document.getElementById('pos');
-const notes=document.getElementById('notes');
+
 let cur=0;
-function show(){pos.textContent=(cur+1)+' / '+slides.length;const n=slides[cur].querySelector('.n');notes.innerHTML='<b>บทพูด สไลด์ '+(cur+1)+'</b><br>'+(n?n.innerHTML:'')}
+function show(){pos.textContent=(cur+1)+' / '+slides.length}
 function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});show()}
 const seen=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);show()}}},{root:deck,threshold:[.6]});
 slides.forEach(s=>seen.observe(s));
 document.getElementById('prev').onclick=()=>go(cur-1);
 document.getElementById('next').onclick=()=>go(cur+1);
-document.getElementById('nb').onclick=()=>notes.classList.toggle('on');
+
 document.getElementById('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>{})}catch(e){}};
 addEventListener('keydown',e=>{
   if(e.target.closest&&e.target.closest('button')&&e.key===' ')return;
   if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
-  else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on')}
   else if(e.key==='f'||e.key==='F'){document.getElementById('fs').click()}
   else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
 });

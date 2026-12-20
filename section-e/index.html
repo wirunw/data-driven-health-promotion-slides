@@ -123,8 +123,6 @@ button{font:inherit;cursor:pointer}
 .nav button{min-width:44px;min-height:40px;border:1px solid #555;background:#2a2a2a;color:#fff;border-radius:8px;padding:0 12px}
 .nav button:focus-visible,.cp:focus-visible,.rv:focus-visible,.timer button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #pos{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
-.notes{position:fixed;left:50%;transform:translateX(-50%);bottom:60px;width:min(780px,calc(100vw - 24px));max-height:40vh;overflow:auto;background:#fffdf3;color:var(--ink);border:2px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
-.notes.on{display:block}.notes b{color:var(--red)}
 .n{display:none}
 .big1 .pbox pre{font-size:2.1cqw;line-height:1.4}
 #lab3 .pbox pre{font-size:1.3cqw;line-height:1.26}
@@ -211,7 +209,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
   <div class="agenda"><span>ทำไมเปลี่ยนเครื่องมือ</span><span>ตั้งสมุด 9 รายงาน</span><span>สกัดประเด็น</span><span>ตรวจเลขอ้างอิง</span><span>เสียงที่ไม่เข้าพวก</span></div>
   <img class="cbear" src="mascot.webp" alt="อ.หมี เภสัชกรหมีโบกมือทักทาย">
-  <aside class="n">(30 วินาที) ช่วงที่แล้วเราได้ตัวเลข ช่วงนี้เราจะอ่านเรื่องเล่า 45 นาทีนี้ใช้ Gemini Notebook อ่านรายงานภาคสนาม 9 ฉบับ ห้องลองทำมี 4 ห้อง ห้องที่ใช้เวลามากที่สุดคือสกัดประเด็นกับตรวจเลขอ้างอิง ห้องละ 9 นาที ทุกห้องมีสาธิตก่อนและเฉลยหลัง ให้กลุ่มสลับไปใช้บัญชีของสมาชิกคนที่ 2</aside>
 </section>
 
 <section class="s" aria-label="จากตัวเลขสู่เรื่องเล่า">
@@ -235,7 +232,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ตัวเลขเหมือนผลแล็บ รายงานภาคสนามเหมือนซักประวัติ ต้องใช้คู่กัน</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) เชื่อมจากสไลด์ตำบล ง ของหัวข้อ D ตัวเลขบอกได้ว่ามีผู้ใช้อุปกรณ์ช่วยเดิน 4 คนหายไป แต่ไม่บอกว่าทำไม คำตอบอยู่ในรายงานภาคสนาม ซึ่งเป็นข้อความยาว อ่านคนเดียวก็ได้ แต่ถ้ามีหลายสิบฉบับจะเริ่มไม่ไหว รายงานทั้ง 9 ฉบับเป็นรายงานสมมติที่เขียนให้สอดคล้องกับไฟล์ตัวเลข</aside>
 </section>
 
 <section class="s" aria-label="ทำไมเปลี่ยนเครื่องมือ">
@@ -263,7 +259,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">แชตปกติเหมือนถามเพื่อนที่อ่านเยอะ Notebook เหมือนบรรณารักษ์ที่ชี้หน้าหนังสือให้</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) อุปมาตู้หนังสือหนึ่งตู้จาก Lecture Note ข้อ 17 และคำว่า Source-grounded จากข้อ 79 Gemini Notebook คือชื่อใหม่ของ NotebookLM ตั้งแต่ 16 ก.ค. 2569 วันนี้ใช้ที่ notebook.google.com สมุดที่สร้างในแอป Gemini ซิงก์กับที่นี่ได้ตามบล็อก Google ตั้งแต่ 2 ก.ย. 2569 โควตาของบัญชีฟรีเปลี่ยนเป็นตามปริมาณการประมวลผล ไม่มีตัวเลขตายตัวแล้ว รายงาน 9 ฉบับของวันนี้ใช้โควตาไม่มาก</aside>
 </section>
 
 <section class="s" aria-label="ตอบจากเอกสารก็ยังผิดได้">
@@ -280,7 +275,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ยาดีแค่ไหนก็ต้องดูฉลาก Notebook ดีแค่ไหนก็ต้องกดดู citation</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) งานนี้ทดสอบกับคลังเอกสารคดีความ 300 ฉบับ พบคำตอบที่หลอนอย่างน้อยหนึ่งจุดราวร้อยละ 30 โดยรวม NotebookLM ร้อยละ 13 (2 จาก 15 คำตอบ) Gemini และ ChatGPT ราวร้อยละ 40 จำนวนตัวอย่างน้อยมาก จึงพูดได้แค่ว่าเป็นสัญญาณ ความผิดที่เจอมากที่สุดคือ interpretive overconfidence ซึ่งเป็นสิ่งที่เราจะตามหาในห้องตรวจ citation</aside>
 </section>
 
 <section class="s" aria-label="หน้าจอ Gemini Notebook">
@@ -313,7 +307,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       </div>
     </div>
   </div>
-  <aside class="n">(1 นาที) หน้าจอยังแบ่งสามส่วนเหมือน NotebookLM เดิม ตามแหล่งรองที่อัปเดตเดือน พ.ย. 2569 ชื่อเมนูภาษาไทยอาจต่างจากภาพนี้ ช่วงนี้ใช้แค่สองส่วนแรก ส่วน Studio มีของเล่นน่าสนใจ แต่สิ่งที่ Studio สร้างตรวจย้อนกลับยากกว่าแชต ต้องทดสอบก่อนวันงานว่าคำตอบภาษาไทยและ citation ชี้ถูกตำแหน่งในเอกสารไทยหรือไม่</aside>
 </section>
 
 <section class="s" aria-label="วิธีใส่รายงานในสมุด">
@@ -344,7 +337,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">เหมือนเรียงแฟ้มคนไข้ คนละแฟ้ม ไม่ยัดรวมแฟ้มเดียว</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) สาธิตบนจอทั้งสองทาง ชื่อเมนูภาษาไทยอาจต่างเล็กน้อย ทางที่ 2 เหมาะกับคนที่ใช้แท็บเล็ตหรือแตกไฟล์ zip ไม่เป็น ย้ำว่าหนึ่งรายงานต้องเป็นหนึ่งแหล่ง เพราะเลขอ้างอิงจะชี้ไปที่ชื่อแหล่ง ใช้บัญชีของสมาชิกคนที่ 2 ในช่วงนี้</aside>
 </section>
 
 <section class="s lab" aria-label="ห้องลองทำ 1 ตั้งสมุด">
@@ -443,7 +435,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       <img class="bear" src="mascot.webp" alt="">
     </div>
   </div>
-  <aside class="n">(4 นาที) หนึ่งรายงานต้องเป็นหนึ่งแหล่ง เพราะ citation จะบอกชื่อแหล่ง ถ้ารวมเป็นไฟล์เดียวจะตรวจไม่ได้ว่าคำพูดมาจากฉบับไหน ถ้าวางเป็นข้อความ ให้ตั้งชื่อแหล่งเป็น R01 ถึง R09 ตามปุ่ม ทีมงานควรแชร์โฟลเดอร์ใน Drive ไว้ล่วงหน้าเป็นทางที่ 3 รายงานทั้งหมดเขียนแบบลบตัวตนแล้ว ตามหลักของหัวข้อ B ถ้าเป็นรายงานจริง ต้องตรวจ 3 ด่านก่อนอัปโหลด</aside>
 </section>
 
 <section class="s" aria-label="ทำไมต้องให้กรอบ">
@@ -468,7 +459,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ให้ AI คิดหมวดเอง เหมือนให้นักศึกษาฝึกงานจัดชั้นยาเองวันแรก</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) งาน JMIR Formative Research (2025) ให้ GPT-4o ทำรหัสข้อความ เมื่อคนกำหนดรหัสไว้ก่อน ผลตรงกับคนร้อยละ 96 แต่เมื่อให้สร้างรหัสเองจาก 137 รหัส ตรงกับคนร้อยละ 31.4 และร้อยละ 42.3 ไม่สมเหตุสมผล งานทบทวนของ Seyler et al. (2025) รวม 39 การศึกษา ได้ค่ามัธยฐานความตรงกันร้อยละ 80</aside>
 </section>
 
 <section class="s" aria-label="หมวดอุปสรรค 6 หมวด">
@@ -487,7 +477,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ช่อง "อื่น ๆ" สำคัญ ไม่มีช่องนี้ AI จะยัดทุกอย่างลงถังที่ใกล้ที่สุด</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) แต่ละหมวดมีตัวอย่างจากรายงานจริงในสมุด ให้ห้องเห็นว่าแต่ละถังหน้าตาเป็นอย่างไรก่อนให้ AI ทำ กรอบนี้ดัดแปลงจาก Franco et al. (2015) ซึ่งสังเคราะห์ได้ 6 ธีม เราเลือกเฉพาะธีมที่เป็นอุปสรรคและเรียกชื่อให้ตรงกับภาษาภาคี</aside>
 </section>
 
 <section class="s" aria-label="อ่านคำสั่งสกัดประเด็นทีละส่วน">
@@ -505,7 +494,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ชื่อไฟล์ทุกฉบับคือกุญแจ ไม่มีชื่อไฟล์ เราตรวจไม่ได้เลยว่านับถูกไหม</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ชี้สองท่อนที่เพิ่มจากคำสั่งในแผนเดิม คือให้ระบุชื่อไฟล์ทุกฉบับ และใส่เลขอ้างอิงทุกคำพูด เพราะ AI มักนับความถี่ผิด ส่วน "ไม่นับสิ่งที่ชอบ" กันกับดักของห้องนี้ ที่รายงานบางฉบับมีเรื่องดี ๆ ปนอยู่</aside>
 </section>
 
 <section class="s lab" aria-label="ห้องลองทำ 2 สกัดประเด็น" id="l2e">
@@ -524,7 +512,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       <img class="bear" src="mascot.webp" alt="">
     </div>
   </div>
-  <aside class="n">(9 นาที) คำสั่งนี้คือคำสั่งในแผนเดิม เพิ่มกรอบ 6 หมวด และสองข้อที่ช่วยให้ตรวจได้ คือให้ระบุชื่อไฟล์ทุกฉบับ และใส่ citation (เลขอ้างอิง) ทุกคำพูด เพราะ LLM มักนับความถี่ผิด กับดักของห้องนี้คือ R01 R02 และ R07 มีเรื่องที่ผู้เข้าร่วมชอบปนอยู่ เช่น ได้เจอเพื่อน หายเหงา นอนหลับง่ายขึ้น ถ้า AI ยกมาเป็นอุปสรรค ให้จดลงใบตรวจ กลุ่มที่เสร็จเร็ว ลองถามซ้ำโดยตัดกรอบออก ดูว่าหมวดที่ AI คิดเองต่างไปอย่างไร เฉลยละเอียดอยู่สไลด์ถัดไป</aside>
 </section>
 
 <section class="s" aria-label="เฉลยตารางประเด็นกับรายงาน">
@@ -546,7 +533,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">AI นับได้ 4 หรือ 5 ไม่ใช่ปัญหา ปัญหาคือนับโดยไม่บอกว่าฉบับไหน</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) ตารางแบบนี้เรียกว่า framework matrix (Gale et al., 2013) คือหมวดกับแหล่ง เทียบกับผลของกลุ่ม การนับอาจต่างกันได้หนึ่งสองฉบับเพราะการตีความ เช่น R02 ที่ป้าขาไม่ดีไม่กล้าปั่นจักรยาน จะนับเป็นข้อจำกัดทางกายหรือการเดินทางก็ได้ สิ่งที่สำคัญคือ AI บอกชื่อไฟล์ให้ตรวจได้ไหม ช่อง ✕ ของ R08 คือรายงานที่แย้งภาพรวม เก็บไว้ห้องลองทำ 4 ถ้า AI นับ R08 รวมไปในหมวดระยะทาง ถือว่าเป็นความผิดแบบตีความเกิน</aside>
 </section>
 
 <section class="s" aria-label="วิธีตรวจ citation">
@@ -571,7 +557,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">คำว่า "ส่วนใหญ่" "ทุกคน" "มักจะ" คือธงแดง กดดูก่อนเชื่อ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) ตัวอย่างนี้จำลองความผิดแบบที่งาน "Not Wrong, But Untrue" เจอมากที่สุด คำพูดมีอยู่จริง อยู่ถูกฉบับ แต่ประโยคของ AI ขยายจาก 3 คนเป็น "ส่วนใหญ่" คำถามที่ 3 จึงสำคัญที่สุด ให้กลุ่มแบ่งงานกัน คนละ 1–2 หมวด แล้วตรวจทีละคำพูด คำถามสามข้อนี้มาจาก Lecture Note ข้อ 79</aside>
 </section>
 
 <section class="s" aria-label="ตัวอย่างตรวจเลขอ้างอิง 3 แบบ">
@@ -599,7 +584,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ตรวจเหมือนเช็กใบสั่งยา ชื่อยาถูก ขนาดถูก คนไข้ถูก</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) ทั้งสามตัวอย่างสร้างจากรายงานในสมุดจริง ตัวอย่างกลางและขวาเป็นตัวอย่างสมมติของความผิด ไม่ได้แปลว่า Notebook จะผิดแบบนี้ทุกครั้ง แต่เป็นสิ่งที่ต้องมองหา ให้ห้องจำสามป้าย ผ่าน ผิดฉบับ ไม่พบ บวกตีความเกินจากสไลด์ก่อน รวมเป็นสี่ผลที่จะจดลงใบตรวจ</aside>
 </section>
 
 <section class="s lab" aria-label="ห้องลองทำ 3 ตรวจ citation" id="l3e">
@@ -627,7 +611,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       <img class="bear" src="mascot.webp" alt="">
     </div>
   </div>
-  <aside class="n">(9 นาที) เดินดูทุกโต๊ะ สิ่งที่มักเจอ: คำพูดที่ถอดความแต่ใส่เครื่องหมายคำพูดเหมือนตรงตัว คำพูดจาก R05 ถูกอ้างเป็น R06 หรือการนับจำนวนรายงานเกินจริง และการใช้คำว่า "ส่วนใหญ่" กับเรื่องที่พูดถึงฉบับเดียว ตัวอย่างดีที่สุดว่าการนับคำไม่เท่ากับการนับความหมาย: คำว่า "ไกล" ปรากฏใน R01 R05 R06 R07 และ R08 แต่ R07 พูดถึงลำโพงที่อยู่ไกล R08 ใช้เพื่อแย้งว่าไม่ใช่เพราะไกล ส่วน R02 พูดเรื่องการเดินทางโดยไม่มีคำว่าไกลเลย (ต้องข้ามถนนใหญ่ ไม่มีรถรับ)</aside>
 </section>
 
 <section class="s" aria-label="ตัวอย่างใบตรวจที่ดี">
@@ -654,7 +637,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ใบตรวจใบนี้ เอาไปเล่าตอนท้ายวันได้เลย</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ให้สองกลุ่มอ่านใบตรวจที่เด็ดที่สุดของตัวเอง ตัวอย่างซ้ายเป็นสถานการณ์ที่เกิดได้จริงในห้องนี้ ถ้า AI นับคำว่าไกลแทนนับความหมาย มันจะรวม R08 เข้าไปด้วย ทั้งที่ R08 แย้ง คำว่า "ไกล" ปรากฏใน R01 R05 R06 R07 R08 แต่ R07 หมายถึงลำโพงไกล ส่วน R02 พูดเรื่องการเดินทางโดยไม่มีคำว่าไกลเลย</aside>
 </section>
 
 <section class="s" aria-label="เสียงที่ไม่เข้าพวก">
@@ -677,7 +659,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">คนไข้ที่ไม่มาตามนัด ไม่ได้แปลว่าไม่มีปัญหา บางทีปัญหาใหญ่สุด</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) Negative หรือ deviant case analysis คือการตั้งใจหาข้อมูลที่ขัดภาพรวม แล้วใช้ปรับข้อสรุปหรือขอบเขตของข้อสรุป ส่วน Braun &amp; Clarke ในแนว reflexive thematic analysis ย้ำว่าผู้วิเคราะห์เป็นคนสร้างประเด็น และความถี่ไม่เท่ากับความสำคัญ AI สรุปตามความถี่เป็นค่าเริ่มต้น จึงต้องสั่งให้มองหาสองอย่างนี้ตรง ๆ</aside>
 </section>
 
 <section class="s lab big1" aria-label="ห้องลองทำ 4 เสียงที่ไม่เข้าพวก" id="l4e">
@@ -693,7 +674,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       <img class="bear" src="mascot.webp" alt="">
     </div>
   </div>
-  <aside class="n">(3 นาที) AI ที่ทำงานดีควรเจอ R08 และไม่ตัด R09 ทิ้ง R08 สำคัญเพราะผู้เขียนบอกเองว่ากลุ่มที่คุยเป็นคนที่ยังทำสวนและแข็งแรง อาจไม่ใช่กลุ่มเดียวกับผู้ใช้ไม้เท้า ข้อสรุปจึงไม่ใช่ว่า R08 ผิด แต่คือตำบล ง มีอุปสรรคสองแบบในคนสองกลุ่ม R09 คือเสียงส่วนน้อยที่ตรงกับปัญหาของตำบล ง พอดี คือท่านั่งเก้าอี้</aside>
 </section>
 
 <section class="s" aria-label="เฉลยเสียงที่ไม่เข้าพวก">
@@ -717,7 +697,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ถ้า AI ตัด R09 ทิ้งเพราะพูดน้อย เราจะเสียทางแก้ที่ถูกที่สุด</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ถามห้องว่า AI ของกลุ่มไหนเจอทั้งสองฉบับ ถ้า AI เจอ R08 แล้วสรุปว่า "ระยะทางไม่ใช่ปัญหา" นั่นคือการตีความเกินอีกแบบ เพราะ R08 พูดถึงคนอีกกลุ่ม ส่วน R09 คือเหตุผลที่ต้องถามหาเสียงส่วนน้อยทุกครั้ง</aside>
 </section>
 
 <section class="s" aria-label="ประกอบตัวเลขกับเรื่องเล่า">
@@ -745,7 +724,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">หลักฐานสามทางชี้ที่เดียวกัน ค่อยกล้าพูด</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) นี่คือการประกอบหลักฐานจากหลายแหล่ง (triangulation) ตัวเลขจากหัวข้อ D บอกว่าใครหายไป R06 บอกว่าหายเมื่อไรและเพราะอะไร R05 บอกเงื่อนไขการเดินทาง ส่วน R08 ไม่ได้ทำให้ข้อสรุปผิด แต่บอกว่าข้อสรุปนี้ใช้กับกลุ่มไหน กล่องสามสีนี้คือวัตถุดิบของคำถาม "เกิดอะไรขึ้น" และ "เพราะอะไร" ในหัวข้อ F</aside>
 </section>
 
 <section class="s" aria-label="สรุปหัวข้อ E">
@@ -760,7 +738,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ได้ทั้งตัวเลขและเรื่องเล่าแล้ว ต่อไปคือเรื่องที่ AI ทำแทนเราไม่ได้</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(30 วินาที) ประโยคที่สองมาจาก Lecture Note ข้อ 56 Voice of Customer AI ช่วยแยกประเด็นได้ แต่การจัดลำดับความสำคัญยังต้องใช้เกณฑ์ของทีม เชื่อมไปหัวข้อ F ที่สองคำถามแรก AI ช่วยได้มาก สองคำถามหลังเป็นงานของคน</aside>
 </section>
 
 <section class="s" aria-label="สไลด์สำรอง">
@@ -774,7 +751,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ไม่ต้องใช้ทุกหน้า หยิบเฉพาะที่ห้องต้องการ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">หน้าคั่น ไม่นับเวลา</aside>
 </section>
 
 <section class="s" aria-label="แก้ปัญหาใน Notebook">
@@ -792,7 +768,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ติดปัญหาเป็นเรื่องปกติของเครื่องมือฟรี</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">ใช้เมื่อมีกลุ่มติดปัญหา ทีมงานผู้ช่วยควรถ่ายรูปหน้านี้ไว้ ต้องทดสอบภาษาไทยใน Notebook ด้วยบัญชีฟรีก่อนวันงาน</aside>
 </section>
 
 <section class="s" aria-label="ให้กรอบก่อน">
@@ -817,7 +792,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ให้ AI คิดหมวดเอง เหมือนให้นักศึกษาฝึกงานจัดชั้นยาเองวันแรก</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(สำรอง) ให้กลุ่มที่เสร็จเร็วถามซ้ำโดยตัดบรรทัดกรอบออก แล้วเทียบกับผลเดิม  งาน JMIR Formative Research (2025) ให้ GPT-4o ทำรหัสข้อความ เมื่อคนกำหนดรหัสไว้ก่อนผลตรงกับคนร้อยละ 96 แต่เมื่อให้สร้างรหัสเองจาก 137 รหัส ตรงกับคนร้อยละ 31.4 และร้อยละ 42.3 ไม่สมเหตุสมผล งานทบทวนของ Seyler et al. (2025) รวม 39 การศึกษา ได้ค่ามัธยฐานความตรงกันร้อยละ 80 บทเรียนคือให้กรอบก่อน กรอบนี้ดัดแปลงจาก Franco et al. (2015) ซึ่งสังเคราะห์งาน 132 เรื่องเรื่องอุปสรรคการออกกำลังกายของผู้สูงอายุ ช่อง "อื่น ๆ" สำคัญ เพราะทำให้ AI ไม่ต้องยัดทุกอย่างเข้ากรอบ</aside>
 </section>
 
 <script>{const b=document.getElementById("dlzip"),m=document.getElementById("zipmsg");b.addEventListener("click",async()=>{m.textContent="";let d=null;try{d=await claude.use("downloads")}catch(e){}if(!d){m.textContent="ดาวน์โหลดไม่ได้ ใช้ปุ่มคัดลอกแทน";return}try{const b64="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";const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await d.save({filename:"field_reports.zip",data:u})}catch(e){m.textContent=(e&&e.code==="declined")?"":"ดาวน์โหลดไม่สำเร็จ ใช้ปุ่มคัดลอกแทน"}})}</script>
@@ -827,31 +801,29 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   <button id="prev" aria-label="สไลด์ก่อนหน้า">‹</button>
   <span id="pos">1</span>
   <button id="next" aria-label="สไลด์ถัดไป">›</button>
-  <button id="nb">บทพูด (N)</button>
+  
   <button id="fs">เต็มจอ (F)</button>
 </nav>
-<div class="notes" id="notes" role="region" aria-label="บทพูดของวิทยากร"></div>
 
 <script>
 {
 const deck=document.getElementById('deck');
 const slides=[...deck.querySelectorAll('.s')];
 const pos=document.getElementById('pos');
-const notes=document.getElementById('notes');
+
 let cur=0;
-function show(){pos.textContent=(cur+1)+' / '+slides.length;const n=slides[cur].querySelector('.n');notes.innerHTML='<b>บทพูด สไลด์ '+(cur+1)+'</b><br>'+(n?n.innerHTML:'')}
+function show(){pos.textContent=(cur+1)+' / '+slides.length}
 function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});show()}
 const seen=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);show()}}},{root:deck,threshold:[.6]});
 slides.forEach(s=>seen.observe(s));
 document.getElementById('prev').onclick=()=>go(cur-1);
 document.getElementById('next').onclick=()=>go(cur+1);
-document.getElementById('nb').onclick=()=>notes.classList.toggle('on');
+
 document.getElementById('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>{})}catch(e){}};
 addEventListener('keydown',e=>{
   if(e.target.closest&&e.target.closest('button')&&e.key===' ')return;
   if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
-  else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on')}
   else if(e.key==='f'||e.key==='F'){document.getElementById('fs').click()}
   else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
 });

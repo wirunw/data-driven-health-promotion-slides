@@ -123,8 +123,6 @@ button{font:inherit;cursor:pointer}
 .nav button{min-width:44px;min-height:40px;border:1px solid #555;background:#2a2a2a;color:#fff;border-radius:8px;padding:0 12px}
 .nav button:focus-visible,.cp:focus-visible,.rv:focus-visible,.timer button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #pos{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
-.notes{position:fixed;left:50%;transform:translateX(-50%);bottom:60px;width:min(780px,calc(100vw - 24px));max-height:40vh;overflow:auto;background:#fffdf3;color:var(--ink);border:2px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
-.notes.on{display:block}.notes b{color:var(--red)}
 .n{display:none}
 .big1 .pbox pre{font-size:2.1cqw;line-height:1.4}
 #lab3 .pbox pre{font-size:1.3cqw;line-height:1.26}
@@ -168,7 +166,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
   <div class="agenda"><span>1 กดส่งแล้วไปไหน</span><span>2 ใส่ได้–ห้ามใส่</span><span>3 ตรวจ 3 ด่าน</span><span>4 ฝึกลบตัวตน</span><span>5 ตั้งค่า + ไฟจราจร</span></div>
   <img class="cbear" src="mascot.webp" alt="อ.หมี เภสัชกรหมีโบกมือทักทาย">
-  <aside class="n">(30 วินาที) เมื่อกี้เรารู้แล้วว่า AI เก่งอะไร ต่อไปคือคำถามที่ภาคีถามผมบ่อยที่สุด "ใส่ข้อมูลผู้สูงอายุลงไปได้ไหม" 30 นาทีนี้มี 5 ช่วง และมีห้องลองทำ 4 ห้อง ห้องใหญ่สุดคือฝึกลบตัวตนจากตารางจริงจัง</aside>
 </section>
 
 <section class="s" aria-label="กดส่งแล้วข้อมูลไปไหน">
@@ -212,7 +209,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ส่งแล้วเรียกคืนไม่ได้ เหมือนพูดผ่านไมค์ตลาดนัด</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ไล่จากซ้ายไปขวา กดส่งแล้วข้อมูลไปอยู่บนเซิร์ฟเวอร์ของบริษัท แยกได้สามทาง ถูกเก็บ อาจมีคนอ่าน และอาจใช้ฝึกโมเดลถ้าเปิดสวิตช์ไว้หรือกด 👍 👎 ตัวเลขระยะเวลาอยู่ในหน้าแชตอยู่นานแค่ไหน ไม่ต้องอธิบายซ้ำตรงนี้ ตัวเลข 18 เดือนกับ 3 ปีมาจาก Gemini Apps Privacy Hub ตามที่แหล่งรองอ้าง ควรเปิดหน้าทางการตรวจอีกครั้งก่อนวันงาน</aside>
 </section>
 
 <section class="s" aria-label="หน้าจอวางตารางจริง">
@@ -242,7 +238,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">AI ตอบดีมาก ปัญหาคือเราส่งของที่ไม่ควรส่งไปแล้ว</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ถามห้องว่าเคยเห็นหรือเคยทำแบบนี้ไหม ไม่ต้องยกมือก็ได้ หัวเราะกันได้ ชี้ว่า AI ตอบดีและมีประโยชน์ นี่แหละคือเหตุที่คนเผลอ ปัญหาไม่ได้อยู่ที่คำตอบ แต่อยู่ที่ช่องสีเหลืองในข้อความที่เราส่งไป ชื่อในตารางนี้เป็นชื่อสมมติทั้งหมด</aside>
 </section>
 
 <section class="s" aria-label="บัญชีส่วนตัวกับบัญชีองค์กร">
@@ -273,7 +268,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">AI ตัวเดียวกัน ใส่เครื่องแบบคนละชุด</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) ข้อความสำคัญที่ต้องแก้จากความเข้าใจเดิม คือไม่ใช่ "ห้ามบัญชีฟรี" แต่เป็น "ห้ามบัญชีส่วนตัว" เพราะ Google AI Pro ที่จ่ายเงินเองใช้ข้อตกลงเดียวกับบัญชีฟรี ส่วนบัญชีองค์กร Generative AI in Google Workspace Privacy Hub ระบุว่าไม่ใช้ข้อมูลลูกค้าฝึกโมเดลหากไม่ได้รับอนุญาต ภาคีที่เป็นมูลนิธิหรือสมาคมจดทะเบียน ลองดู Google for Nonprofits ซึ่งประเทศไทยอยู่ในรายชื่อตามแหล่งรอง ให้ตรวจที่ google.com/nonprofits อีกครั้ง เครื่องมืออื่นหลักการเดียวกัน: ChatGPT ปิดที่ Settings → Data Controls → Improve the model for everyone ส่วน Claude ปิดที่ Settings → Privacy</aside>
 </section>
 
 <section class="s" aria-label="เก็บนานแค่ไหน">
@@ -291,7 +285,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ลบประวัติในแอป ≠ ลบจากเซิร์ฟเวอร์ทันที</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ประเด็นเดียวของสไลด์นี้ คือไม่มีปุ่มไหนทำให้ข้อมูลหายทันที การเปลี่ยนแปลงวันที่ 16 พ.ย. ทำให้การปิด History เก็บนานขึ้นจาก 72 ชั่วโมงเป็นราว 2 เดือน และทยอยเปิดใช้ทั่วโลก บางบัญชีอาจยังเห็นแบบเดิม ข้อสรุปจึงไม่ใช่ "ปิดแล้วใส่อะไรก็ได้" แต่คือ "อะไรที่ไม่ควรออกจากองค์กร ไม่ควรพิมพ์ตั้งแต่แรก"</aside>
 </section>
 
 <section class="s" aria-label="Task ใช้ข้อมูลกว้างกว่า Chat">
@@ -330,7 +323,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">Chat คือโทรถาม Task คือยื่นกุญแจทุกตู้ให้ผู้ช่วย</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) Gemini Tasks เปิดให้บัญชีฟรีใช้ในไทยตั้งแต่ 2 ธ.ค. 2569 ข้อเท็จจริง: 9to5Google รายงานว่า Task ใช้ข้อมูลจากแชต, skills, แอปที่เชื่อมไว้ (Connected Apps), Personal Intelligence, ตำแหน่ง และเว็บไซต์ที่ล็อกอินไว้ แต่บทความไม่ได้อธิบายว่าแต่ละแหล่งถูกใช้อย่างไรหรือปิดได้อย่างไร ส่วนการตรวจ 3 อย่างเป็นคำแนะนำของวิทยากร ไม่ใช่ข้อกำหนดของ Google ประเด็นที่อยากให้จำคือ Task มองเห็นมากกว่าแชตเดียวที่เรากำลังพิมพ์ จะลงมือใช้จริงในหัวข้อ H ควรเปิดหน้า Help ของ Tasks ดูการตั้งค่าล่าสุดก่อนวันงาน</aside>
 </section>
 
 
@@ -349,7 +341,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ยินยอมให้ชั่งน้ำหนัก ไม่ได้ยินยอมให้ประกาศเสียงตามสาย</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ไม่ต้องอ่านทุกการ์ด ชี้การ์ดสีน้ำเงินอย่างเดียว แบบยินยอมของภาคีส่วนใหญ่ยินยอมให้ประเมินโครงการ ไม่ได้ยินยอมให้ส่งข้อมูลให้ผู้ให้บริการ AI ในต่างประเทศ มาตรา 28–29 อ้างตามแนวทาง สคส. หัวข้อ 5.3 ผมไม่ใช่นักกฎหมาย กรณีจริงควรปรึกษา DPO หรือฝ่ายกฎหมายขององค์กร</aside>
 </section>
 
 <section class="s" aria-label="ใส่ได้ ห้ามใส่">
@@ -379,7 +370,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">บรรทัดสุดท้ายฝั่งแดง คนพลาดกันเยอะที่สุด</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) อ่านเร็ว ๆ ไม่ต้องทุกข้อ หยุดที่บรรทัดชมพูฝั่งขวา หลายคนคิดว่าเปลี่ยนชื่อเป็น P001 แล้วปลอดภัย สไลด์ถัดไปจะอธิบายว่าทำไมไม่ใช่ ตารางรายคนแบบนี้ใช้ได้เฉพาะบัญชีองค์กร</aside>
 </section>
 
 <section class="s" aria-label="แทนชื่อด้วยรหัสไม่ใช่นิรนาม">
@@ -418,7 +408,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">เปลี่ยนชื่อเป็น P001 เหมือนใส่แว่นดำ คนในหมู่บ้านก็ยังจำได้</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) ไล่จากซ้ายไปขวา กล่องที่สองคือหัวใจของสไลด์ แทนชื่อด้วยรหัสเรียกว่าข้อมูลแฝง (pseudonymized) ซึ่งยังเป็นข้อมูลส่วนบุคคล เพราะยังมีอายุ หมู่ และความพิการ ที่ประกอบกันแล้วชี้ตัวได้ จะเขียวได้ต้องเป็นสรุปรายกลุ่ม และทุกช่องต้องมีอย่างน้อย 5 คน ตัวเลข 5 เป็นเกณฑ์ที่ใช้สอนให้จำง่าย หน่วยงานสหรัฐฯ บางแห่งใช้เกณฑ์เข้มกว่านี้ เช่น CMS ห้ามแสดงช่องที่มี 1–10 ราย</aside>
 </section>
 
 <section class="s lab" aria-label="ห้องลองทำ 1 แยกสี" id="sort">
@@ -442,7 +431,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       <img class="bear" src="mascot.webp" alt="">
     </div>
   </div>
-  <aside class="n">(2 นาที) อ่านทีละข้อ ให้ทั้งห้องชูนิ้ว หนึ่งนิ้วเขียว สองนิ้วเหลือง สามนิ้วแดง แล้วค่อยกดเฉลย ข้อ 6 กับ 7 คือข้อที่ห้องเสียงแตกบ่อย ข้อ 6 คือข้อมูลแฝงที่เพิ่งคุย ข้อ 7 คือกฎช่องเล็ก ข้อ 8 เหลือง เพราะคำตอบปลายเปิดยังอาจมีตัวระบุทางอ้อมซ่อนอยู่ ซึ่งเป็นเรื่องของช่วงถัดไป</aside>
 </section>
 
 <section class="s" aria-label="ตรวจ 3 ด่าน">
@@ -470,7 +458,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       </g>
     </svg>
   </div>
-  <aside class="n">(1 นาที) ด่าน 1 คนส่วนใหญ่ทำได้อยู่แล้ว ใช้รายการ 18 ข้อของ HIPAA Safe Harbor เป็นรายการตรวจเทียบก็ได้ ด่าน 2 คือด่านสำคัญที่สุดสำหรับงานชุมชน เพราะหมู่บ้านเล็ก ทุกคนรู้จักกัน ด่าน 3 คือสิ่งที่มองข้าม ชื่อที่โผล่ในคำตอบปลายเปิด หรือชื่อไฟล์ว่า "รายชื่อผู้ป่วยติดเตียง หมู่ 7"</aside>
 </section>
 
 <section class="s" aria-label="ตัวระบุทางอ้อม">
@@ -493,7 +480,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">หมู่บ้านเล็ก ข้อมูล 2 ช่องก็พอให้ป้าข้างบ้านรู้</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ตัวเลขในกรวยเป็นตัวอย่างสมมติ ให้ห้องเห็นว่าแต่ละชั้นตัดคนออกเร็วแค่ไหน ไม่มีชื่อสักตัว แต่ "หญิง อายุ 94 หมู่ 7" ทั้งตำบลมีคนเดียว ตัวเลขสองการ์ดขวาเป็นงานวิจัยจริง ตัวเลข 87% ของ Sweeney มีงานทบทวนภายหลังที่ได้ต่ำกว่านี้ แต่ข้อสรุปเหมือนเดิม คำถามที่ต้องถามตัวเองทุกครั้ง: "คนในหมู่บ้านอ่านแล้วรู้ไหมว่าใคร"</aside>
 </section>
 
 <section class="s" aria-label="เทคนิคลบตัวตนใน Sheets">
@@ -520,7 +506,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ทำในสำเนาเสมอ ต้นฉบับห้ามแตะ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) โชว์ภาพก่อนและหลัง แล้วชี้สูตรสองสูตรที่คัดลอกไปใช้ได้ทันที ห้องลองทำถัดไปจะได้ใช้สูตรนี้ ย้ำเรื่องไฟล์จับคู่ชื่อกับรหัส ให้เก็บไว้ในเครื่ององค์กร เพราะถ้าส่งไปด้วย การใส่รหัสก็ไม่มีความหมาย ถ้า Sheets เป็นภาษาไทย เมนูจะชื่อ "ไฟล์ → ทำสำเนา" และ "แก้ไข → ค้นหาและแทนที่"</aside>
 </section>
 
 <section class="s" aria-label="ให้ AI ลบชื่อให้ได้ไหม">
@@ -546,7 +531,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">เหมือนจ้างคนมาปิดปากความลับ โดยเล่าความลับให้เขาฟังก่อน</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) คำถามนี้มาทุกรุ่น ตอบด้วยวงจรนี้ จะให้ AI ลบชื่อ ก็ต้องส่งชื่อให้มันก่อน ข้อความปลายเปิดจึงต้องลบเองด้วยมือ หรือทำในบัญชีองค์กรเท่านั้น งานลบมือฟังดูเหนื่อย แต่ข้อความปลายเปิดของโครงการส่วนใหญ่มีแค่หลักสิบถึงหลักร้อยข้อ ทำครั้งเดียวจบ</aside>
 </section>
 
 <section class="s lab" aria-label="ห้องลองทำ 2 ลบตัวตน" id="deid">
@@ -574,7 +558,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       <img class="bear" src="mascot.webp" alt="" style="width:11cqw">
     </div>
   </div>
-  <aside class="n">(5 นาที) ทำเป็นคู่ คนหนึ่งทำ อีกคนช่วยหากับดัก ถ้าใครใช้ Sheets ไม่คล่อง ให้ทำบนกระดาษได้ ขีดฆ่าและเขียนแก้ จุดประสงค์คือการมองเห็นกับดัก ไม่ใช่ความคล่องของสูตร เดินดูทุกโต๊ะ คนส่วนใหญ่จะเจอชื่อในหมายเหตุแถว 7 เป็นจุดแรก และพลาดแถว 2 กับแถว 6 เพราะไม่มีชื่อคนเลย ใบตรวจของห้องนี้: เช็กแถวไหน เทียบกับคำถาม "คนในหมู่บ้านอ่านแล้วรู้ไหมว่าใคร" ผลเป็นอย่างไร</aside>
 </section>
 
 <section class="s" aria-label="เฉลยกับดัก 8 แถว">
@@ -598,7 +581,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">แถว 2 กับ 6 ไม่มีชื่อสักตัว แต่ชี้ตัวชัดที่สุด</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ถามห้องว่าใครเจอครบ 6 จุด ให้เสียงปรบมือ แล้วไล่เฉลยเร็ว ๆ ชี้ว่าแถว 2 และ 6 ไม่มีคำไหนเป็นชื่อเลย แต่ในหมู่บ้านจริงคือการเรียกชื่อ ข้อนี้คือบทเรียนของด่าน 2 เมื่อแก้แล้ว ตารางนี้ยังเป็นตารางรายคน จึงอยู่ระดับเหลืองเท่านั้น ถ้าจะให้ AI วิเคราะห์ ทางที่ปลอดภัยกว่าคือสรุปเป็นรายกลุ่มก่อน หรือใช้บัญชีองค์กร</aside>
 </section>
 
 <section class="s lab" aria-label="ห้องลองทำ 3 ข้อความปลายเปิด" id="opn">
@@ -615,7 +597,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       <img class="bear" src="mascot.webp" alt="">
     </div>
   </div>
-  <aside class="n">(2 นาที) ให้แต่ละโต๊ะเลือกเขียนใหม่ 1 ข้อ แล้วสุ่มอ่าน 2 โต๊ะ ก่อนกดเฉลย สังเกตว่าเฉลยรักษาสาระที่โครงการต้องใช้ไว้ครบ คือเหตุผลที่มาไม่ได้ ได้แก่ ไม่มีคนพา และทางเข้าไม่เรียบ ลบตัวตนไม่ได้แปลว่าต้องลบเนื้อหา ข้อ 1 กับดักคือชื่อเล่นในวงเล็บ ข้อ 2 คือตำแหน่งกับบ้านเลขที่ ข้อ 3 คือคำว่า "คนเดียวในหมู่"</aside>
 </section>
 
 <section class="s" aria-label="หน้าจอตั้งค่า Gemini">
@@ -655,7 +636,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       </div>
     </div>
   </div>
-  <aside class="n">(1 นาที) หนึ่ง กดเฟือง สอง เลือก Gemini History ที่อยู่ล่างสุด ระบบจะเปิดหน้า myactivity สาม ปิดช่อง Chat content including text &amp; attachments ใต้หัวข้อ Help train generative AI models with ภาพนี้จำลองตามรายงานของ 9to5Google วันที่ 24 พ.ย. 2026 การเปลี่ยนแปลงนี้ทยอยเปิดใช้ บางบัญชีอาจยังเห็นเมนูเก่าชื่อ Gemini Apps Activity หรือ Keep Activity วิทยากรควรเตรียมภาพหน้าจอจริงทั้งสองแบบจากบัญชีฟรีก่อนวันงาน ถ้าเดิมเปิด Keep Activity ไว้ ค่าใหม่ทั้งสองจะเริ่มที่เปิด จึงต้องเข้าไปปิดเอง</aside>
 </section>
 
 <section class="s lab big1" aria-label="ห้องลองทำ 4 ตั้งค่า">
@@ -675,7 +655,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       <img class="bear" src="mascot.webp" alt="">
     </div>
   </div>
-  <aside class="n">(2 นาที) ให้ทุกคนเปิดดูของจริง ถามห้องว่ามีกี่คนที่ตอนนี้ยังเปิดอยู่ คาดว่าเกินครึ่ง ไม่บังคับให้ปิด เพราะบางคนอยากเก็บประวัติไว้ใช้ต่อ แต่ต้องรู้ว่าสวิตช์อยู่ตรงไหน และเข้าใจว่าปิดแล้ว Google ยังเก็บแชตไว้ราว 2 เดือน แชตชั่วคราวไม่ใช่ทางออกของข้อมูลแดง เพราะข้อมูลก็ยังถูกส่งออกไปอยู่ดี</aside>
 </section>
 
 <section class="s" aria-label="กติกาไฟจราจร">
@@ -698,7 +677,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">เหลืองไม่ได้แปลว่ารีบผ่าน แปลว่าเช็กให้ครบก่อน</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) สไลด์ที่อยากให้ถ่ายรูปเก็บ ให้ห้องอ่านแถบน้ำเงินพร้อมกัน แล้วย้ำว่าเหลืองต้องทำครบทุกข้อ ไม่ใช่ข้อใดข้อหนึ่ง กติกานี้ได้แรงบันดาลใจจากไฟจราจร ไม่ใช่ Traffic Light Protocol ของวงการความปลอดภัยไซเบอร์ แนวทาง สคส. ภาคผนวก ข. ก็แนะนำให้องค์กรมีนโยบายแบบนี้</aside>
 </section>
 
 <section class="s" aria-label="ถ้าเผลอส่งไปแล้ว">
@@ -726,7 +704,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ปิดบังคือความผิดซ้ำสอง แจ้งเร็วคือช่วยองค์กร</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ทุกคนพลาดได้ สิ่งที่องค์กรต้องการคือรู้เร็ว ตามมาตรา 37(4) ผู้ควบคุมข้อมูลต้องแจ้ง สคส. ภายใน 72 ชั่วโมงนับแต่ทราบเหตุ เว้นแต่เหตุนั้นไม่มีความเสี่ยงที่จะมีผลกระทบต่อสิทธิของบุคคล การตัดสินว่าเข้าข่ายหรือไม่เป็นหน้าที่ขององค์กรหรือ DPO ไม่ใช่ของคนที่เผลอ หน้าที่ของคนที่เผลอมีสองข้อ ลบ และบอก</aside>
 </section>
 
 <section class="s" aria-label="สรุปหัวข้อ B">
@@ -741,7 +718,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ข้อมูลปลอดภัยแล้ว ต่อไปทำให้มันอ่านง่าย</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ให้ทั้งห้องพูดสองประโยคนี้พร้อมกัน แล้วเชื่อมไปหัวข้อ C ว่าตารางที่ลบตัวตนแล้วต้องจัดให้เป็นระเบียบก่อน AI จึงจะอ่านได้ถูก</aside>
 </section>
 
 <section class="s" aria-label="สไลด์สำรอง">
@@ -752,7 +728,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">หน้านี้ใช้เมื่อมีคนถามเรื่องโทษ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(หน้าคั่น ไม่นับเวลา) สไลด์ที่ย้ายมาจากส่วนหลักเพื่อให้หัวข้อนี้จบใน 30 นาที เนื้อหาเดิมไม่เปลี่ยน หยิบมาใช้ได้เมื่อห้องถามหรือมีเวลาเหลือ</aside>
 </section>
 
 <section class="s" aria-label="แนวทาง สคส. และโทษปรับ">
@@ -792,7 +767,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ขนมโตเกียวอร่อย แต่ห่อด้วยเวชระเบียนไม่ได้นะครับ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(สำรอง) เล่าเรื่องขนมโตเกียวสั้น ๆ ให้ห้องหัวเราะแล้วค่อยชี้ประเด็น เวชระเบียนผู้ป่วยกว่า 1,000 ฉบับหลุดผ่านผู้รับจ้างทำลายเอกสาร โทษปรับรวม 1,226,940 บาท ปรับทั้งโรงพยาบาลและผู้รับจ้าง ประเด็นคือคนส่งต่อข้อมูลก็ต้องรับผิดชอบด้วย AI ก็คือผู้รับข้อมูลอีกรายหนึ่ง แนวทาง AI ของ สคส. version 1.0 ร่วมกับ ETDA ไม่มีสภาพบังคับ แต่จัดให้การป้อนข้อมูลส่วนบุคคลเข้า Generative AI สาธารณะเป็นความเสี่ยงสูง ยอด 11 คำสั่ง 28 ล้านบาทเป็นตัวเลขที่รายงานจากเวทีรับฟังความเห็น ยังไม่พบแถลงทางการแยกรายคำสั่ง ควรตรวจที่ pdpc.or.th ก่อนวันงาน</aside>
 </section>
 
 </main>
@@ -801,31 +775,29 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   <button id="prev" aria-label="สไลด์ก่อนหน้า">‹</button>
   <span id="pos">1</span>
   <button id="next" aria-label="สไลด์ถัดไป">›</button>
-  <button id="nb">บทพูด (N)</button>
+  
   <button id="fs">เต็มจอ (F)</button>
 </nav>
-<div class="notes" id="notes" role="region" aria-label="บทพูดของวิทยากร"></div>
 
 <script>
 {
 const deck=document.getElementById('deck');
 const slides=[...deck.querySelectorAll('.s')];
 const pos=document.getElementById('pos');
-const notes=document.getElementById('notes');
+
 let cur=0;
-function show(){pos.textContent=(cur+1)+' / '+slides.length;const n=slides[cur].querySelector('.n');notes.innerHTML='<b>บทพูด สไลด์ '+(cur+1)+'</b><br>'+(n?n.innerHTML:'')}
+function show(){pos.textContent=(cur+1)+' / '+slides.length}
 function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});show()}
 const seen=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);show()}}},{root:deck,threshold:[.6]});
 slides.forEach(s=>seen.observe(s));
 document.getElementById('prev').onclick=()=>go(cur-1);
 document.getElementById('next').onclick=()=>go(cur+1);
-document.getElementById('nb').onclick=()=>notes.classList.toggle('on');
+
 document.getElementById('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>{})}catch(e){}};
 addEventListener('keydown',e=>{
   if(e.target.closest&&e.target.closest('button')&&e.key===' ')return;
   if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
-  else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on')}
   else if(e.key==='f'||e.key==='F'){document.getElementById('fs').click()}
   else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
 });

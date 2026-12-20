@@ -123,8 +123,6 @@ button{font:inherit;cursor:pointer}
 .nav button{min-width:44px;min-height:40px;border:1px solid #555;background:#2a2a2a;color:#fff;border-radius:8px;padding:0 12px}
 .nav button:focus-visible,.cp:focus-visible,.rv:focus-visible,.timer button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #pos{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
-.notes{position:fixed;left:50%;transform:translateX(-50%);bottom:60px;width:min(780px,calc(100vw - 24px));max-height:40vh;overflow:auto;background:#fffdf3;color:var(--ink);border:2px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
-.notes.on{display:block}.notes b{color:var(--red)}
 .n{display:none}
 .big1 .pbox pre{font-size:2.1cqw;line-height:1.4}
 #lab3 .pbox pre{font-size:1.3cqw;line-height:1.26}
@@ -194,7 +192,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
   <div class="agenda"><span>อุ่นเครื่อง 4 เรื่อง</span><span>สถานี 1 สำรวจ</span><span>สถานี 2 วิเคราะห์</span><span>สถานี 3 ตรวจใน Sheets</span><span>สถานี 4 กราฟ</span><span>เฉลยกับดัก</span></div>
   <img class="cbear" src="mascot.webp" alt="อ.หมี เภสัชกรหมีโบกมือทักทาย">
-  <aside class="n">(30 วินาที) ช่วงบ่ายเริ่มลงมือจริง 50 นาทีนี้ใช้เวลาทำเองราว 33 นาที แบ่งเป็น 4 สถานี ก่อนเริ่มมีอุ่นเครื่อง 4 เรื่องสั้น ๆ ที่ต้องรู้ก่อนเห็นตัวเลข ข้อมูลทั้งหมดเป็นข้อมูลสมมติ จึงเป็นระดับเขียว ใส่ Gemini ได้</aside>
 </section>
 
 <section class="s" aria-label="กรณีศึกษา">
@@ -222,7 +219,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">88 คน ข้อมูลไม่เยอะ แต่กับดักเยอะนะครับ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) เล่าเรื่องสั้น ๆ ภาคีทำกิจกรรมขยับกายในสี่ตำบล ตำบลละ 22 คน ถามนาทีกิจกรรมทางกายต่อสัปดาห์ทั้งก่อนและหลัง ค่าตั้งต้นราวร้อยละ 30–40 ออกแบบตามข้อมูลจริง เช่น โครงการของกองทุนสุขภาพตำบลแห่งหนึ่งปีงบ 2567 รายงานว่าผู้สูงอายุในพื้นที่ถึงเกณฑ์เพียงร้อยละ 34 ในกรอบประเมินผลของ CDC (2024) ช่วงนี้อยู่ขั้นที่ 4 คือรวบรวมหลักฐานที่น่าเชื่อถือ ส่วนการสรุปและนำไปใช้อยู่ในหัวข้อ F</aside>
 </section>
 
 <section class="s" aria-label="ไฟล์และคำอธิบายคอลัมน์">
@@ -245,7 +241,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ตารางนี้แบบยาว คนหนึ่งมี 2 แถว ก่อนกับหลัง</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ให้ทุกกลุ่มดาวน์โหลดไฟล์ไว้ก่อน ถ้าเน็ตช้า ทีมงานควรมีไฟล์ในแฟลชไดรฟ์หรือแชร์ผ่าน Drive ไว้แล้ว ไฟล์นี้เป็นแบบยาว ซึ่งเหมาะกับ pivot table ในสถานี 3 ต่างจากแบบกว้างที่แนะนำในหัวข้อ C ตัวอักษร A–G คือคอลัมน์ใน Sheets ที่สูตรจะอ้างถึง แท็บนี้คือ data dictionary ที่พูดถึงในหัวข้อ C</aside>
 </section>
 
 <section class="s" aria-label="แผน 4 สถานี">
@@ -277,7 +272,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">บัญชีฟรีมีโควตา ใช้ทีละคน เหมือนแบ่งกันกินขนม</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) บัญชีฟรีของแอป Gemini คิดโควตาตามปริมาณการประมวลผล รีเฟรชทุก 5 ชั่วโมงและมีเพดานรายสัปดาห์ ถ้าใช้บัญชีเดียวทั้งบ่ายเสี่ยงชนเพดาน จึงให้สลับบัญชีตามช่วง ทีมงานควรมีบัญชีสำรอง 3 บัญชี บัญชีฟรีใช้ปุ่ม Auto ซึ่งเลือกรุ่น 4 Hydrogen ให้ อาจช้าเมื่อทั้งห้องใช้พร้อมกัน ถ้าช้ามาก ให้ขยายสถานี 1 และย่อสถานี 4</aside>
 </section>
 
 <section class="s" aria-label="เปลี่ยนไม่ใช่เพราะเรา">
@@ -296,7 +290,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">จำการ์ด "คนหลุดออก" ไว้ เดี๋ยวจะเจอในไฟล์จริง</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) ไล่ห้าการ์ดเร็ว ๆ แล้วแอบบอกว่าในไฟล์มีหนึ่งในห้าข้อนี้ซ่อนอยู่ ให้คอยสังเกต (คือคนหลุดออกในตำบล ง) ประโยคแถบน้ำเงินเชื่อมกับ Lecture Note ข้อ 50 ตัวเลขที่เปลี่ยนเป็นข้อเท็จจริง ส่วนคำว่าเพราะโครงการเป็นข้อสันนิษฐานที่ต้องมีหลักฐานเพิ่ม</aside>
 </section>
 
 <section class="s" aria-label="มัธยฐานคืออะไร">
@@ -325,7 +318,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ค่าเฉลี่ยเหมือนรวมเงินทั้งหมู่บ้านแล้วหารเท่า มีเศรษฐีคนเดียวทุกคนก็ดูรวย</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ก่อนเห็นตัวเลขจริง ให้เห็นภาพมัธยฐานก่อน เรียงเจ็ดคนจากน้อยไปมาก คนที่สี่คือคนกลาง ได้ 90 นาที ค่าเฉลี่ยคือรวม 0+30+60+90+120+150+2,000 = 2,450 หาร 7 = 350 นาที ซึ่งไม่ใกล้ใครในกลุ่มเลย นอกจากคุณยายคนสุดท้าย สไลด์ถัดไปเป็นข้อมูลจริงจากไฟล์ที่เราจะใช้</aside>
 </section>
 
 <section class="s" aria-label="ค่าเฉลี่ยกับมัธยฐาน" id="mm">
@@ -375,7 +367,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">9,999 คือรหัส "ไม่ทราบ" ไม่ใช่คุณยายซุปเปอร์ฮีโร่</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) กดปุ่มให้ห้องเห็นเส้นค่าเฉลี่ยวิ่งไปขวาสุด นี่คือข้อมูลจริงจากไฟล์ที่กำลังจะใช้ คือตำบล ข รอบหลัง มีค่า 9,999 อยู่หนึ่งแถว ข้อมูลนาทีกิจกรรมทางกายเบ้ขวาเสมอ มีคนที่ได้ 0 และมีไม่กี่คนที่ได้สูงมาก จึงควรรายงานมัธยฐานคู่กับค่าเฉลี่ย กดปุ่มอีกครั้งเพื่อเอาออก</aside>
 </section>
 
 <section class="s" aria-label="เกณฑ์ WHO">
@@ -399,7 +390,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ตัดค่าผิดปกติด้วยเกณฑ์ ไม่ใช่ด้วยความรู้สึก</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) WHO GPAQ Analysis Guide กำหนดว่าถ้าโดเมนใดเกิน 16 ชั่วโมงต่อวัน ให้ตัดรายนั้นออกจากการวิเคราะห์ทั้งหมด คิดเป็น 6,720 นาทีต่อสัปดาห์ ส่วนตัวเลข 2,520 นาทีเคยอยู่ในร่างเดิมว่าเป็นค่าเป็นไปไม่ได้ แต่ผู้สูงอายุที่ทำนาอยู่ทำได้จริง เราจึงใช้ 9,999 เป็นกับดักแทน ทั้งสองตัวเลขนี้ต้องเขียนลงในคำสั่งให้ AI ตรง ๆ</aside>
 </section>
 
 <section class="s" aria-label="วิธีแนบไฟล์ใน Gemini">
@@ -416,7 +406,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">ไม่เห็นชื่อไฟล์ขึ้น = ยังไม่ได้แนบ AI จะตอบมั่ว ๆ ไปเลย</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) เดินสาธิตบนจอจริงไปพร้อมกัน ชื่อเมนูภาษาไทยอาจต่างจากภาพเล็กน้อย จุดที่คนพลาดบ่อยคือกดส่งก่อนไฟล์อัปโหลดเสร็จ ให้รอจนเห็นชื่อไฟล์มีเครื่องหมายถูกก่อน ถ้าใช้มือถือ ปุ่ม + อยู่ตำแหน่งเดียวกัน</aside>
 </section>
 
 <section class="s lab" aria-label="สถานี 1 สำรวจ" id="l1">
@@ -441,7 +430,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
       <img class="bear" src="mascot.webp" alt="">
     </div>
   </div>
-  <aside class="n">(5 นาที) เฉลย: ไฟล์มี 173 แถว รอบ pre 88 แถว รอบ post 85 แถว (84 คน บวกแถวซ้ำ 1) A17 รอบ post ซ้ำ C12 รอบ pre ว่าง B08 รอบ post เป็น 9,999 ตำบล ง มีข้อมูลรอบหลังแค่ 18 คน ขาด D04 D09 D15 D21 ซึ่งทั้งสี่คนใช้อุปกรณ์ช่วยเดิน ถ้ากลุ่มไหนเห็นข้อสุดท้ายเอง ให้คะแนนพิเศษ เพราะนี่คือกับดักที่ใหญ่ที่สุดของวันนี้ ถ้า Gemini ไม่แสดงโค้ด ให้จดไว้ แล้วไปตรวจจำนวนแถวใน Sheets ในสถานี 3</aside>
 </section>
 
 <section class="s" aria-label="เฉลยสถานี 1">
@@ -459,7 +447,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">กล่องเหลือง จดไว้ เดี๋ยวมันจะกลับมาหลอกเรา</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ถามห้องว่ากลุ่มไหน AI บอกครบทั้ง 5 ข้อ ยังไม่ต้องอธิบายว่าแต่ละข้อทำให้ผิดอย่างไร เก็บไว้เฉลยกับดักตอนท้าย กล่องเหลืองสำคัญที่สุด ถ้า AI ไม่ได้บอกเอง แปลว่ามันไม่ได้มองว่าเรื่องนี้สำคัญ แต่เรามอง</aside>
 </section>
 
 <section class="s" aria-label="หน้าจอคำตอบที่ดี">
@@ -493,7 +480,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
       </div>
     </div>
   </div>
-  <aside class="n">(1 นาที) เป็นหน้าจอจำลองของคำตอบที่ดี ไม่ได้รับประกันว่า Gemini จะตอบแบบนี้ ยังไม่มีเอกสารทางการยืนยันว่าบัญชีฟรีแสดงโค้ดทุกครั้ง วิทยากรต้องทดสอบกับบัญชีฟรีภายใน 18 ธ.ค. ถ้าไม่แสดงโค้ด แผนสำรองคือสถานี 3 ตรวจใน Sheets ทุกกลุ่ม</aside>
 </section>
 
 <section class="s" aria-label="อ่านคำสั่งสถานี 2 ทีละส่วน">
@@ -511,7 +497,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">ไม่ต้องพิมพ์เอง กดคัดลอกหน้าถัดไปได้เลย แค่รู้ว่าแต่ละท่อนมีไว้ทำไม</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ชี้ว่านี่คือใบมอบหมายงาน 6 ช่องจากหัวข้อ C ที่ใช้จริง สามช่องบนคือ R–T–F สามช่องล่างคือข้อกำหนดที่กันกับดักที่เพิ่งเจอในสถานี 1 ผู้เรียนไม่ต้องจำ แค่รู้ว่าถ้าลบท่อนไหนออก AI จะเดาแทนเรื่องนั้น</aside>
 </section>
 
 <section class="s lab" aria-label="สถานี 2 วิเคราะห์" id="l2">
@@ -534,7 +519,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
       <img class="bear" src="mascot.webp" alt="">
     </div>
   </div>
-  <aside class="n">(7 นาที) เฉลยหลังตัด 3 แถว (ใช้ 170 แถว) แยกตำบล ก่อน → หลัง: ก n 22 → 22 มัธยฐาน 85 → 152.5 ร้อยละถึงเกณฑ์ 31.8 → 54.5 · ข n 22 → 21 มัธยฐาน 90 → 155 ร้อยละ 31.8 → 52.4 ค่าเฉลี่ยหลัง 176.0 · ค n 21 → 22 มัธยฐาน 85 → 147.5 ร้อยละ 28.6 → 50.0 · ง n 22 → 18 มัธยฐาน 85 → 115 ร้อยละ 31.8 → 38.9 รวมทุกตำบล ร้อยละถึงเกณฑ์ 31.0 → 49.4 คนที่มีข้อมูลครบสองรอบ 82 คน ถ้าใครเห็นว่าตำบล ง ดีขึ้น 30 นาที อย่าเพิ่งเฉลย ให้เก็บไว้เปิดตอนเฉลยกับดัก</aside>
 </section>
 
 <section class="s" aria-label="เฉลยสถานี 2">
@@ -555,7 +539,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">แถว ง สีเหลือง ดูเหมือนดีขึ้นนิดหน่อย อย่าเพิ่งเชื่อนะครับ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) ร้อยละปัดเป็นจำนวนเต็มให้อ่านง่าย ตัวเลขละเอียด: ก 31.8 → 54.5, ข 31.8 → 52.4, ค 28.6 → 50.0, ง 31.8 → 38.9, รวม 31.0 → 49.4 ค่าเฉลี่ยหลังตำบล ข 176.0 ถ้ากลุ่มไหนได้ค่าเฉลี่ยตำบล ข เป็น 600 กว่า แปลว่า AI ไม่ได้ตัด 9,999 ออก ให้เก็บไว้คุยในสถานี 3 แถว ง เก็บไว้เฉลยตอนท้าย</aside>
 </section>
 
 <section class="s" aria-label="เปิดไฟล์ใน Sheets และวางสูตร">
@@ -587,7 +570,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">วางสูตรในช่องว่างนอกตาราง อย่าวางทับข้อมูลนะครับ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) สาธิตบนจอจริง ถ้า Drive ขึ้นตัวเลือกว่าจะนำเข้าแบบไหน ให้เลือกแทนที่สเปรดชีต และตัวคั่นตรวจหาอัตโนมัติ วางสูตรในคอลัมน์ J ที่ว่างอยู่ เพื่อไม่ทับข้อมูล เรื่องจุลภาคกับอัฒภาคขึ้นกับการตั้งค่าภาษาของไฟล์ ต้องทดสอบก่อนวันงาน</aside>
 </section>
 
 <section class="s" aria-label="หน้าจอ Pivot table">
@@ -620,7 +602,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
       </div>
     </div>
   </div>
-  <aside class="n">(1 นาที) Pivot table คือทางลัดสำหรับคนไม่ถนัดสูตร ต้องลบแถวซ้ำก่อน เพราะ pivot ไม่รู้ว่า A17 ซ้ำ ตัวกรองค่าใช้ "กรองตามเงื่อนไข" ไม่เกิน 6,720 และช่องว่างจะไม่ถูกนับในมัธยฐานเอง ตัวเลขในภาพคือผลจริงหลังล้างข้อมูลแล้ว ช่องสีเหลืองของตำบล ง เก็บไว้ก่อน เดี๋ยวเฉลยว่าทำไมดูดีเกินจริง เมนูภาษาไทยอาจใช้ชื่อต่างจากนี้เล็กน้อย</aside>
 </section>
 
 <section class="s lab" aria-label="สถานี 3 ตรวจใน Sheets" id="l3">
@@ -641,7 +622,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
       <img class="bear" src="mascot.webp" alt="">
     </div>
   </div>
-  <aside class="n">(7 นาที) เปิดไฟล์ CSV ใน Google Sheets (ไฟล์ → นำเข้า หรือลากไฟล์ลง Drive แล้วเปิดด้วย Sheets) คอลัมน์ A ถึง G ตรงกับ codebook ให้แต่ละกลุ่มเลือกตัวเลข 2 ตัวจากคำตอบของ AI ในสถานี 2 มาเทียบ แล้วเขียนใบตรวจ ค่าเฉลี่ยดิบ 622.5 ทำให้เห็นทันทีว่า 9,999 ทำอะไรกับตัวเลข ถ้าสูตรขึ้น error ให้ลองเปลี่ยนเครื่องหมายจุลภาคเป็นอัฒภาค ซึ่งขึ้นกับการตั้งค่าภาษาของไฟล์ ทุกสูตรควรทดสอบกับบัญชีฟรีก่อนวันงาน</aside>
 </section>
 
 <section class="s" aria-label="เฉลยสถานี 3">
@@ -658,7 +638,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">ตัวเลข AI กับ Sheets ตรงกัน ค่อยกล้าเอาไปพูดต่อ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) ถามว่ากี่กลุ่มที่ตัวเลข AI ตรงกับ Sheets กลุ่มที่ไม่ตรง ส่วนใหญ่เป็นเพราะ AI ไม่ได้ตัด 9,999 หรือนับแถวซ้ำ ให้อ่านใบตรวจของกลุ่มนั้นให้ห้องฟัง นี่คือหัวใจของ Human in the loop ที่พูดไว้ตอนเช้า</aside>
 </section>
 
 <section class="s" aria-label="กราฟที่อ่านง่าย">
@@ -683,7 +662,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">กราฟที่ดีไม่ต้องให้คนอ่านเดาว่าจะสื่ออะไร</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) กราฟนี้เรียกว่า dumbbell หรือ slope chart วาดจากข้อมูลจริงของไฟล์ เฉพาะคนที่มีข้อมูลครบสองรอบ ตำบล ง ที่ไม่ขยับเห็นทันทีเป็นเส้นสั้นสีแดง หลักการมาจาก Cleveland &amp; McGill (1984) ที่พบว่าคนอ่านตำแหน่งบนแกนร่วมได้แม่นที่สุด และจาก Storytelling with Data ของ Knaflic ที่ให้ตัดสิ่งรก เน้นจุดเดียว และตั้งชื่อกราฟเป็นข้อสรุป</aside>
 </section>
 
 <section class="s lab" aria-label="สถานี 4 กราฟ" id="l4">
@@ -702,7 +680,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
       <img class="bear" src="mascot.webp" alt="">
     </div>
   </div>
-  <aside class="n">(6 นาที) Help ของ Google ยืนยันว่าแอป Gemini สร้างกราฟจากสเปรดชีตได้และกด Edit เปลี่ยนชนิดกราฟได้ แต่ยังไม่พบข้อมูลว่าแสดงอักษรไทยในกราฟได้ไหม ต้องทดสอบก่อนวันงาน ถ้าเป็นภาพจาก matplotlib อักษรไทยอาจกลายเป็นกล่องสี่เหลี่ยม แผนสำรองคือใช้ป้ายอังกฤษหรือทำกราฟใน Sheets เฉลยเป็นร้อยละเฉพาะคนที่มีข้อมูลครบ ตำบล ง เท่าเดิม 38.9 ชวนห้องดูว่าชื่อกราฟของแต่ละกลุ่มเขียนว่าอะไร กลุ่มไหนเขียนว่า "โครงการได้ผล" ให้ช่วยกันแก้</aside>
 </section>
 
 <section class="s" aria-label="เฉลยสถานี 4">
@@ -733,7 +710,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">ชื่อกราฟคือประโยคที่อยากให้ผู้ให้ทุนจำ ไม่ใช่ "กราฟแสดงข้อมูล"</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1 นาที) กราฟเฉลยใช้เฉพาะคนที่มีข้อมูลครบสองรอบ ตัวเลขละเอียด ก 31.8 → 54.5, ข 28.6 → 52.4, ค 28.6 → 52.4, ง 38.9 → 38.9 ตำบล ง ใช้สีแดงเพื่อเน้นจุดเดียว ให้ห้องโหวตกราฟของกลุ่มที่ชื่อกราฟดีที่สุด ถ้ากราฟของ AI เป็นอักษรไทยกล่องสี่เหลี่ยม ใช้เป็นบทเรียนว่าต้องตรวจทุกครั้ง</aside>
 </section>
 
 <section class="s" aria-label="เฉลยกับดัก">
@@ -749,7 +725,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">3 ข้อแรก AI มักเจอ ข้อที่ 4 คนต้องเป็นคนเจอ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) ถามห้องทีละข้อว่ากลุ่มไหนเจอเอง กลุ่มไหน AI เจอ สามข้อแรกเป็นความผิดเชิงเทคนิคที่สั่งให้ AI ตรวจได้ถ้าเราเขียนกติกาไว้ ข้อสี่ไม่ใช่ความผิดของไฟล์ แต่เป็นความจริงของโครงการที่ตัวเลขซ่อนไว้ AI ตอบได้ว่ามีคนหายไป แต่คนที่รู้จักพื้นที่ต้องเป็นคนถามว่าทำไม</aside>
 </section>
 
 <section class="s" aria-label="ตำบล ง และคนที่หายไป">
@@ -774,7 +749,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">ตัวเลขดีขึ้นเพราะคนที่ลำบากที่สุดหายไป นี่ไม่ใช่ข่าวดีนะครับ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) สไลด์สำคัญที่สุดของหัวข้อ D ถ้าดูทุกคนที่มีข้อมูล ตำบล ง ดูดีขึ้น 30 นาที แต่ถ้าดูเฉพาะคนเดิมที่มีข้อมูลครบ มัธยฐานขยับแค่ 110 เป็น 115 และส่วนต่างรายคนมีมัธยฐานเป็น 0 สิ่งที่เปลี่ยนคือองค์ประกอบของกลุ่ม ไม่ใช่พฤติกรรม นี่คือ "คนหลุดออก" จากอุ่นเครื่องข้อ 1 ข้อค้นพบนี้จะเป็นวัตถุดิบของหัวข้อ E (ฟังเสียงจากรายงานภาคสนามว่าทำไมหายไป) และหัวข้อ F (ข้อเสนอ เช่น กิจกรรมนั่งเก้าอี้)</aside>
 </section>
 
 <section class="s" aria-label="เขียนข้อสังเกต">
@@ -789,7 +763,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">ข้อสังเกต 3 ข้อนี้ คือวัตถุดิบของบ่ายนี้ทั้งหมด</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(1.5 นาที) อ่านสองกล่องเทียบกัน ข้อสังเกตที่ดีคือประโยคที่คนอื่นตรวจได้จากตาราง ให้แต่ละกลุ่มใช้คำสั่งนี้ในแชตเดิม แล้วนำข้อสังเกตทั้ง 3 ข้อติดตัวไปหัวข้อ E และ F ห้ามลืมเขียนใบตรวจของข้อสังเกตอย่างน้อย 1 ข้อ ตัวเลข "เพิ่มราว 23 จุด" คิดจากคนที่มีข้อมูลครบของตำบล ก ข ค ซึ่งเพิ่ม 22.7, 23.8 และ 23.8 จุด</aside>
 </section>
 
 <section class="s" aria-label="สรุปหัวข้อ D">
@@ -804,7 +777,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">ตัวเลขบอกว่าใครหายไป รายงานภาคสนามจะบอกว่าทำไม</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(30 วินาที) ให้ทั้งห้องพูดสองประโยคนี้พร้อมกัน แล้วเชื่อมไปหัวข้อ E ซึ่งจะใช้ Gemini Notebook อ่านรายงานภาคสนามเพื่อตอบคำถามที่ตัวเลขตอบไม่ได้ ว่าทำไมผู้ใช้อุปกรณ์ช่วยเดินในตำบล ง หายไป ถ้ารายงานภาคสนามในกรณีศึกษายังไม่มีเรื่องนี้ ต้องเพิ่มให้สอดคล้องกัน</aside>
 </section>
 
 <section class="s" aria-label="สไลด์สำรอง">
@@ -819,7 +791,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">ไม่ต้องใช้ทุกหน้า หยิบเฉพาะที่ห้องต้องการ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">หน้าคั่น ไม่นับเวลา สไลด์หลังจากนี้ใช้เมื่อมีเวลาเหลือ หรือเมื่อห้องติดปัญหา</aside>
 </section>
 
 <section class="s" aria-label="แก้ปัญหาที่เจอบ่อย">
@@ -837,7 +808,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">ติดปัญหาไม่ใช่เรื่องน่าอาย คือบทเรียนว่าเครื่องมือฟรีมีข้อจำกัด</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">ใช้เมื่อมีกลุ่มติดปัญหา ทีมงานผู้ช่วยควรถ่ายรูปหน้านี้ไว้ในมือถือ ข้อที่ต้องทดสอบก่อนวันงาน: ปุ่มแสดงโค้ด ภาษาไทยในกราฟ และเครื่องหมายคั่นในสูตร</aside>
 </section>
 
 <section class="s" aria-label="ระดับสถิติ">
@@ -866,7 +836,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">AI ให้ p-value ได้ใน 3 วินาที แต่อธิบายผู้ให้ทุนไม่ได้ ก็ยังไม่ควรใช้</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(สำรอง · 1 นาที) ฝั่งซ้ายคือสิ่งที่ภาคีทุกคนอธิบายได้เอง ฝั่งขวาให้รู้ชื่อไว้ เผื่อ AI เสนอขึ้นมาเอง ซึ่งมันชอบเสนอ ถ้า AI ทำ Wilcoxon ให้ ไม่ใช่เรื่องผิด แต่ต้องมีคนที่อธิบายได้ว่ามันแปลว่าอะไร และระวังว่าการทดสอบเหล่านี้ตอบคำถามว่า "เปลี่ยนจริงไหม" ไม่ได้ตอบว่า "เปลี่ยนเพราะโครงการ"</aside>
 </section>
 
 <section class="s" aria-label="AI ผิดตรงไหนบ่อย">
@@ -882,7 +851,6 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
     </div>
     <div class="side"><div class="say">ให้ลูกเขียนการบ้านเอง ตรวจเอง ได้เต็มทุกข้อแน่นอนครับ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-  <aside class="n">(สำรอง · 1 นาที) DAComp (ธ.ค. 2025) พบว่าร้อยละ 59 ของความผิดในงานวิเคราะห์ข้อมูลเป็นความผิดตอนรันโค้ดและคำนวณ มีกรณีหนึ่งที่ใช้ 9,073 แถวจาก 11,838 แถว จึงต้องถามจำนวนแถวทุกครั้ง ส่วน InfiAgent-DABench (Hu et al., ICML 2024) ให้ GPT-4 เป็นผู้ตรวจ ได้ผลตรงกับผู้เชี่ยวชาญเฉลี่ยราวร้อยละ 67 ผู้วิจัยเองบอกว่ายังไม่น่าพอใจ ทางที่ดีกว่าคือคนตรวจด้วยเครื่องมืออื่น ซึ่งก็คือ Sheets ในสถานีถัดไป</aside>
 </section>
 
 <script type="application/json" id="csvdata">"resp_id,tambon,sex,age_group,walking_aid,round,pa_min_week\nA01,\u0e01,M,60-69,0,pre,300\nA02,\u0e01,F,70-79,0,pre,100\nA03,\u0e01,F,70-79,0,pre,420\nA04,\u0e01,M,60-69,0,pre,80\nA05,\u0e01,F,70-79,0,pre,120\nA06,\u0e01,F,60-69,0,pre,210\nA07,\u0e01,F,80+,0,pre,30\nA08,\u0e01,F,80+,0,pre,60\nA09,\u0e01,F,80+,0,pre,90\nA10,\u0e01,M,60-69,1,pre,0\nA11,\u0e01,F,70-79,0,pre,20\nA12,\u0e01,F,70-79,0,pre,180\nA13,\u0e01,M,60-69,0,pre,40\nA14,\u0e01,M,70-79,0,pre,45\nA15,\u0e01,M,70-79,0,pre,160\nA16,\u0e01,F,60-69,0,pre,240\nA17,\u0e01,M,60-69,1,pre,0\nA18,\u0e01,M,60-69,0,pre,0\nA19,\u0e01,F,70-79,0,pre,150\nA20,\u0e01,F,60-69,0,pre,140\nA21,\u0e01,F,60-69,0,pre,75\nA22,\u0e01,M,70-79,0,pre,60\nB01,\u0e02,M,60-69,0,pre,45\nB02,\u0e02,M,70-79,0,pre,80\nB03,\u0e02,M,80+,0,pre,85\nB04,\u0e02,F,60-69,0,pre,0\nB05,\u0e02,M,70-79,0,pre,155\nB06,\u0e02,F,70-79,0,pre,95\nB07,\u0e02,F,80+,0,pre,145\nB08,\u0e02,M,80+,0,pre,245\nB09,\u0e02,M,60-69,0,pre,65\nB10,\u0e02,F,70-79,1,pre,0\nB11,\u0e02,F,70-79,0,pre,50\nB12,\u0e02,F,70-79,0,pre,185\nB13,\u0e02,M,60-69,0,pre,35\nB14,\u0e02,F,80+,0,pre,125\nB15,\u0e02,M,60-69,0,pre,105\nB16,\u0e02,F,70-79,0,pre,65\nB17,\u0e02,M,60-69,0,pre,215\nB18,\u0e02,F,60-69,0,pre,305\nB19,\u0e02,F,80+,0,pre,425\nB20,\u0e02,F,60-69,1,pre,0\nB21,\u0e02,M,60-69,0,pre,25\nB22,\u0e02,M,60-69,0,pre,165\nC01,\u0e04,F,60-69,0,pre,145\nC02,\u0e04,F,60-69,1,pre,0\nC03,\u0e04,F,60-69,0,pre,40\nC04,\u0e04,F,60-69,0,pre,295\nC05,\u0e04,F,70-79,0,pre,15\nC06,\u0e04,M,70-79,0,pre,135\nC07,\u0e04,F,70-79,0,pre,155\nC08,\u0e04,F,80+,0,pre,55\nC09,\u0e04,F,60-69,0,pre,85\nC10,\u0e04,M,80+,1,pre,0\nC11,\u0e04,F,60-69,0,pre,175\nC12,\u0e04,F,70-79,0,pre,\nC13,\u0e04,F,60-69,0,pre,95\nC14,\u0e04,M,70-79,0,pre,205\nC15,\u0e04,M,70-79,0,pre,235\nC16,\u0e04,F,60-69,0,pre,0\nC17,\u0e04,M,60-69,0,pre,25\nC18,\u0e04,F,60-69,0,pre,70\nC19,\u0e04,F,60-69,0,pre,75\nC20,\u0e04,M,60-69,0,pre,35\nC21,\u0e04,M,60-69,0,pre,415\nC22,\u0e04,F,60-69,0,pre,115\nD01,\u0e07,F,70-79,0,pre,40\nD02,\u0e07,F,60-69,0,pre,150\nD03,\u0e07,M,70-79,0,pre,100\nD04,\u0e07,M,80+,1,pre,0\nD05,\u0e07,F,60-69,0,pre,60\nD06,\u0e07,F,70-79,0,pre,140\nD07,\u0e07,F,80+,0,pre,75\nD08,\u0e07,F,70-79,0,pre,180\nD09,\u0e07,F,70-79,1,pre,0\nD10,\u0e07,F,60-69,0,pre,60\nD11,\u0e07,F,70-79,0,pre,120\nD12,\u0e07,F,70-79,0,pre,420\nD13,\u0e07,F,70-79,0,pre,30\nD14,\u0e07,F,60-69,0,pre,240\nD15,\u0e07,F,70-79,1,pre,20\nD16,\u0e07,M,60-69,0,pre,160\nD17,\u0e07,F,80+,0,pre,45\nD18,\u0e07,F,60-69,0,pre,300\nD19,\u0e07,M,70-79,0,pre,80\nD20,\u0e07,F,60-69,0,pre,90\nD21,\u0e07,F,80+,1,pre,0\nD22,\u0e07,M,70-79,0,pre,210\nA01,\u0e01,M,60-69,0,post,420\nA02,\u0e01,F,70-79,0,post,130\nA03,\u0e01,F,70-79,0,post,480\nA04,\u0e01,M,60-69,0,post,120\nA05,\u0e01,F,70-79,0,post,330\nA06,\u0e01,F,60-69,0,post,300\nA07,\u0e01,F,80+,0,post,150\nA08,\u0e01,F,80+,0,post,70\nA09,\u0e01,F,80+,0,post,210\nA10,\u0e01,M,60-69,1,post,20\nA11,\u0e01,F,70-79,0,post,60\nA12,\u0e01,F,70-79,0,post,180\nA13,\u0e01,M,60-69,0,post,100\nA14,\u0e01,M,70-79,0,post,160\nA15,\u0e01,M,70-79,0,post,240\nA16,\u0e01,F,60-69,0,post,270\nA17,\u0e01,M,60-69,1,post,40\nA17,\u0e01,M,60-69,1,post,40\nA18,\u0e01,M,60-69,0,post,0\nA19,\u0e01,F,70-79,0,post,155\nA20,\u0e01,F,60-69,0,post,200\nA21,\u0e01,F,60-69,0,post,90\nA22,\u0e01,M,70-79,0,post,140\nB01,\u0e02,M,60-69,0,post,95\nB02,\u0e02,M,70-79,0,post,145\nB03,\u0e02,M,80+,0,post,155\nB04,\u0e02,F,60-69,0,post,0\nB05,\u0e02,M,70-79,0,post,305\nB06,\u0e02,F,70-79,0,post,160\nB07,\u0e02,F,80+,0,post,205\nB08,\u0e02,M,80+,0,post,9999\nB09,\u0e02,M,60-69,0,post,135\nB10,\u0e02,F,70-79,1,post,75\nB11,\u0e02,F,70-79,0,post,45\nB12,\u0e02,F,70-79,0,post,425\nB13,\u0e02,M,60-69,0,post,105\nB14,\u0e02,F,80+,0,post,185\nB15,\u0e02,M,60-69,0,post,245\nB16,\u0e02,F,70-79,0,post,125\nB17,\u0e02,M,60-69,0,post,215\nB18,\u0e02,F,60-69,0,post,335\nB19,\u0e02,F,80+,0,post,485\nB20,\u0e02,F,60-69,1,post,65\nB21,\u0e02,M,60-69,0,post,25\nB22,\u0e02,M,60-69,0,post,165\nC01,\u0e04,F,60-69,0,post,195\nC02,\u0e04,F,60-69,1,post,65\nC03,\u0e04,F,60-69,0,post,95\nC04,\u0e04,F,60-69,0,post,415\nC05,\u0e04,F,70-79,0,post,55\nC06,\u0e04,M,70-79,0,post,155\nC07,\u0e04,F,70-79,0,post,175\nC08,\u0e04,F,80+,0,post,85\nC09,\u0e04,F,60-69,0,post,150\nC10,\u0e04,M,80+,1,post,0\nC11,\u0e04,F,60-69,0,post,265\nC12,\u0e04,F,70-79,0,post,135\nC13,\u0e04,F,60-69,0,post,325\nC14,\u0e04,M,70-79,0,post,475\nC15,\u0e04,M,70-79,0,post,205\nC16,\u0e04,F,60-69,0,post,35\nC17,\u0e04,M,60-69,0,post,15\nC18,\u0e04,F,60-69,0,post,115\nC19,\u0e04,F,60-69,0,post,145\nC20,\u0e04,M,60-69,0,post,125\nC21,\u0e04,M,60-69,0,post,295\nC22,\u0e04,F,60-69,0,post,235\nD01,\u0e07,F,70-79,0,post,40\nD02,\u0e07,F,60-69,0,post,155\nD03,\u0e07,M,70-79,0,post,110\nD05,\u0e07,F,60-69,0,post,60\nD06,\u0e07,F,70-79,0,post,145\nD07,\u0e07,F,80+,0,post,70\nD08,\u0e07,F,70-79,0,post,185\nD10,\u0e07,F,60-69,0,post,55\nD11,\u0e07,F,70-79,0,post,120\nD12,\u0e07,F,70-79,0,post,430\nD13,\u0e07,F,70-79,0,post,25\nD14,\u0e07,F,60-69,0,post,240\nD16,\u0e07,M,60-69,0,post,150\nD17,\u0e07,F,80+,0,post,45\nD18,\u0e07,F,60-69,0,post,290\nD19,\u0e07,M,70-79,0,post,85\nD20,\u0e07,F,60-69,0,post,90\nD22,\u0e07,M,70-79,0,post,215\n"</script>
@@ -894,31 +862,29 @@ df[df.pa_min_week &gt; 6720]                # B08 post</div>
   <button id="prev" aria-label="สไลด์ก่อนหน้า">‹</button>
   <span id="pos">1</span>
   <button id="next" aria-label="สไลด์ถัดไป">›</button>
-  <button id="nb">บทพูด (N)</button>
+  
   <button id="fs">เต็มจอ (F)</button>
 </nav>
-<div class="notes" id="notes" role="region" aria-label="บทพูดของวิทยากร"></div>
 
 <script>
 {
 const deck=document.getElementById('deck');
 const slides=[...deck.querySelectorAll('.s')];
 const pos=document.getElementById('pos');
-const notes=document.getElementById('notes');
+
 let cur=0;
-function show(){pos.textContent=(cur+1)+' / '+slides.length;const n=slides[cur].querySelector('.n');notes.innerHTML='<b>บทพูด สไลด์ '+(cur+1)+'</b><br>'+(n?n.innerHTML:'')}
+function show(){pos.textContent=(cur+1)+' / '+slides.length}
 function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});show()}
 const seen=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);show()}}},{root:deck,threshold:[.6]});
 slides.forEach(s=>seen.observe(s));
 document.getElementById('prev').onclick=()=>go(cur-1);
 document.getElementById('next').onclick=()=>go(cur+1);
-document.getElementById('nb').onclick=()=>notes.classList.toggle('on');
+
 document.getElementById('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>{})}catch(e){}};
 addEventListener('keydown',e=>{
   if(e.target.closest&&e.target.closest('button')&&e.key===' ')return;
   if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
-  else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on')}
   else if(e.key==='f'||e.key==='F'){document.getElementById('fs').click()}
   else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
 });
