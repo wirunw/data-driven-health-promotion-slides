@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 0 · รู้จัก Gemini และ Gemini Notebook</title>
+<meta name="claude:search" content="ชุดสไลด์ HTML หัวข้อ 0 รู้จัก Gemini ก่อนลงมือ แผนที่ฟีเจอร์ บัญชีฟรีได้อะไร Deep Research Canvas Gemini Notebook Task Skills เลือกเครื่องมือให้ถูกงาน เส้นทางทั้งวัน ตรวจการเข้าใช้ หมีเภสัชกรเล่าเรื่อง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching for non-technical health workers, warm and funny, a bear pharmacist narrates
+   IDEA a clinic-poster deck: one concept per board, drawn as a flowchart, an infographic or a mock screen, then a lab to try it
+   PICTURE every slide is mostly picture; mascot and bubble live in a fixed right column so the board is always full
+   COLOUR Pharm TU red header, gold rule, parchment ground; navy and pharmacy green for working parts; green boards = labs
+   TYPE Sarabun 800 titles + Sarabun 400 body, all sizes in container units so a slide scales as one picture
+   LAYOUT 16:9 boards in a horizontal snap scroller; content grid fills header-to-footer; phones shrink the board whole */
+:root{--red:#C8102E;--crim:#8B0000;--gold:#F4CD00;--green:#006838;--sage:#4CAF50;--navy:#1D2D5F;--parch:#FDF8EE;--ink:#2C2C2C;--grey:#9E9E9E;--pearl:#E8E8E8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#1a1a1a;color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23C8102E%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2236%22%20width%3D%229%22%20height%3D%2216%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2227.5%22%20y%3D%2227%22%20width%3D%229%22%20height%3D%2225%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2216%22%20width%3D%229%22%20height%3D%2236%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M12%2026%20L30%2017%20L40%2021%20L53%209%22%20fill%3D%22none%22%20stroke%3D%22%23F4CD00%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%229%22%20r%3D%224%22%20fill%3D%22%23F4CD00%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../dl-shim.js"></script>
+<script src="../gate.js"></script>
+</head>
+<body>
+<style>
+.deck{height:calc(100% - 52px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;counter-reset:pg;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{--sw:min(calc(100vw - 24px),calc((100dvh - 76px)*16/9));flex:0 0 var(--sw);width:var(--sw);aspect-ratio:16/9;align-self:center;margin-inline:calc((100vw - var(--sw))/2);scroll-snap-align:center;background:var(--parch);position:relative;overflow:hidden;container-type:size;counter-increment:pg;border-radius:6px}
+.s::before{content:"";position:absolute;left:0;top:6.2cqw;bottom:2.8cqw;width:.6cqw;background:var(--red)}
+.s::after{content:"คณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์   |   pharm.tu.ac.th   |   " counter(pg);position:absolute;left:0;right:0;bottom:0;height:2.8cqw;background:var(--red);color:#fff;font-size:1.15cqw;display:flex;align-items:center;justify-content:center;white-space:pre}
+.s h2{position:absolute;left:0;right:0;top:0;height:6.2cqw;margin:0;padding:0 17cqw 0 8.4cqw;background:var(--red);color:#fff;font-size:2.75cqw;font-weight:800;line-height:1.1;display:flex;align-items:center;border-bottom:.35cqw solid var(--gold)}
+.s h2::before{content:"";position:absolute;left:1.6cqw;top:50%;transform:translateY(-50%);width:5.2cqw;height:5.2cqw;background:#fff url(pharmtu-emblem.png) center/86% no-repeat;border-radius:.6cqw;border:.15cqw solid var(--gold)}
+.s h2::after{content:attr(data-k);position:absolute;right:1.6cqw;top:50%;transform:translateY(-50%);font-size:1.25cqw;font-weight:600;color:var(--gold);border:.12cqw solid var(--gold);border-radius:99px;padding:.25cqw 1cqw;white-space:nowrap}
+.c{position:absolute;left:3.2cqw;right:2cqw;top:7.6cqw;bottom:3.8cqw;font-size:2cqw;line-height:1.45;display:grid;grid-template-columns:minmax(0,1fr);gap:2cqw}
+.c.wb{grid-template-columns:minmax(0,1fr) 15.5cqw}
+.main{display:flex;flex-direction:column;gap:1.4cqw;height:100%;min-height:0}
+.grow{flex:1;min-height:0}
+.side{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.8cqw;height:100%}
+.bear{width:14.5cqw;height:auto;display:block}
+.say{width:100%;background:#fff;border:.22cqw solid var(--navy);border-radius:1.4cqw;padding:.9cqw 1.1cqw;font-size:1.6cqw;line-height:1.35;color:var(--navy);font-weight:700;position:relative}
+.say::after{content:"";position:absolute;left:50%;bottom:-1.5cqw;border:.8cqw solid transparent;border-top:.8cqw solid var(--navy);transform:translateX(-50%)}
+.c p{margin:0}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.8cqw}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4cqw}
+.fillg{height:100%;align-items:stretch}
+.card{background:#fff;border:.15cqw solid var(--pearl);border-radius:1.2cqw;padding:1.3cqw 1.6cqw;display:flex;flex-direction:column;gap:.6cqw}
+.card.mid-c{justify-content:center}
+.card h3{margin:0;font-size:2.3cqw;line-height:1.2;color:var(--red)}
+.cl{border-left:.6cqw solid var(--red)}
+.big{font-size:6cqw;font-weight:800;line-height:1;color:var(--red);white-space:nowrap}
+.mid{font-size:2.6cqw;font-weight:700;line-height:1.25;color:var(--navy)}
+.sm{font-size:1.45cqw;color:#5b5b5b;line-height:1.4}
+.tag{display:inline-block;font-size:1.4cqw;font-weight:700;padding:.25cqw 1cqw;border-radius:99px;background:var(--navy);color:#fff;white-space:nowrap;align-self:flex-start}
+.tag.g{background:var(--green)}.tag.r{background:var(--red)}.tag.y{background:var(--gold);color:var(--ink)}
+.hl{background:linear-gradient(transparent 55%,rgba(244,205,0,.65) 55%);font-weight:700}
+.banner{background:var(--navy);color:#fff;border-radius:1.2cqw;padding:1.1cqw 1.8cqw;font-size:2.4cqw;font-weight:800;text-align:center;line-height:1.3}
+.banner.r{background:var(--red)}.banner.g{background:var(--green)}
+svg.fl{width:100%;height:100%;display:block;font-family:Sarabun,sans-serif}
+/* labs */
+.lab{background:var(--green)}
+.lab h2{background:var(--green)}
+.lab::before,.lab::after{background:#004d29}
+.lab .c{color:#fff;grid-template-columns:minmax(0,1fr) 15.5cqw}
+.steps{display:flex;flex-direction:column;gap:.9cqw}
+.step{display:flex;gap:1.1cqw;align-items:center;font-size:1.9cqw;line-height:1.35}
+.step>i{flex:none;font-style:normal;width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:1.9cqw;font-weight:800}
+.pbox{background:#fff;color:var(--ink);border-radius:1.1cqw;padding:1cqw 1.3cqw;display:flex;flex-direction:column;gap:.6cqw;min-height:0}
+.pbox .ph{display:flex;justify-content:space-between;align-items:center;gap:1cqw;font-weight:800;color:var(--green);font-size:1.7cqw}
+.pbox pre{margin:0;flex:1;font:1.6cqw/1.45 Sarabun,sans-serif;white-space:pre-wrap;background:#f5f8f6;border-left:.4cqw solid var(--green);padding:.7cqw 1cqw;border-radius:.5cqw;overflow:hidden}
+button{font:inherit;cursor:pointer}
+.cp{flex:none;font-size:1.35cqw;font-weight:800;border:0;border-radius:99px;padding:.5cqw 1.4cqw;background:var(--gold);color:var(--ink);min-height:2.8cqw}
+.rv{border:0;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:800;font-size:1.5cqw;padding:.6cqw 1.6cqw;min-height:3cqw;align-self:flex-start}
+.timer{background:#fff;color:var(--green);border-radius:1.4cqw;padding:1cqw;text-align:center;font-weight:800;width:100%}
+.timer .t{font-size:5cqw;line-height:1;font-variant-numeric:tabular-nums}
+.timer .lb{font-size:1.3cqw;color:#555;font-weight:600}
+.timer button{margin-top:.6cqw;border:0;border-radius:99px;background:var(--green);color:#fff;font-size:1.35cqw;font-weight:700;padding:.45cqw 1.4cqw;min-height:2.8cqw}
+.ans{display:none}.show .ans{display:flex}.show .q{display:none}
+/* mock UI */
+.win{background:#fff;border-radius:1.2cqw;border:.15cqw solid #d6d6d6;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.1);height:100%}
+.win .tb{background:#eef0f2;padding:.6cqw 1.2cqw;font-size:1.3cqw;color:#555;display:flex;gap:.6cqw;align-items:center}
+.win .tb b{width:1cqw;height:1cqw;border-radius:50%;background:#e06c5f;display:inline-block}
+.win .tb b+b{background:#e6c14f}.win .tb b+b+b{background:#69b56a}
+.win .tb span{margin-left:auto}
+.chat{padding:1.2cqw 1.4cqw;display:flex;flex-direction:column;gap:1cqw;flex:1;font-size:1.65cqw;line-height:1.4}
+.u{align-self:flex-end;background:#e3ecfd;border-radius:1.4cqw 1.4cqw .3cqw 1.4cqw;padding:.7cqw 1.2cqw;max-width:86%}
+.a{align-self:flex-start;background:#f3f3f3;border-radius:1.4cqw 1.4cqw 1.4cqw .3cqw;padding:.7cqw 1.2cqw;max-width:92%}
+.a.bad{background:#fde2e4}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:1.25cqw;background:#1d2d5f;color:#e8eef9;border-radius:.6cqw;padding:.7cqw 1cqw;white-space:pre}
+.inp{margin:0 1.2cqw 1.2cqw;border:.15cqw solid #ccc;border-radius:99px;padding:.7cqw 1.2cqw;display:flex;gap:1cqw;align-items:center;font-size:1.5cqw;color:#777}
+.inp .plus{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#eef0f2;display:grid;place-items:center;font-weight:800;color:#333}
+.inp .send{margin-left:auto;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:1.4cqw}
+.mk{position:absolute;width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:1.7cqw;display:grid;place-items:center;box-shadow:0 0 0 .4cqw rgba(200,16,46,.25)}
+.bar{display:grid;grid-template-columns:20cqw minmax(0,1fr) 7cqw;align-items:center;gap:1cqw}
+.bar i{display:block;height:3cqw;border-radius:.4cqw;background:var(--navy);transition:width .6s,background .3s}
+.bar span{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tok{display:inline-block;margin:.25cqw .15cqw;padding:.35cqw .8cqw;border-radius:.5cqw;font-weight:700}
+.k1{background:#fde2e4}.k2{background:#e2ecff}.k3{background:#fff2b3}.k4{background:#dff3e4}
+.tl{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:1.2cqw;height:100%}
+.tl .card{display:grid;grid-template-columns:9cqw minmax(0,1fr);gap:1.4cqw;align-items:center}
+.tl .yr{font-size:3.2cqw;font-weight:800;color:var(--red)}
+/* cover */
+.cover{background:linear-gradient(135deg,var(--red),var(--crim))}
+.cover::before{display:none}
+.cover::after{background:var(--crim)}
+.logo{position:absolute;left:2.4cqw;top:2.2cqw;background:#fff;border:.18cqw solid var(--gold);border-radius:.5cqw;padding:.7cqw 1.2cqw;display:flex;gap:.8cqw;align-items:center;color:var(--red);font-weight:800;font-size:1.6cqw;line-height:1.15}
+.logo .rx{font-size:3cqw;color:var(--green);font-family:Georgia,serif}
+.logo small{display:block;font-weight:500;color:var(--navy);font-size:1.15cqw}
+.ctitle{position:absolute;left:5cqw;top:12cqw;width:62cqw;color:#fff}
+.ctitle .kick{font-size:1.9cqw;color:var(--gold);font-weight:700}
+.ctitle h1{font-size:4.6cqw;line-height:1.12;margin:1.2cqw 0 1.8cqw;font-weight:800;letter-spacing:-.02em}
+.ctitle .rule{height:.4cqw;width:24cqw;background:var(--gold);margin-bottom:1.8cqw}
+.ctitle p{font-size:2cqw;margin:0;line-height:1.5}
+.cbear{position:absolute;right:4cqw;bottom:2.8cqw;height:48cqw;width:auto}
+.agenda{position:absolute;left:5cqw;bottom:5cqw;display:flex;gap:.8cqw;flex-wrap:wrap;width:60cqw}
+.agenda span{background:rgba(255,255,255,.14);border:.12cqw solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:.3cqw 1.1cqw;font-size:1.35cqw;white-space:nowrap}
+/* nav */
+.nav{height:52px;display:flex;align-items:center;justify-content:center;gap:10px;color:#ddd;font-size:14px;padding:0 12px}
+.nav button{min-width:44px;min-height:40px;border:1px solid #555;background:#2a2a2a;color:#fff;border-radius:8px;padding:0 12px}
+.nav button:focus-visible,.cp:focus-visible,.rv:focus-visible,.timer button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#pos{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.notes{position:fixed;left:50%;transform:translateX(-50%);bottom:60px;width:min(780px,calc(100vw - 24px));max-height:40vh;overflow:auto;background:#fffdf3;color:var(--ink);border:2px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+.notes.on{display:block}.notes b{color:var(--red)}
+.n{display:none}
+.big1 .pbox pre{font-size:2.1cqw;line-height:1.4}
+#lab3 .pbox pre{font-size:1.3cqw;line-height:1.26}
+.jobs .card{justify-content:space-between}.jobs .ill{flex:1;display:flex;align-items:center;justify-content:center;transform:scale(1.3)}.jobs .card{overflow:hidden}
+.eqc .card{justify-content:space-between;padding:1.6cqw 1.2cqw}.eqc .mid{font-size:3.2cqw}.eqc .sm{font-size:1.6cqw}
+</style>
+
+<style>
+.sg{border-collapse:collapse;width:100%;font-size:1.3cqw;background:#fff}
+.sg th{background:#f1f3f4;color:#555;font-weight:600;border:.1cqw solid #dadce0;padding:.3cqw .5cqw;text-align:left}
+.sg td{border:.1cqw solid #e3e3e3;padding:.35cqw .5cqw;white-space:nowrap}
+.sg td.x{background:#fde2e4;text-decoration:line-through;color:#a33}
+.sg td.ok{background:#dff3e4;font-weight:700;color:#0b5a32}
+.sg td.w{background:#fff2b3;font-weight:700}
+.sg .rn{background:#f1f3f4;color:#777;text-align:center;width:2.4cqw}
+.tgl{display:inline-block;width:4.6cqw;height:2.4cqw;border-radius:99px;background:#1a73e8;position:relative;flex:none}
+.tgl::after{content:"";position:absolute;top:.3cqw;right:.3cqw;width:1.8cqw;height:1.8cqw;border-radius:50%;background:#fff}
+.tgl.off{background:#bdc1c6}.tgl.off::after{right:auto;left:.3cqw}
+.srt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1cqw;flex:1;min-height:0}
+.srt .it{background:#fff;color:var(--ink);border-radius:1cqw;padding:1cqw 1.2cqw;font-size:2cqw;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between;gap:.4cqw;border-top:.6cqw solid #cfd8d3}
+.srt .it .ans{font-size:1.6cqw;font-weight:800;gap:.5cqw;align-items:center}
+.show .srt .it.G{border-top-color:var(--sage)}.show .srt .it.Y{border-top-color:var(--gold)}.show .srt .it.R{border-top-color:var(--red)}
+.dot{display:inline-block;width:1.4cqw;height:1.4cqw;border-radius:50%;flex:none}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 3cqw minmax(0,1fr);gap:.8cqw;align-items:center}
+.pair .b{background:#fff;color:var(--ink);border-radius:.9cqw;padding:1cqw 1.2cqw;font-size:1.85cqw;line-height:1.4}
+.pair .b.after{background:#e9f7ee;border-left:.5cqw solid var(--sage)}
+.pair i{font-style:normal;text-align:center;color:var(--gold);font-weight:800;font-size:2.4cqw}
+mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padding:0 .2cqw}
+.show mark.t{background:#ffd8dc}
+</style>
+<style>
+.mg td.m{background:#e8eefc;text-align:center;font-weight:700;color:var(--navy)}
+.mg td.c1{background:#ffe9a8}.mg td.c2{background:#ffd0d6}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.1cqw;flex:1;min-height:0}
+.fx .card{padding:.9cqw 1.2cqw;gap:.35cqw}
+.fx .card b{font-size:2.05cqw;color:var(--red);line-height:1.25}
+.fx .ef{font-size:1.65cqw;color:#5b5b5b;line-height:1.35}
+.fx code{display:block;font:1.42cqw/1.4 ui-monospace,Menlo,monospace;background:#f5f8f6;border-left:.35cqw solid var(--green);padding:.45cqw .7cqw;border-radius:.4cqw;overflow-wrap:anywhere}
+.fx .row{display:flex;flex-direction:column;gap:.5cqw;align-items:flex-end;margin-top:auto}
+.fx .row code{align-self:stretch}
+.fx .cp{font-size:1.15cqw;padding:.35cqw 1cqw;min-height:2.4cqw}
+.box6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.2cqw;flex:1;min-height:0}
+.box6 .card{gap:.4cqw;justify-content:center}
+.box6 .n6{width:3.6cqw;height:3.6cqw;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:2cqw;display:grid;place-items:center;flex:none}
+.box6 .hd{display:flex;gap:.9cqw;align-items:center;font-size:2.2cqw;font-weight:800;color:var(--navy);line-height:1.2}
+.box6 .ex{font-size:1.85cqw;color:#444;line-height:1.4}
+.chip{display:inline-block;background:#fff;border:.15cqw solid var(--pearl);border-radius:99px;padding:.45cqw 1.2cqw;font-size:1.9cqw;margin:.3cqw .2cqw;white-space:nowrap}
+.chip b{color:var(--red)}
+</style>
+<style>
+.lane{display:flex;flex-direction:column;gap:.6cqw;min-height:0}
+.lane .hd{border-radius:1cqw;padding:.7cqw 1cqw;color:#fff;font-weight:800;font-size:1.85cqw;text-align:center}
+.lane .it{background:#fff;border:.15cqw solid var(--pearl);border-radius:1cqw;padding:.6cqw .9cqw;display:flex;flex-direction:column;gap:.2cqw;flex:1;justify-content:center}
+.lane .it b{font-size:1.6cqw}.lane .it span{font-size:1.3cqw;color:#555}
+.lane .it em{font-style:normal;font-size:1.2cqw;font-weight:800;align-self:flex-start;border-radius:99px;padding:.1cqw .7cqw;background:#eef1f7;color:var(--navy)}
+.lane .it em.no{background:#eee;color:#777}.lane .it em.f{background:#e6f2ea;color:var(--green)}.lane .it em.pay{background:#f4f4f4;color:#777}.lane .it em.w{background:#FDE2E4;color:var(--red)}
+.fp{display:grid;grid-template-columns:3cqw minmax(0,1fr) auto;gap:.8cqw;align-items:center;font-size:1.6cqw;padding:.35cqw 0;border-bottom:.1cqw dashed #ddd}
+.fp:last-child{border-bottom:0}.fp b.nv{font-size:1.6cqw;color:var(--green);white-space:nowrap}
+</style>
+<main class="deck" id="deck">
+
+<!-- 1 COVER -->
+<section class="s cover" aria-label="ปก">
+  <div class="logo"><img src="pharmtu-emblem.png" alt="ตราคณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์" style="height:5.6cqw;width:auto;display:block"><span>คณะเภสัชศาสตร์<small>มหาวิทยาลัยธรรมศาสตร์ · Pharm TU</small></span></div>
+  <div class="ctitle">
+    <div class="kick">หลักสูตร Data-Driven Health Promotion · หัวข้อ 0 · เปิดวัน</div>
+    <h1><span style="white-space:nowrap">รู้จัก Gemini ก่อนลงมือ</span><br><span style="white-space:nowrap">แผนที่ฟีเจอร์ 10 นาที</span></h1>
+    <div class="rule"></div>
+    <p>ดร.ภก.วิรุณ เวชศิริ (อ.หมี)<br>ThaiHealth Academy · 21 ธันวาคม 2569 · 10.30–10.40 น.</p>
+  </div>
+  <div class="agenda"><span>1 · Gemini: หน้าจอ ฟีเจอร์ Connected Apps Task</span><span>2 · Gemini Notebook: หน้าจอ Studio</span><span>3 · เลือกให้ถูกงาน</span></div>
+  <img class="cbear" src="mascot.webp" alt="อ.หมี เภสัชกรหมีโบกมือทักทาย">
+  <aside class="n">(30 วินาที) สิบนาทีแรกของวันใช้แทนช่วงเปิดและตรวจการเข้าใช้เดิม คำถามแรกที่ทุกคนมีคือ "Gemini ทำอะไรได้บ้าง" หัวข้อนี้ตอบคำถามนั้นแบบแผนที่ เพื่อให้รู้ว่าเครื่องมือแต่ละชิ้นจะได้ใช้ตอนไหนของวัน เรียงเป็น 3 ส่วน ส่วนที่ 1 แอป Gemini ส่วนที่ 2 Gemini Notebook ส่วนที่ 3 ผังเลือกเครื่องมือและเส้นทางทั้งวัน ถ้าเสวนาช่วงเช้าเลยเวลา ใช้ฉบับย่อ 5 นาที คือห้องลองทำ 0 ผังเลือกเครื่องมือ และเส้นทางทั้งวัน</aside>
+</section>
+
+<!-- 2 LOGIN LAB -->
+<section class="s lab" aria-label="ห้องลองทำ เข้าใช้ Gemini">
+  <h2 data-k="ลองทำ 0 · 1.5 นาที">ห้องลองทำ 0: เปิด Gemini ให้ได้ แล้วเช็ก 3 อย่างบนหน้าจอ</h2>
+  <div class="c">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <div class="steps" style="justify-content:center;gap:1.2cqw">
+          <div class="step"><i>1</i><div>เปิด <b>gemini.google.com</b></div></div>
+          <div class="step"><i>2</i><div>เข้าด้วย Gmail ส่วนตัว (อายุ 18 ปีขึ้นไป)</div></div>
+          <div class="step"><i>3</i><div>เช็กว่าเห็น <b>กล่องพิมพ์</b> · <b>ปุ่ม +</b> · <b>Chat | Task</b></div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1cqw;justify-content:center">
+          <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">คำสั่งแรก ลองพิมพ์ได้เลย<button class="cp">คัดลอก</button></div><pre style="font-size:1.6cqw;line-height:1.5">ช่วยบอก 3 งานที่คุณช่วยคนทำงานสร้างเสริมสุขภาพในชุมชนได้ ตอบข้อละหนึ่งบรรทัด</pre></div>
+          <div style="font-size:1.6cqw;font-weight:700;color:var(--gold)">ใครเข้าไม่ได้ ยกมือ ทีมงานมีบัญชีสำรองให้</div>
+        </div>
+      </div>
+    </div>
+    <div class="side" style="justify-content:space-between">
+      <div class="timer" data-min="1.5"><div class="lb">เวลาลองทำ</div><div class="t">1:30</div><button>เริ่มจับเวลา</button></div>
+      <img class="bear" src="mascot.webp" alt="">
+    </div>
+  </div>
+  <aside class="n">(1.5 นาที) แทนการตรวจการเข้าใช้ในแผนเดิม ให้ทำพร้อมกันทั้งห้อง ทีมงานเดินดูว่าทุกคนผ่านข้อ 3 ส่วน Gemini Notebook จะให้เปิดตามในส่วนที่ 2 Tasks ใช้ได้เฉพาะผู้ใช้อายุ 18 ปีขึ้นไป ถ้าบางบัญชียังไม่เห็นแท็บ Task ไม่เป็นไร วันนี้ใช้แค่ตอนสาธิตในหัวข้อ H ทีมงานควรเตรียมบัญชีสำรอง 3 บัญชีตามที่ระบุในหัวข้อ D</aside>
+</section>
+
+<!-- 3 UI TOUR -->
+<section class="s" aria-label="ทัวร์หน้าจอ">
+  <h2 data-k="ส่วนที่ 1 · Gemini">หน้าจอเดียวของ Gemini มีปุ่มสำคัญแค่ 6 จุด</h2>
+  <div class="c">
+    <div class="g2 fillg" style="grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)">
+      <svg viewBox="0 0 760 470" style="width:100%;height:100%" role="img" aria-label="ภาพจำลองหน้าจอ Gemini พร้อมหมุดหกจุด">
+        <g font-family="Sarabun">
+          <rect x="0" y="0" width="760" height="470" rx="18" fill="#fff" stroke="#dadce0" stroke-width="2"/>
+          <rect x="0" y="0" width="760" height="40" rx="18" fill="#f1f3f4"/><rect x="0" y="22" width="760" height="18" fill="#f1f3f4"/>
+          <circle cx="24" cy="20" r="7" fill="#ff5f57"/><circle cx="46" cy="20" r="7" fill="#febc2e"/><circle cx="68" cy="20" r="7" fill="#28c840"/>
+          <text x="740" y="26" fill="#777" font-size="14" text-anchor="end">gemini.google.com · ภาพจำลอง</text>
+          <rect x="0" y="40" width="190" height="430" fill="#f4f6f8"/>
+          <g font-size="16" fill="#333"><text x="22" y="80">✏️ แชตใหม่</text><text x="22" y="118">🧩 Customize</text><text x="22" y="160" fill="#777" font-size="14">ล่าสุด</text><text x="22" y="186" font-size="14">สรุปรายงาน ต.ค.</text><text x="22" y="210" font-size="14">คำเชิญผู้สูงอายุ</text><text x="22" y="440">⚙️ Settings</text></g>
+          <text x="475" y="150" fill="#2C2C2C" font-size="30" font-weight="800" text-anchor="middle">สวัสดีครับ</text>
+          <rect x="230" y="190" width="490" height="66" rx="33" fill="#f0f4f9"/>
+          <text x="260" y="231" fill="#444" font-size="26">+</text><text x="292" y="230" fill="#888" font-size="18">ถาม Gemini</text>
+          <rect x="590" y="203" width="80" height="40" rx="20" fill="#e3e7ee"/><text x="630" y="229" fill="#333" font-size="16" text-anchor="middle">Auto ˅</text>
+          <rect x="400" y="272" width="72" height="34" rx="17" fill="#e3e7ee"/><text x="436" y="295" fill="#333" font-size="16" text-anchor="middle">Chat</text>
+          <rect x="478" y="272" width="72" height="34" rx="17" fill="none" stroke="#bbb" stroke-width="2"/><text x="514" y="295" fill="#333" font-size="16" text-anchor="middle">Task</text>
+          <rect x="230" y="325" width="240" height="125" rx="14" fill="#fff" stroke="#dadce0" stroke-width="2"/>
+          <g font-size="15" fill="#333"><text x="250" y="355">📎 อัปโหลดไฟล์</text><text x="250" y="381">📁 Drive · 🖼️ รูปภาพ</text><text x="250" y="407">🔭 Deep Research</text><text x="250" y="433">🖌️ Canvas · 🍌 สร้างภาพ</text></g>
+          <g font-weight="800" font-size="19" text-anchor="middle" fill="#fff">
+            <circle cx="14" cy="74" r="15" fill="#C8102E"/><text x="14" y="81">1</text>
+            <circle cx="257" cy="198" r="15" fill="#C8102E"/><text x="257" y="205">2</text>
+            <circle cx="680" cy="200" r="15" fill="#C8102E"/><text x="680" y="207">3</text>
+            <circle cx="562" cy="276" r="15" fill="#C8102E"/><text x="562" y="283">4</text>
+            <circle cx="14" cy="112" r="15" fill="#C8102E"/><text x="14" y="119">5</text>
+            <circle cx="14" cy="434" r="15" fill="#C8102E"/><text x="14" y="441">6</text>
+          </g>
+          <path d="M260 214 C250 260 240 300 246 322" stroke="#C8102E" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+        </g>
+      </svg>
+      <div style="display:flex;flex-direction:column;gap:.55cqw;justify-content:center;font-size:1.5cqw">
+        <div class="card" style="padding:.55cqw 1cqw"><b style="color:var(--red)">1 แชตใหม่</b>เรื่องใหม่ เริ่มแชตใหม่</div>
+        <div class="card" style="padding:.55cqw 1cqw"><b style="color:var(--red)">2 ปุ่ม +</b>แนบไฟล์ และเครื่องมือพิเศษ</div>
+        <div class="card" style="padding:.55cqw 1cqw"><b style="color:var(--red)">3 Auto</b>ปล่อยให้เลือกรุ่นเอง</div>
+        <div class="card" style="padding:.55cqw 1cqw"><b style="color:var(--red)">4 Chat | Task</b>ถามทันที หรือฝากงาน</div>
+        <div class="card" style="padding:.55cqw 1cqw"><b style="color:var(--red)">5 Customize</b>สร้าง Skills</div>
+        <div class="card" style="padding:.55cqw 1cqw"><b style="color:var(--red)">6 Settings</b>สวิตช์ความเป็นส่วนตัว</div>
+      </div>
+    </div>
+  </div>
+  <aside class="n">(1 นาที) ภาพจำลอง ตำแหน่งและชื่อเมนูอาจต่างกันตามบัญชีและอุปกรณ์ ให้ผู้เรียนชี้ตามบนจอของตัวเองทีละจุด จุด 2 สำคัญที่สุดของวัน เพราะเป็นทางเข้าของการแนบไฟล์ (หัวข้อ C และ D) และเครื่องมือพิเศษอย่าง Deep Research กับ Canvas จุด 6 จะกลับมาเปิดจริงในหัวข้อ B</aside>
+</section>
+
+<!--ID:plus-->
+<section class="s" aria-label="ปุ่ม + เปิดอะไรได้">
+  <h2 data-k="ส่วนที่ 1 · Gemini">กดปุ่ม + แล้วเจออะไร: เพิ่มไฟล์ 4 ทาง และเครื่องมือพิเศษ 3 ตัว</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 440" role="img" aria-label="ภาพจำลองเมนูปุ่มบวกใน Gemini">
+        <defs><marker id="pl" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-family="Sarabun">
+          <rect x="0" y="0" width="560" height="440" rx="18" fill="#fff" stroke="#dadce0" stroke-width="2"/>
+          <text x="540" y="28" fill="#777" font-size="14" text-anchor="end">gemini.google.com · ภาพจำลอง</text>
+          <rect x="30" y="370" width="500" height="56" rx="28" fill="#f0f4f9"/>
+          <circle cx="62" cy="398" r="20" fill="#C8102E"/><text x="62" y="406" fill="#fff" font-size="26" font-weight="800" text-anchor="middle">+</text>
+          <text x="96" y="404" fill="#888" font-size="17">ถาม Gemini</text>
+          <rect x="30" y="50" width="330" height="306" rx="16" fill="#fff" stroke="#dadce0" stroke-width="2"/>
+          <text x="50" y="82" fill="#1D2D5F" font-size="16" font-weight="800">เพิ่มไฟล์</text>
+          <g font-size="17" fill="#2C2C2C">
+            <text x="56" y="114">📎 อัปโหลดไฟล์</text><text x="56" y="146">📁 Drive</text><text x="56" y="178">🖼️ รูปภาพ</text><text x="56" y="210">📚 Notebooks</text>
+          </g>
+          <line x1="46" y1="228" x2="344" y2="228" stroke="#e3e3e3" stroke-width="2"/>
+          <text x="50" y="256" fill="#8a6d00" font-size="16" font-weight="800">เครื่องมือ</text>
+          <g font-size="17" fill="#2C2C2C"><text x="56" y="288">🔭 Deep Research</text><text x="56" y="318">🖌️ Canvas</text><text x="56" y="348">🍌 สร้างภาพ</text></g>
+          <rect x="44" y="94" width="302" height="128" rx="10" fill="none" stroke="#1D2D5F" stroke-width="3" stroke-dasharray="7 5"/>
+          <rect x="44" y="266" width="302" height="90" rx="10" fill="none" stroke="#8a6d00" stroke-width="3" stroke-dasharray="7 5"/>
+          <path d="M62 376 V362" stroke="#C8102E" stroke-width="3" marker-end="url(#pl)"/>
+        </g>
+        <g font-family="Sarabun" font-weight="800">
+          <path d="M350 158 H598" stroke="#1D2D5F" stroke-width="4" marker-end="url(#pl)"/>
+          <rect x="604" y="60" width="396" height="196" rx="16" fill="#1D2D5F"/>
+          <text x="626" y="98" fill="#F4CD00" font-size="23">📂 ให้ AI อ่านของเรา</text>
+          <g font-size="17" fill="#fff" font-weight="600"><text x="626" y="134">ตาราง CSV · Excel · PDF · รูปภาพ</text><text x="626" y="164">ไฟล์จาก Drive โดยไม่ต้องดาวน์โหลด</text><text x="626" y="194">ดึงสมุดใน Gemini Notebook มาคุยต่อ</text></g>
+          <text x="626" y="234" fill="#F4CD00" font-size="17">ลบตัวตนก่อนแนบทุกครั้ง · หัวข้อ B C D</text>
+          <path d="M350 310 H598" stroke="#8a6d00" stroke-width="4" marker-end="url(#pl)"/>
+          <rect x="604" y="270" width="396" height="156" rx="16" fill="#8a6d00"/>
+          <text x="626" y="308" fill="#fff" font-size="23">🛠️ ให้ AI สร้างงาน</text>
+          <g font-size="17" fill="#fff" font-weight="600"><text x="626" y="342">ค้นเว็บทำรายงาน · ร่างเอกสารแก้ต่อได้</text><text x="626" y="372">วาดภาพประกอบ</text></g>
+          <text x="626" y="408" fill="#FFF6CC" font-size="17">หน้าถัดไปดูหน้าตาจริง</text>
+        </g>
+      </svg>
+    </div>
+    <div class="side"><div class="say">ปุ่ม + คือประตูหลังร้าน ของดีอยู่ในนั้นหมด</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ภาพจำลอง เมนูจริงอาจเรียงหรือใช้ชื่อต่างจากนี้ บางบัญชีแยกเครื่องมือไว้ในปุ่ม Tools ข้างปุ่ม + ให้ผู้เรียนกดปุ่ม + บนจอตัวเองแล้วดูตาม ครึ่งบนคือการให้ AI อ่านของเรา ซึ่งต้องผ่านกติกาลบตัวตนในหัวข้อ B ก่อนทุกครั้ง ครึ่งล่างคือเครื่องมือสร้างงาน การดึงสมุดจาก Gemini Notebook มาใช้ในแอปอ้างตามบล็อก Google วันที่ 16 ก.ค. 2569 ที่ว่าสมุดใช้ได้ในแอป Gemini และซิงก์กัน ควรตรวจหน้าจอจริงก่อนวันงาน</aside>
+</section>
+
+<!--ID:gmap-->
+<section class="s" aria-label="ฟีเจอร์ของ Gemini">
+  <h2 data-k="ส่วนที่ 1 · Gemini">ฟีเจอร์ของ Gemini 3 หมวด: ใช้ฟรีได้แค่ไหน และวันนี้ใช้ตอนไหน</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow">
+        <div class="lane"><div class="hd" style="background:var(--navy)">💬 ถามและอ่านไฟล์</div>
+          <div class="it"><b>แชต + Auto</b><span>ถาม ร่าง แปล สรุป · ความจำ 32k token</span><div style="display:flex;gap:.4cqw;flex-wrap:wrap"><em>ทั้งวัน</em><em class="f">ฟรี</em></div></div>
+          <div class="it"><b>แนบไฟล์ + รันโค้ด</b><span>คำนวณจากตารางจริง</span><div style="display:flex;gap:.4cqw;flex-wrap:wrap"><em>หัวข้อ C D</em><em class="f">ฟรี</em></div></div>
+          <div class="it"><b>Gemini Live</b><span>คุยด้วยเสียง เปิดกล้องให้ดู</span><div style="display:flex;gap:.4cqw;flex-wrap:wrap"><em class="no">ไม่ใช้วันนี้</em><em class="f">ฟรี</em></div></div></div>
+        <div class="lane"><div class="hd" style="background:#8a6d00">🛠️ สร้างงาน</div>
+          <div class="it"><b>Deep Research</b><span>ค้นเว็บหลายสิบแหล่ง ทำรายงาน</span><div style="display:flex;gap:.4cqw;flex-wrap:wrap"><em class="no">ลองที่บ้าน</em><em class="f">ฟรี ~5 ครั้ง/เดือน</em></div></div>
+          <div class="it"><b>Canvas</b><span>เอกสารที่แก้ต่อได้ ส่งออก Docs</span><div style="display:flex;gap:.4cqw;flex-wrap:wrap"><em>หัวข้อ G</em><em class="f">ฟรี</em></div></div>
+          <div class="it"><b>สร้างภาพ · สร้างวิดีโอ</b><span>ภาพประกอบ โปสเตอร์</span><div style="display:flex;gap:.4cqw;flex-wrap:wrap"><em class="f">ภาพฟรี</em><em class="pay">วิดีโอต้องจ่าย</em></div></div></div>
+        <div class="lane"><div class="hd" style="background:var(--red)">🤖 ทำแทนเรา</div>
+          <div class="it"><b>Skills</b><span>สูตรประจำ เรียกด้วย /</span><div style="display:flex;gap:.4cqw;flex-wrap:wrap"><em>หัวข้อ H</em><em class="f">ฟรี</em></div></div>
+          <div class="it"><b>Task</b><span>ฝากงานยาว ทำเบื้องหลัง ได้ไฟล์</span><div style="display:flex;gap:.4cqw;flex-wrap:wrap"><em class="w">⚠️ หัวข้อ B H</em><em class="f">ฟรี 15 งาน</em></div></div>
+          <div class="it"><b>Connected Apps</b><span>ต่อปฏิทิน Gmail Drive YouTube Canva</span><div style="display:flex;gap:.4cqw;flex-wrap:wrap"><em class="w">⚠️ หัวข้อ B</em><em class="f">ฟรี · แล้วแต่แอป</em></div></div></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ยิ่งไปทางขวา ยิ่งทำแทนเราได้มาก และยิ่งเห็นข้อมูลเรามาก</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) อ่านจากซ้ายไปขวา ป้ายเขียวบอกสิทธิ์ของบัญชีฟรี ป้ายแดงคือฟีเจอร์ที่มองเห็นข้อมูลส่วนตัวเรา ต้องรอฟังหัวข้อ B ก่อนใช้ ข้อเท็จจริง: ความจำ 32k token และการสร้างวิดีโอที่ต้องเป็นสมาชิก มาจาก 9to5Google เดือน ก.ค. 2569 · Deep Research ประมาณ 5 รายงานต่อเดือนมาจากหน้า Help ขีดจำกัดของ Gemini Apps · Task 15 งานมาจาก 9to5Google 2 ธ.ค. · Personal Intelligence เริ่มเปิดให้บัญชีฟรีตั้งแต่ มิ.ย. 2569 แต่ทยอยเปิด · Skills อาจารย์ทดสอบเองแล้ว โควตาเปลี่ยนได้ ดูของตัวเองที่ gemini.google.com/usage การแบ่ง 3 หมวดเป็นการจัดของวิทยากร</aside>
+</section>
+
+<!--ID:drcv-->
+<section class="s" aria-label="หน้าตา Deep Research และ Canvas">
+  <h2 data-k="ส่วนที่ 1 · Gemini">หน้าตาจริงของเครื่องมือสร้างงาน: Deep Research และ Canvas</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow">
+        <svg viewBox="0 0 480 430" style="width:100%;height:100%" role="img" aria-label="ภาพจำลองขั้นตอน Deep Research">
+          <defs><marker id="dr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#8a6d00"/></marker></defs>
+          <g font-family="Sarabun">
+            <rect x="0" y="0" width="480" height="430" rx="16" fill="#fff" stroke="#dadce0" stroke-width="2"/>
+            <text x="20" y="34" fill="#8a6d00" font-size="21" font-weight="800">🔭 Deep Research</text><text x="462" y="32" fill="#999" font-size="13" text-anchor="end">ภาพจำลอง</text>
+            <rect x="170" y="52" width="290" height="44" rx="14" fill="#e3ecfd"/><text x="315" y="80" fill="#333" font-size="15" text-anchor="middle">หาหลักฐานโปรแกรมออกกำลังกายผู้สูงอายุ</text>
+            <rect x="20" y="110" width="440" height="150" rx="14" fill="#FFF6CC" stroke="#8a6d00" stroke-width="2"/>
+            <text x="38" y="138" fill="#8a6d00" font-size="16" font-weight="800">แผนการค้น</text>
+            <g font-size="14" fill="#333"><text x="38" y="164">1. ค้นงานวิจัยในไทยและเอเชีย 10 ปี</text><text x="38" y="188">2. เทียบกลุ่มตัวอย่างและผลลัพธ์</text><text x="38" y="212">3. สรุปข้อจำกัดของหลักฐาน</text></g>
+            <rect x="250" y="224" width="90" height="28" rx="14" fill="#fff" stroke="#8a6d00"/><text x="295" y="243" fill="#8a6d00" font-size="14" text-anchor="middle">แก้แผน</text>
+            <rect x="350" y="224" width="96" height="28" rx="14" fill="#8a6d00"/><text x="398" y="243" fill="#fff" font-size="14" text-anchor="middle">เริ่มค้น</text>
+            <path d="M240 266 V292" stroke="#8a6d00" stroke-width="4" marker-end="url(#dr)"/>
+            <rect x="20" y="298" width="440" height="116" rx="14" fill="#f4f6f8"/>
+            <text x="38" y="326" fill="#2C2C2C" font-size="16" font-weight="800">📄 รายงาน · อ่าน 40+ เว็บ</text>
+            <g font-size="14" fill="#555"><text x="38" y="352">บทสรุป · ตารางหลักฐาน · ข้อจำกัด</text><text x="38" y="376">ลิงก์ที่มาท้ายย่อหน้า [1] [2] [3]</text></g>
+            <text x="38" y="400" fill="#C8102E" font-size="14" font-weight="800">เปิดลิงก์ตรวจอย่างน้อย 3 อัน</text>
+            <g font-weight="800" font-size="16" text-anchor="middle" fill="#fff"><circle cx="20" cy="112" r="14" fill="#C8102E"/><text x="20" y="118">1</text><circle cx="398" cy="222" r="14" fill="#C8102E"/><text x="398" y="228">2</text><circle cx="20" cy="300" r="14" fill="#C8102E"/><text x="20" y="306">3</text></g>
+          </g>
+        </svg>
+        <svg viewBox="0 0 480 430" style="width:100%;height:100%" role="img" aria-label="ภาพจำลองหน้าจอ Canvas">
+          <g font-family="Sarabun">
+            <rect x="0" y="0" width="480" height="430" rx="16" fill="#fff" stroke="#dadce0" stroke-width="2"/>
+            <text x="20" y="34" fill="#C8102E" font-size="21" font-weight="800">🖌️ Canvas</text><text x="462" y="32" fill="#999" font-size="13" text-anchor="end">ภาพจำลอง</text>
+            <rect x="14" y="50" width="150" height="366" rx="12" fill="#f4f6f8"/>
+            <text x="26" y="76" fill="#777" font-size="13">แชต</text>
+            <rect x="26" y="88" width="126" height="64" rx="10" fill="#e3ecfd"/><text x="34" y="112" fill="#333" font-size="13">ร่างแผ่นพับ</text><text x="34" y="134" fill="#333" font-size="13">เชิญผู้สูงอายุ</text>
+            <rect x="26" y="168" width="126" height="64" rx="10" fill="#fff"/><text x="34" y="192" fill="#333" font-size="13">ทำให้สั้นลง</text><text x="34" y="214" fill="#333" font-size="13">ตัวอักษรใหญ่ขึ้น</text>
+            <rect x="176" y="50" width="290" height="366" rx="12" fill="#fff" stroke="#e3e3e3" stroke-width="2"/>
+            <rect x="186" y="60" width="270" height="34" rx="8" fill="#f4f6f8"/>
+            <text x="198" y="83" fill="#555" font-size="13">B  I  ≡  ↺</text>
+            <rect x="360" y="64" width="88" height="26" rx="13" fill="#C8102E"/><text x="404" y="82" fill="#fff" font-size="13" text-anchor="middle">ส่งออก Docs</text>
+            <text x="196" y="128" fill="#2C2C2C" font-size="20" font-weight="800">ขยับกายทุกเช้าวันพุธ</text>
+            <g font-size="14" fill="#444"><text x="196" y="160">ทำอะไร: ยืดเหยียด 30 นาที</text><text x="196" y="186">ใครมาได้: ผู้สูงอายุทุกคน</text><text x="196" y="212">เตรียม: น้ำ ผ้าเช็ดหน้า</text></g>
+            <rect x="190" y="230" width="262" height="58" rx="8" fill="#FFF6CC" stroke="#8a6d00" stroke-dasharray="6 4"/>
+            <text x="200" y="254" fill="#8a6d00" font-size="13" font-weight="800">เลือกข้อความแล้วสั่งแก้เฉพาะตรงนี้</text><text x="200" y="276" fill="#444" font-size="13">ติดต่อ: [เติมชื่อเอง]</text>
+            <g font-weight="800" font-size="16" text-anchor="middle" fill="#fff"><circle cx="14" cy="52" r="14" fill="#C8102E"/><text x="14" y="58">1</text><circle cx="190" cy="232" r="14" fill="#C8102E"/><text x="190" y="238">2</text><circle cx="452" cy="64" r="14" fill="#C8102E"/><text x="452" y="70">3</text></g>
+          </g>
+        </svg>
+      </div>
+      <div class="g2" style="font-size:1.45cqw">
+        <div class="card" style="padding:.5cqw 1cqw;border-left:.5cqw solid #8a6d00">① สั่งหัวข้อ ② ดูแผน แก้ได้ก่อนกดเริ่ม ③ ได้รายงานพร้อมลิงก์ ต้องเปิดตรวจ</div>
+        <div class="card" style="padding:.5cqw 1cqw;border-left:.5cqw solid var(--red)">① คุยสั่งงานด้านซ้าย ② เลือกข้อความแก้เฉพาะจุด ③ ส่งออกเป็น Docs</div>
+      </div>
+    </div>
+    <div class="side"><div class="say">Deep Research คือผู้ช่วยค้นห้องสมุด Canvas คือกระดาษร่างที่แก้ได้ไม่รู้จบ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ภาพจำลองทั้งสองฝั่ง ชื่อปุ่มอาจต่างจากนี้ Deep Research จะเสนอแผนการค้นให้ดูและแก้ได้ก่อนกดเริ่ม ใช้เวลาหลายนาที ได้รายงานพร้อมลิงก์ จำนวนเว็บที่อ่านขึ้นกับหัวข้อ ตัวเลข 40+ ในภาพเป็นตัวอย่าง ลิงก์ยังอาจไม่ตรงกับข้อความ จึงต้องเปิดตรวจ Canvas แยกพื้นที่แชตกับเอกสาร เลือกข้อความแล้วสั่งแก้เฉพาะจุดได้ และส่งออกเป็น Google Docs Canvas จะได้ใช้จริงในหัวข้อ G ส่วน Deep Research มีคำสั่งสำเร็จรูปท้ายชุดไว้ลองที่บ้าน</aside>
+</section>
+
+<!--ID:cui-->
+<section class="s" aria-label="Connected Apps">
+  <h2 data-k="ส่วนที่ 1 · Gemini">Connected Apps: ต่อ Gemini เข้ากับแอปที่เราใช้อยู่ทุกวัน</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 470" role="img" aria-label="ภาพจำลองหน้าตั้งค่า Connected Apps และวิธีเรียกใช้">
+        <defs><marker id="cn" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-family="Sarabun">
+          <rect x="0" y="0" width="470" height="470" rx="16" fill="#fff" stroke="#dadce0" stroke-width="2"/>
+          <text x="20" y="34" fill="#777" font-size="14">⚙️ Settings › Connected Apps · ภาพจำลอง</text>
+          <text x="20" y="70" fill="#1D2D5F" font-size="18" font-weight="800">แอปของ Google</text>
+          <g font-size="16" fill="#2C2C2C">
+            <text x="30" y="104">🗂️ Google Workspace</text><text x="46" y="128" fill="#666" font-size="14">Gmail · ปฏิทิน · Drive · Docs · Keep · Tasks</text>
+            <text x="30" y="166">▶️ YouTube</text>
+            <text x="30" y="200">🗺️ Google Maps</text>
+            <text x="30" y="234">📚 Gemini Notebook</text>
+          </g>
+          <g><rect x="398" y="88" width="48" height="26" rx="13" fill="#006838"/><circle cx="433" cy="101" r="10" fill="#fff"/>
+          <rect x="398" y="150" width="48" height="26" rx="13" fill="#006838"/><circle cx="433" cy="163" r="10" fill="#fff"/>
+          <rect x="398" y="184" width="48" height="26" rx="13" fill="#ccc"/><circle cx="411" cy="197" r="10" fill="#fff"/>
+          <rect x="398" y="218" width="48" height="26" rx="13" fill="#ccc"/><circle cx="411" cy="231" r="10" fill="#fff"/></g>
+          <line x1="20" y1="256" x2="450" y2="256" stroke="#e3e3e3" stroke-width="2"/>
+          <text x="20" y="288" fill="#8a6d00" font-size="18" font-weight="800">แอปภายนอก (ต้องล็อกอินแยก)</text>
+          <g font-size="16" fill="#2C2C2C"><text x="30" y="322">🎨 Canva</text><text x="30" y="356">📦 Dropbox · Airtable</text><text x="30" y="390">🎵 Spotify · WhatsApp (มือถือ)</text></g>
+          <rect x="398" y="306" width="72" height="28" rx="14" fill="#fff" stroke="#8a6d00"/><text x="434" y="325" fill="#8a6d00" font-size="14" text-anchor="middle">Connect</text>
+          <text x="20" y="440" fill="#555" font-size="14">➕ เพิ่มแอปเองผ่าน MCP ได้ (สำหรับคนสายเทคนิค)</text>
+          <g font-weight="800" font-size="16" text-anchor="middle" fill="#fff"><circle cx="20" cy="98" r="14" fill="#C8102E"/><text x="20" y="104">1</text><circle cx="20" cy="316" r="14" fill="#C8102E"/><text x="20" y="322">2</text></g>
+        </g>
+        <g font-family="Sarabun" font-weight="800">
+          <path d="M476 140 H520" stroke="#1D2D5F" stroke-width="4" marker-end="url(#cn)"/>
+          <rect x="526" y="20" width="474" height="200" rx="16" fill="#1D2D5F"/>
+          <text x="548" y="58" fill="#F4CD00" font-size="22">เรียกใช้ได้ 2 ทาง</text>
+          <rect x="548" y="76" width="430" height="46" rx="23" fill="#fff"/><text x="570" y="106" fill="#2C2C2C" font-size="17" font-weight="600">พิมพ์ <tspan fill="#C8102E" font-weight="800">@</tspan> แล้วเลือกแอป เช่น @Google Calendar</text>
+          <rect x="548" y="134" width="430" height="46" rx="23" fill="#fff"/><text x="570" y="164" fill="#2C2C2C" font-size="17" font-weight="600">หรือถามตรง ๆ แล้ว Gemini เลือกแอปเอง</text>
+          <text x="548" y="206" fill="#cfd8ef" font-size="15" font-weight="600">ใช้ได้ทั้งในแชต และในงาน Task</text>
+          <rect x="526" y="238" width="474" height="110" rx="16" fill="#e6f2ea"/>
+          <text x="548" y="272" fill="#006838" font-size="19">✅ ข้อมูลสาธารณะใช้ได้เลย</text>
+          <text x="548" y="300" fill="#2C2C2C" font-size="15.5" font-weight="600">Search · Maps · YouTube · Flights · Hotels</text>
+          <text x="548" y="326" fill="#2C2C2C" font-size="15.5" font-weight="600">ข้อมูลส่วนตัวในแอป ต้องกดอนุญาตก่อน</text>
+          <rect x="526" y="362" width="474" height="108" rx="16" fill="#FDE2E4" stroke="#C8102E" stroke-width="2"/>
+          <text x="548" y="396" fill="#C8102E" font-size="19">⚠️ ต่อแล้ว Gemini เห็นข้อมูลในแอปนั้น</text>
+          <text x="548" y="424" fill="#2C2C2C" font-size="15.5" font-weight="600">Gmail หรือ Drive ที่มีข้อมูลผู้รับบริการ อย่าเชื่อม</text>
+          <text x="548" y="450" fill="#2C2C2C" font-size="15.5" font-weight="600">ปิดได้ทุกเมื่อในหน้าเดียวกันนี้ · หัวข้อ B</text>
+        </g>
+      </svg>
+    </div>
+    <div class="side"><div class="say">Connected Apps คือการยื่นกุญแจห้องให้ผู้ช่วย เลือกห้องให้ดี</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ภาพจำลอง ข้อเท็จจริงจากหน้า Help ของ Gemini: เปิดได้ที่ Settings &amp; help › Connected Apps ถ้าไม่เห็นให้เข้าทาง Personal Intelligence › Connected Apps แอป Google Workspace รวม Gmail, Calendar, Docs, Drive, Keep และ Tasks ไว้ด้วยกัน Gemini ใช้ข้อมูลสาธารณะจาก Search, Flights, Hotels, Maps และ YouTube ได้เอง แต่ Flights, Hotels, Maps และ YouTube ต้องเปิด Keep Activity ไว้ ซึ่งคนละสวิตช์กับการให้ใช้ฝึกโมเดลที่ปิดในหัวข้อ B แอปภายนอกต้องล็อกอินแยก Google ทยอยเพิ่มแอปภายนอกเป็นระลอกตั้งแต่ ส.ค. และ ก.ย. 2569 และเชื่อมแอปเองผ่าน MCP ได้ แอปที่เห็นต่างกันตามประเทศ ภาษา อุปกรณ์ และประเภทบัญชี บัญชีองค์กรหรือสถานศึกษาต้องให้ผู้ดูแลระบบอนุญาตก่อน</aside>
+</section>
+
+<!--ID:sec-->
+<section class="s" aria-label="ใช้ Gemini เป็นเลขา">
+  <h2 data-k="ส่วนที่ 1 · Gemini">ใช้ Gemini เป็นเลขา: เช็กปฏิทิน สรุปอีเมล สรุปคลิป YouTube</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow">
+        <div style="display:flex;flex-direction:column;gap:.6cqw;min-height:0">
+          <div style="background:var(--navy);color:#fff;border-radius:1cqw;padding:.55cqw 1cqw;font-weight:800;font-size:1.75cqw;text-align:center">📅 เช็กปฏิทิน</div>
+          <div class="pbox" style="border:.15cqw solid var(--pearl);flex:1"><div class="ph">ต่อ Workspace ก่อน<button class="cp">คัดลอก</button></div><pre style="font-size:1.32cqw;line-height:1.42">@Google Calendar สัปดาห์นี้ฉันมีนัดอะไรบ้าง เรียงตามวัน บอกเวลาและสถานที่ บอกด้วยว่าวันไหนเช้าว่าง และมีนัดไหนเวลาชนกัน</pre></div>
+          <span class="tag y" style="font-size:1.2cqw;align-self:flex-start">เห็นปฏิทินของเรา</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.6cqw;min-height:0">
+          <div style="background:var(--red);color:#fff;border-radius:1cqw;padding:.55cqw 1cqw;font-weight:800;font-size:1.75cqw;text-align:center">📧 สรุปอีเมล</div>
+          <div class="pbox" style="border:.15cqw solid var(--pearl);flex:1"><div class="ph">ต่อ Workspace ก่อน<button class="cp">คัดลอก</button></div><pre style="font-size:1.32cqw;line-height:1.42">@Gmail หาอีเมลสัปดาห์นี้ที่ยังไม่ได้ตอบ และพูดถึงรายงานหรือกำหนดส่ง สรุปเป็นตาราง: ใครส่ง ขออะไร ส่งภายในวันไหน</pre></div>
+          <span class="tag r" style="font-size:1.2cqw;align-self:flex-start">อย่าใช้กับกล่องที่มีข้อมูลผู้รับบริการ</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.6cqw;min-height:0">
+          <div style="background:#c4302b;color:#fff;border-radius:1cqw;padding:.55cqw 1cqw;font-weight:800;font-size:1.75cqw;text-align:center">▶️ สรุปคลิป YouTube</div>
+          <div class="pbox" style="border:.15cqw solid var(--pearl);flex:1"><div class="ph">วางลิงก์คลิปต่อท้าย<button class="cp">คัดลอก</button></div><pre style="font-size:1.32cqw;line-height:1.42">สรุปคลิปนี้เป็นภาษาไทย 5 ข้อ บอกว่าแต่ละข้ออยู่ช่วงนาทีไหน แล้วบอก 1 ข้อที่ผู้สูงอายุควรระวังถ้าจะทำตาม
+[วางลิงก์ YouTube]</pre></div>
+          <span class="tag g" style="font-size:1.2cqw;align-self:flex-start">ข้อมูลสาธารณะ · ข้อมูลเขียว</span>
+        </div>
+      </div>
+      <div class="banner" style="font-size:1.75cqw">อยากให้เลขาทำเองทุกเช้า ไม่ต้องสั่งซ้ำ → ใช้ Task ตั้งเวลา (หน้าถัดไป)</div>
+    </div>
+    <div class="side"><div class="say">เลขาที่ดีต้องเปิดดูของจริง ไม่ใช่เดาตารางให้เรา</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) สามคำสั่งนี้กดคัดลอกไปลองได้เลย ข้อเท็จจริง: หน้า Help ของ Google ยกตัวอย่างการใช้ Connected Apps ว่าสรุปอีเมลจาก Gmail และสร้างนัดใน Google Calendar ได้ ส่วน YouTube หน้า Help ระบุว่า Gemini ใช้ข้อมูลสาธารณะจาก YouTube เพื่อค้นวิดีโอและช่วยให้เข้าใจเนื้อหาของวิดีโอได้ วางลิงก์แล้วสั่งสรุปได้ทันที ช่วงนาทีที่ AI บอกอาจคลาดเคลื่อน ให้กดดูช่วงนั้นก่อนอ้างอิง สองใบแรกต้องเชื่อม Google Workspace ก่อน และ Gemini จะเห็นข้อมูลส่วนตัวในปฏิทินและอีเมล ใบที่สองจึงติดป้ายแดงไว้ ถ้าใช้อีเมลเดียวกับที่รับรายชื่อหรือผลตรวจของผู้รับบริการ ไม่ควรเชื่อม</aside>
+</section>
+
+<!--ID:tui-->
+<section class="s" aria-label="Task ทำงานอย่างไร">
+  <h2 data-k="ส่วนที่ 1 · Gemini">Task: สั่งครั้งเดียว AI ทำเบื้องหลัง แล้วแจ้งเมื่อเสร็จ</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 520" role="img" aria-label="ภาพจำลองสี่ขั้นของ Task ใน Gemini">
+        <defs><marker id="tu" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-family="Sarabun">
+          <!-- step 1 -->
+          <rect x="0" y="0" width="235" height="392" rx="14" fill="#fff" stroke="#dadce0" stroke-width="2"/>
+          <text x="16" y="30" fill="#1D2D5F" font-size="18" font-weight="800">① สลับเป็น Task</text>
+          <rect x="16" y="48" width="203" height="140" rx="12" fill="#f0f4f9"/>
+          <g font-size="15.5" fill="#333"><text x="28" y="74">ทุกวันจันทร์ ค้นงานวิจัย</text><text x="28" y="96">เรื่องออกกำลังกายผู้สูงอายุ</text><text x="28" y="118">ที่ออกใหม่ สรุปเป็น PDF</text><text x="28" y="140">1 หน้า พร้อมลิงก์ที่มา</text></g>
+          <rect x="44" y="204" width="70" height="32" rx="16" fill="#e3e7ee"/><text x="79" y="225" fill="#333" font-size="15" text-anchor="middle">Chat</text>
+          <rect x="120" y="204" width="70" height="32" rx="16" fill="#8a6d00"/><text x="155" y="225" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">Task</text>
+          <text x="117" y="342" fill="#555" font-size="15.5" text-anchor="middle">บอกให้ครบ: ทำอะไร</text><text x="117" y="366" fill="#555" font-size="15.5" text-anchor="middle">เมื่อไร ได้ผลเป็นอะไร</text>
+          <path d="M238 196 H252" stroke="#1D2D5F" stroke-width="4" marker-end="url(#tu)"/>
+          <!-- step 2 -->
+          <rect x="255" y="0" width="235" height="392" rx="14" fill="#fff" stroke="#dadce0" stroke-width="2"/>
+          <text x="271" y="30" fill="#8a6d00" font-size="18" font-weight="800">② AI วางแผน แล้วทำ</text>
+          <g font-size="15.5" fill="#333">
+            <text x="273" y="66">✅ ค้นฐานข้อมูลงานวิจัย</text>
+            <text x="273" y="92">✅ คัดเฉพาะ 7 วันล่าสุด</text>
+            <text x="273" y="118">⏳ สรุปทีละเรื่อง...</text>
+            <text x="273" y="144" fill="#999">○ ทำไฟล์ PDF</text>
+          </g>
+          <rect x="271" y="162" width="203" height="104" rx="10" fill="#FFF6CC"/>
+          <text x="283" y="186" fill="#8a6d00" font-size="15" font-weight="800">แผงงาน: สิทธิ์ที่ใช้</text>
+          <text x="283" y="210" fill="#444" font-size="15">💬 แชต · 🌐 เว็บ</text><text x="283" y="232" fill="#444" font-size="15">🔗 แอปที่เชื่อมไว้</text>
+          <text x="283" y="256" fill="#C8102E" font-size="14" font-weight="800">ตรวจตรงนี้ก่อนปล่อยทำ</text>
+          <text x="372" y="342" fill="#555" font-size="15.5" text-anchor="middle">ทำบนคลาวด์</text><text x="372" y="366" fill="#555" font-size="15.5" text-anchor="middle">ปิดแท็บ ปิดเครื่องได้</text>
+          <path d="M493 196 H507" stroke="#1D2D5F" stroke-width="4" marker-end="url(#tu)"/>
+          <!-- step 3 -->
+          <rect x="510" y="0" width="235" height="392" rx="14" fill="#fff" stroke="#dadce0" stroke-width="2"/>
+          <text x="526" y="30" fill="#006838" font-size="18" font-weight="800">③ แจ้งเตือน + ไฟล์</text>
+          <rect x="526" y="48" width="203" height="62" rx="12" fill="#2C2C2C"/>
+          <text x="540" y="74" fill="#fff" font-size="15.5" font-weight="800">🔔 Gemini</text><text x="540" y="96" fill="#ddd" font-size="15">งานสรุปงานวิจัยเสร็จแล้ว</text>
+          <g font-size="14" font-weight="800">
+            <rect x="526" y="128" width="96" height="40" rx="10" fill="#FDE2E4"/><text x="574" y="154" fill="#C8102E" text-anchor="middle">📄 PDF</text>
+            <rect x="633" y="128" width="96" height="40" rx="10" fill="#e3ecfd"/><text x="681" y="154" fill="#1D2D5F" text-anchor="middle">📝 Docs</text>
+            <rect x="526" y="178" width="96" height="40" rx="10" fill="#e6f2ea"/><text x="574" y="204" fill="#006838" text-anchor="middle">📊 Sheets</text>
+            <rect x="633" y="178" width="96" height="40" rx="10" fill="#FFF6CC"/><text x="681" y="204" fill="#8a6d00" text-anchor="middle">🖼️ สไลด์</text>
+          </g>
+          <text x="627" y="342" fill="#555" font-size="15.5" text-anchor="middle">ได้งานเป็นไฟล์</text><text x="627" y="366" fill="#555" font-size="15.5" text-anchor="middle">เปิดดูและตรวจก่อนใช้</text>
+          <path d="M748 196 H762" stroke="#1D2D5F" stroke-width="4" marker-end="url(#tu)"/>
+          <!-- step 4 -->
+          <rect x="765" y="0" width="235" height="392" rx="14" fill="#fff" stroke="#dadce0" stroke-width="2"/>
+          <text x="781" y="30" fill="#C8102E" font-size="18" font-weight="800">④ ดูแลงานทั้งหมด</text>
+          <rect x="781" y="48" width="203" height="170" rx="12" fill="#f4f6f8"/>
+          <text x="795" y="74" fill="#1D2D5F" font-size="14" font-weight="800">📅 Scheduled</text>
+          <g font-size="15" fill="#333"><text x="795" y="104">สรุปงานวิจัย · ทุกจันทร์</text><text x="795" y="166">เฝ้าราคาตั๋ว · ทุกวัน</text></g>
+          <rect x="795" y="112" width="70" height="24" rx="12" fill="#fff" stroke="#bbb"/><text x="830" y="129" fill="#555" font-size="13.5" text-anchor="middle">⏸ หยุด</text>
+          <rect x="795" y="176" width="70" height="24" rx="12" fill="#fff" stroke="#bbb"/><text x="830" y="193" fill="#555" font-size="13.5" text-anchor="middle">▶ ต่อ</text>
+          <text x="882" y="342" fill="#555" font-size="15.5" text-anchor="middle">หยุดพัก สั่งต่อ</text><text x="882" y="366" fill="#555" font-size="15.5" text-anchor="middle">หรือลบได้ทุกเมื่อ</text>
+          <!-- bottom strip -->
+          <rect x="0" y="420" width="1000" height="92" rx="14" fill="#eef1f7"/>
+          <text x="20" y="454" fill="#1D2D5F" font-size="18" font-weight="800">บัญชีฟรี</text>
+          <g font-size="16" font-weight="800">
+            <rect x="110" y="434" width="200" height="34" rx="17" fill="#fff"/><text x="210" y="457" fill="#006838" text-anchor="middle">ทำพร้อมกัน 15 งาน</text>
+            <rect x="320" y="434" width="200" height="34" rx="17" fill="#fff"/><text x="420" y="457" fill="#006838" text-anchor="middle">ตั้งเวลาได้ 10 งาน</text>
+            <rect x="530" y="434" width="200" height="34" rx="17" fill="#fff"/><text x="630" y="457" fill="#006838" text-anchor="middle">รันได้วันละครั้ง</text>
+            <rect x="740" y="434" width="240" height="34" rx="17" fill="#fff"/><text x="860" y="457" fill="#006838" text-anchor="middle">อายุ 18+ · ใช้ในไทยได้</text>
+          </g>
+          <text x="20" y="498" fill="#C8102E" font-size="15" font-weight="800">Google เตือนเอง: เลี่ยงงานที่ใช้ข้อมูลอ่อนไหว และ AI ยังทำพลาดได้ · เวลาที่รันจริงคลาดเคลื่อนได้</text>
+        </g>
+      </svg>
+    </div>
+    <div class="side"><div class="say">Chat เหมือนโทรถาม Task เหมือนฝากงานผู้ช่วยแล้วไปทำอย่างอื่น</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ภาพจำลอง ชื่อเมนูจริงอาจต่างจากนี้ ข้อเท็จจริง: Task คือ Gemini Spark ที่ Google เปิดตัวในงาน I/O เดือน พ.ค. 2569 ทำงานบนเครื่องในคลาวด์ จึงทำต่อได้แม้ปิดเครื่อง 9to5Google รายงานว่าเปิดให้ใช้ฟรีใน 190 ประเทศตั้งแต่ 2 ธ.ค. 2569 มีปุ่ม Task ข้างปุ่ม Chat ส่งแจ้งเตือนเมื่อมีความคืบหน้า งานแสดงอยู่ในประวัติร่วมกับแชตและในแท็บ Scheduled ที่หยุดพักหรือสั่งต่อได้ ทำพร้อมกันได้ 15 งาน หน้า Help ของ Google ระบุว่าบัญชีที่ไม่มี Pro หรือ Ultra ตั้งเวลาได้ 10 งาน รันได้วันละครั้งในช่วงเวลากว้าง ๆ และเวลาที่รันจริงคลาดได้ หน้า Help เดียวกันแนะนำให้เลี่ยงงานหรือตารางเวลาที่ใช้ข้อมูลอ่อนไหว เพราะ Gemini ยังทำพลาดได้ ซึ่งตรงกับกติกาในหัวข้อ B</aside>
+</section>
+
+<!--ID:tuse-->
+<section class="s" aria-label="คนทั่วไปใช้ Task ทำอะไร">
+  <h2 data-k="ส่วนที่ 1 · Gemini">คนทั่วไปใช้ Task ทำอะไร และเรายืมมาใช้อย่างไร</h2>
+  <div class="c wb">
+    <div class="main">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 2.4cqw minmax(0,1fr);gap:.8cqw;flex:1;min-height:0">
+        <div style="display:grid;grid-template-rows:auto repeat(3,minmax(0,1fr));gap:.7cqw;min-height:0">
+          <div class="hd" style="background:var(--navy);color:#fff;border-radius:1cqw;padding:.6cqw 1cqw;font-weight:800;font-size:1.75cqw;text-align:center">ตัวอย่างที่ Google ยกมา</div>
+          <div class="card" style="gap:.25cqw;justify-content:center;padding:.6cqw 1.1cqw"><b style="font-size:1.7cqw">⏱️ ประหยัดเวลา</b><span style="font-size:1.4cqw">สรุปหรือเก็บจดหมายข่าวในกล่องอีเมล ยกเลิกรับอีเมลที่ไม่อ่าน ทำรายการสิ่งที่ต้องทำ</span></div>
+          <div class="card" style="gap:.25cqw;justify-content:center;padding:.6cqw 1.1cqw"><b style="font-size:1.7cqw">💰 ประหยัดเงิน</b><span style="font-size:1.4cqw">เฝ้าราคาตั๋วเครื่องบินและโรงแรม แจ้งเมื่อลดลงถึงงบที่ตั้งไว้</span></div>
+          <div class="card" style="gap:.25cqw;justify-content:center;padding:.6cqw 1.1cqw"><b style="font-size:1.7cqw">🔎 ค้นลึกแล้วทำไฟล์</b><span style="font-size:1.4cqw">ค้นข้อมูลพร้อมที่มา แล้วส่งเป็น PDF เอกสาร ตาราง หรือสไลด์</span></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;font-size:2.6cqw;color:var(--gold);font-weight:800">➜</div>
+        <div style="display:grid;grid-template-rows:auto repeat(3,minmax(0,1fr));gap:.7cqw;min-height:0">
+          <div class="hd" style="background:var(--green);color:#fff;border-radius:1cqw;padding:.6cqw 1cqw;font-weight:800;font-size:1.75cqw;text-align:center">ยืมมาใช้กับงานของเรา</div>
+          <div class="card" style="gap:.25cqw;justify-content:center;padding:.6cqw 1.1cqw;border-left:.5cqw solid var(--green)"><b style="font-size:1.6cqw">ทุกจันทร์ สรุปงานวิจัยใหม่</b><span style="font-size:1.35cqw">เรื่องที่โครงการทำอยู่ ส่งเป็น PDF หนึ่งหน้า</span><span class="tag g" style="font-size:1.15cqw;align-self:flex-start">ข้อมูลเขียว · ตั้งเวลา</span></div>
+          <div class="card" style="gap:.25cqw;justify-content:center;padding:.6cqw 1.1cqw;border-left:.5cqw solid var(--green)"><b style="font-size:1.6cqw">ทำสไลด์ประชุม อสม.</b><span style="font-size:1.35cqw">จากแนวทางที่เผยแพร่แล้ว ภาษาง่าย ตัวอักษรใหญ่</span><span class="tag g" style="font-size:1.15cqw;align-self:flex-start">ข้อมูลเขียว · ได้ไฟล์ PPTX</span></div>
+          <div class="card" style="gap:.25cqw;justify-content:center;padding:.6cqw 1.1cqw;border-left:.5cqw solid var(--red);background:#FDE2E4"><b style="font-size:1.6cqw;color:var(--red)">อย่าฝาก: งานที่เปิดอีเมลหรือ Drive ที่มีข้อมูลคน</b><span style="font-size:1.35cqw">เช่น สรุปผลตรวจสุขภาพรายคนจากอีเมล</span><span class="tag r" style="font-size:1.15cqw;align-self:flex-start">ข้อมูลแดง · หัวข้อ B</span></div>
+        </div>
+      </div>
+      <div class="banner" style="font-size:1.7cqw">ใช้ Task ครั้งแรก พิมพ์ในแท็บ Task ว่า "interview me" แล้ว Gemini จะถามทีละข้อเพื่อช่วยตั้งงาน</div>
+    </div>
+    <div class="side"><div class="say">ฝากงานได้ แต่อย่าฝากกุญแจตู้เวชระเบียนไปด้วย</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ฝั่งซ้ายคือสามกลุ่มตัวอย่างที่ 9to5Google สรุปจากประกาศของ Google ฝั่งขวาเป็นคำแนะนำของวิทยากรว่าภาคีจะยืมไปใช้อย่างไร คำสั่งสำเร็จรูป 6 แบบอยู่ท้ายชุดนี้ และท้ายหัวข้อ H หน้า Help ของ Google ระบุว่าพิมพ์ set up, get started หรือ interview me ในแท็บ Task เพื่อให้ Gemini ช่วยตั้งงานแรกแบบถามตอบ ส่วนตารางเวลาแบบเฝ้า Gmail และเฝ้าหัวข้อข่าว หน้า Help ระบุว่าสำหรับแผน Pro และ Ultra บัญชีฟรีจึงควรใช้แบบตั้งเวลาธรรมดา ถ้าเวลาตึง ให้ข้ามหน้านี้ได้ เพราะหัวข้อ B และ H พูดเรื่อง Task ซ้ำอีกครั้ง</aside>
+</section>
+
+<!-- NB UI -->
+<section class="s" aria-label="Gemini Notebook หน้าจอ">
+  <h2 data-k="ส่วนที่ 2 · Gemini Notebook">Gemini Notebook (เดิมคือ NotebookLM): ตู้หนังสือ 3 ช่อง</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 440" role="img" aria-label="ภาพจำลองหน้าจอ Gemini Notebook สามส่วน">
+        <g font-family="Sarabun">
+          <rect x="0" y="0" width="1000" height="440" rx="18" fill="#fff" stroke="#dadce0" stroke-width="2"/>
+          <rect x="0" y="0" width="1000" height="40" rx="18" fill="#f1f3f4"/><rect x="0" y="22" width="1000" height="18" fill="#f1f3f4"/>
+          <circle cx="24" cy="20" r="7" fill="#ff5f57"/><circle cx="46" cy="20" r="7" fill="#febc2e"/><circle cx="68" cy="20" r="7" fill="#28c840"/>
+          <text x="980" y="26" fill="#777" font-size="14" text-anchor="end">notebook.google.com · ภาพจำลอง</text>
+          <rect x="14" y="54" width="270" height="372" rx="12" fill="#f4f6f8"/>
+          <text x="30" y="84" fill="#1D2D5F" font-size="19" font-weight="800">แหล่งข้อมูล</text>
+          <rect x="30" y="98" width="238" height="36" rx="18" fill="#fff" stroke="#bbb"/><text x="149" y="122" fill="#333" font-size="15" text-anchor="middle">+ เพิ่มแหล่ง · 🔍 ค้นจากเว็บ</text>
+          <g font-size="15" fill="#333"><text x="34" y="162">☑ 📄 รายงาน ต.ก (PDF)</text><text x="34" y="190">☑ 📝 บันทึกประชุม (Docs)</text><text x="34" y="218">☑ 🌐 แนวทาง WHO (เว็บ)</text><text x="34" y="246">☑ ▶️ คลิปอบรม (YouTube)</text><text x="34" y="274">☐ 🎙️ เสียงสัมภาษณ์</text></g>
+          <text x="30" y="318" fill="#777" font-size="14">ติ๊กเลือก = ให้ AI อ่านเฉพาะเล่มนี้</text>
+          <rect x="300" y="54" width="400" height="372" rx="12" fill="#fff" stroke="#e3e3e3"/>
+          <text x="316" y="84" fill="#1D2D5F" font-size="19" font-weight="800">แชต</text>
+          <rect x="430" y="100" width="256" height="44" rx="14" fill="#e3ecfd"/><text x="558" y="128" fill="#333" font-size="15" text-anchor="middle">ผู้สูงอายุไม่มาเพราะอะไร?</text>
+          <rect x="316" y="160" width="370" height="150" rx="14" fill="#f4f6f8"/>
+          <g font-size="15" fill="#333"><text x="330" y="190">1. ระยะทางไกล</text><text x="330" y="216">2. ปวดเข่า กลัวล้ม</text><text x="330" y="242">3. ภาระดูแลหลาน</text></g>
+          <g font-size="13" font-weight="800" text-anchor="middle"><circle cx="452" cy="185" r="11" fill="#1D2D5F"/><text x="452" y="190" fill="#fff">1</text><circle cx="478" cy="185" r="11" fill="#1D2D5F"/><text x="478" y="190" fill="#fff">5</text><circle cx="474" cy="211" r="11" fill="#1D2D5F"/><text x="474" y="216" fill="#fff">3</text><circle cx="466" cy="237" r="11" fill="#1D2D5F"/><text x="466" y="242" fill="#fff">4</text></g>
+          <text x="330" y="290" fill="#006838" font-size="14" font-weight="800">เลขในวงกลม = กดดูประโยคต้นฉบับ</text>
+          <rect x="316" y="372" width="370" height="40" rx="20" fill="#f0f4f9"/><text x="336" y="398" fill="#888" font-size="15">ถามจากเอกสารของคุณ...</text>
+          <rect x="716" y="54" width="270" height="372" rx="12" fill="#f4f6f8"/>
+          <text x="732" y="84" fill="#1D2D5F" font-size="19" font-weight="800">Studio</text>
+          <g font-size="14" fill="#333">
+            <rect x="732" y="100" width="118" height="54" rx="10" fill="#fff"/><text x="742" y="132">🎧 Audio</text>
+            <rect x="858" y="100" width="118" height="54" rx="10" fill="#fff"/><text x="868" y="132">🎬 Video</text>
+            <rect x="732" y="162" width="118" height="54" rx="10" fill="#fff"/><text x="742" y="194">🧠 Mind Map</text>
+            <rect x="858" y="162" width="118" height="54" rx="10" fill="#fff"/><text x="868" y="194">📄 รายงาน</text>
+            <rect x="732" y="224" width="118" height="54" rx="10" fill="#fff"/><text x="742" y="256">🃏 Flashcards</text>
+            <rect x="858" y="224" width="118" height="54" rx="10" fill="#fff"/><text x="868" y="256">📊 Infographic</text>
+            <rect x="732" y="286" width="118" height="54" rx="10" fill="#fff"/><text x="742" y="318">🖼️ สไลด์</text>
+            <rect x="858" y="286" width="118" height="54" rx="10" fill="#fff"/><text x="868" y="318">📋 ตาราง</text>
+          </g>
+          <g font-weight="800" font-size="22" text-anchor="middle" fill="#fff">
+            <circle cx="14" cy="54" r="18" fill="#C8102E"/><text x="14" y="62">1</text>
+            <circle cx="300" cy="54" r="18" fill="#C8102E"/><text x="300" y="62">2</text>
+            <circle cx="716" cy="54" r="18" fill="#C8102E"/><text x="716" y="62">3</text>
+          </g>
+        </g>
+      </svg>
+      <div class="g3" style="font-size:1.55cqw">
+        <div class="card" style="padding:.55cqw 1cqw;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8cqw;align-items:center"><b style="color:var(--red);white-space:nowrap">1 แหล่งข้อมูล</b><span>PDF Docs เว็บ YouTube</span></div>
+        <div class="card" style="padding:.55cqw 1cqw;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8cqw;align-items:center"><b style="color:var(--red);white-space:nowrap">2 แชต</b><span>ตอบจากเล่มที่ใส่ มีเลขที่มา</span></div>
+        <div class="card" style="padding:.55cqw 1cqw;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8cqw;align-items:center"><b style="color:var(--red);white-space:nowrap">3 Studio</b><span>แปลงเป็นงานรูปแบบอื่น</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">เปิดแท็บใหม่ตามได้เลย ตู้นี้ตอบจากหนังสือที่เราวางเอง</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ให้ผู้เรียนเปิด notebook.google.com ในแท็บใหม่ระหว่างที่อธิบาย ถ้าหน้าแรกขึ้นได้ถือว่าผ่านการตรวจเข้าใช้ ภาพจำลอง ชื่อเมนูภาษาไทยอาจต่างจากนี้ Google เปลี่ยนชื่อ NotebookLM เป็น Gemini Notebook เมื่อ 16 ก.ค. 2569 ยังเป็นผลิตภัณฑ์แยกเหมือนเดิม และสร้างสมุดจากในแอป Gemini ได้ด้วย โดยสมุดซิงก์กันทั้งสองที่ จุดเด่นที่ต้องจำมีข้อเดียว คือเลขในวงกลมที่กดย้อนดูประโยคต้นฉบับได้ ภาคบ่ายหัวข้อ E จะใช้ส่วน 1 กับ 2 อย่างละเอียด Gemini Notebook เขียนและรันโค้ดในสมุดได้แล้ว แต่ตอนเปิดตัวให้เฉพาะ AI Ultra และ Workspace บางแผน บัญชีฟรียังไม่ได้</aside>
+</section>
+
+<!-- NB STUDIO -->
+<section class="s" aria-label="Studio ของ Gemini Notebook">
+  <h2 data-k="ส่วนที่ 2 · Gemini Notebook">Studio: เอกสารชุดเดียว แปลงได้ 8 แบบ เลือกตามคนฟัง</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g4 grow" style="grid-template-rows:repeat(2,minmax(0,1fr))">
+        <div class="card" style="gap:.3cqw;justify-content:center;border-top:.6cqw solid var(--navy)"><b style="font-size:1.75cqw">🎧 Audio Overview</b><span style="font-size:1.35cqw">พอดแคสต์สองคนคุยสรุป</span><span class="tag" style="font-size:1.2cqw;align-self:flex-start">ให้ อสม. ฟังระหว่างทาง</span></div>
+        <div class="card" style="gap:.3cqw;justify-content:center;border-top:.6cqw solid var(--navy)"><b style="font-size:1.75cqw">🎬 Video Overview</b><span style="font-size:1.35cqw">สไลด์ภาพพร้อมเสียงบรรยาย</span><span class="tag" style="font-size:1.2cqw;align-self:flex-start">เล่าโครงการให้ภาคีใหม่</span></div>
+        <div class="card" style="gap:.3cqw;justify-content:center;border-top:.6cqw solid var(--green)"><b style="font-size:1.75cqw">🧠 Mind Map</b><span style="font-size:1.35cqw">แผนผังประเด็น กดขยายได้</span><span class="tag" style="font-size:1.2cqw;align-self:flex-start">เห็นภาพรวมรายงานภาคสนาม</span></div>
+        <div class="card" style="gap:.3cqw;justify-content:center;border-top:.6cqw solid var(--green)"><b style="font-size:1.75cqw">📄 รายงาน</b><span style="font-size:1.35cqw">สรุปย่อ คู่มือ บันทึก</span><span class="tag" style="font-size:1.2cqw;align-self:flex-start">ร่างสรุปประชุม</span></div>
+        <div class="card" style="gap:.3cqw;justify-content:center;border-top:.6cqw solid #8a6d00"><b style="font-size:1.75cqw">🃏 Flashcards · Quiz</b><span style="font-size:1.35cqw">การ์ดทบทวน ข้อสอบ</span><span class="tag" style="font-size:1.2cqw;align-self:flex-start">ทดสอบ อสม. หลังอบรม</span></div>
+        <div class="card" style="gap:.3cqw;justify-content:center;border-top:.6cqw solid #8a6d00"><b style="font-size:1.75cqw">📊 Infographic</b><span style="font-size:1.35cqw">ภาพสรุปหนึ่งหน้า</span><span class="tag" style="font-size:1.2cqw;align-self:flex-start">ติดบอร์ดหมู่บ้าน</span></div>
+        <div class="card" style="gap:.3cqw;justify-content:center;border-top:.6cqw solid var(--red)"><b style="font-size:1.75cqw">🖼️ Slide Deck</b><span style="font-size:1.35cqw">สไลด์จากเอกสาร</span><span class="tag" style="font-size:1.2cqw;align-self:flex-start">เตรียมเล่าให้ผู้บริหาร</span></div>
+        <div class="card" style="gap:.3cqw;justify-content:center;border-top:.6cqw solid var(--red)"><b style="font-size:1.75cqw">📋 Data Table</b><span style="font-size:1.35cqw">ดึงข้อมูลเป็นตาราง</span><span class="tag" style="font-size:1.2cqw;align-self:flex-start">ตารางจากรายงานหลายฉบับ</span></div>
+      </div>
+      <div class="banner r" style="font-size:1.75cqw">Studio ตรวจที่มายากกว่าแชต · ฟังและอ่านให้จบก่อนส่งต่อ</div>
+    </div>
+    <div class="side"><div class="say">วัตถุดิบเดียว ทำได้หลายเมนู แต่คนชิมต้องเป็นเรา</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ชี้แค่สามใบที่ภาคีน่าจะใช้บ่อย คือ Audio Overview, Infographic และ Mind Map แล้วบอกว่าวันนี้ในหัวข้อ E ใช้แค่แชตกับที่มา ส่วน Studio ไว้ลองเองหลังอบรม มีคำสั่งสำเร็จรูปท้ายชุด ข้อเท็จจริง: ตั้งแต่ 2 ก.ย. 2569 Gemini Notebook เปลี่ยนจากโควตารายวันแบบตายตัว เป็นโควตาตามปริมาณการประมวลผลเหมือนแอป Gemini คำถามสั้นใช้โควตาน้อย ส่วนการทำ Video Overview จากหลายแหล่งใช้มาก Google ไม่ได้บอกตัวเลขแน่นอน Cinematic Video Overview มีเฉพาะแผนเสียเงิน ตัวอย่างการใช้งานในป้ายเหลืองเป็นคำแนะนำของวิทยากร เสียงภาษาไทยใน Audio Overview ควรทดสอบก่อนวันงาน</aside>
+</section>
+
+<!-- 6 CHOOSE -->
+<section class="s" aria-label="เลือกเครื่องมือให้ถูกงาน">
+  <h2 data-k="ส่วนที่ 3 · เลือกให้ถูกงาน">งานข้อมูลแบบไหน ใช้ฟีเจอร์ไหน: ผังเดียวใช้ได้ทั้งวัน</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 450" role="img" aria-label="ผังเลือกฟีเจอร์ตามชนิดงาน">
+        <defs><marker id="c0" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-family="Sarabun" font-weight="800" text-anchor="middle">
+          <rect x="350" y="0" width="300" height="64" rx="32" fill="#1D2D5F"/><text x="500" y="41" fill="#fff" font-size="24">งานของฉันคือ...</text>
+          <path d="M500 64 V92 M100 92 H900" stroke="#1D2D5F" stroke-width="4" fill="none"/>
+          <g>
+            <path d="M100 92 V118" stroke="#1D2D5F" stroke-width="4" marker-end="url(#c0)"/>
+            <rect x="10" y="122" width="180" height="70" rx="12" fill="#FFF6CC" stroke="#8a6d00" stroke-width="3"/><text x="100" y="152" fill="#2C2C2C" font-size="18">ตัวเลขในตาราง</text><text x="100" y="178" fill="#2C2C2C" font-size="16" font-weight="600">แบบสอบถาม ตัวชี้วัด</text>
+            <path d="M100 192 V222" stroke="#1D2D5F" stroke-width="4" marker-end="url(#c0)"/>
+            <rect x="10" y="226" width="180" height="104" rx="14" fill="#1D2D5F"/><text x="100" y="262" fill="#F4CD00" font-size="20">📎 แชต + แนบไฟล์</text><text x="100" y="292" fill="#fff" font-size="17">สั่งให้รันโค้ด</text><text x="100" y="318" fill="#fff" font-size="17">แล้วตรวจใน Sheets</text>
+            <rect x="45" y="345" width="110" height="34" rx="17" fill="#eef1f7"/><text x="100" y="368" fill="#1D2D5F" font-size="16">หัวข้อ C D</text>
+          </g>
+          <g transform="translate(200,0)">
+            <path d="M100 92 V118" stroke="#1D2D5F" stroke-width="4" marker-end="url(#c0)"/>
+            <rect x="10" y="122" width="180" height="70" rx="12" fill="#FFF6CC" stroke="#8a6d00" stroke-width="3"/><text x="100" y="152" fill="#2C2C2C" font-size="18">เอกสารหลายฉบับ</text><text x="100" y="178" fill="#2C2C2C" font-size="16" font-weight="600">รายงานภาคสนาม</text>
+            <path d="M100 192 V222" stroke="#1D2D5F" stroke-width="4" marker-end="url(#c0)"/>
+            <rect x="10" y="226" width="180" height="104" rx="14" fill="#006838"/><text x="100" y="262" fill="#F4CD00" font-size="20">📚 Notebook</text><text x="100" y="292" fill="#fff" font-size="17">ตอบจากเอกสารเรา</text><text x="100" y="318" fill="#fff" font-size="17">คลิกดูที่มาได้</text>
+            <rect x="45" y="345" width="110" height="34" rx="17" fill="#eef1f7"/><text x="100" y="368" fill="#1D2D5F" font-size="16">หัวข้อ E</text>
+          </g>
+          <g transform="translate(400,0)">
+            <path d="M100 92 V118" stroke="#1D2D5F" stroke-width="4" marker-end="url(#c0)"/>
+            <rect x="10" y="122" width="180" height="70" rx="12" fill="#FFF6CC" stroke="#8a6d00" stroke-width="3"/><text x="100" y="152" fill="#2C2C2C" font-size="18">หาความรู้จากเว็บ</text><text x="100" y="178" fill="#2C2C2C" font-size="16" font-weight="600">งานวิจัย นโยบาย</text>
+            <path d="M100 192 V222" stroke="#1D2D5F" stroke-width="4" marker-end="url(#c0)"/>
+            <rect x="10" y="226" width="180" height="104" rx="14" fill="#8a6d00"/><text x="100" y="262" fill="#fff" font-size="20">🔭 Deep Research</text><text x="100" y="292" fill="#fff" font-size="17">ได้รายงานพร้อมลิงก์</text><text x="100" y="318" fill="#FFF6CC" font-size="17">ต้องเปิดลิงก์ตรวจ</text>
+            <rect x="45" y="345" width="110" height="34" rx="17" fill="#eee"/><text x="100" y="368" fill="#777" font-size="16">ตัวอย่างท้ายชุด</text>
+          </g>
+          <g transform="translate(600,0)">
+            <path d="M100 92 V118" stroke="#1D2D5F" stroke-width="4" marker-end="url(#c0)"/>
+            <rect x="10" y="122" width="180" height="70" rx="12" fill="#FFF6CC" stroke="#8a6d00" stroke-width="3"/><text x="100" y="152" fill="#2C2C2C" font-size="18">ทำเอกสารส่งต่อ</text><text x="100" y="178" fill="#2C2C2C" font-size="16" font-weight="600">สรุปหนึ่งหน้า</text>
+            <path d="M100 192 V222" stroke="#1D2D5F" stroke-width="4" marker-end="url(#c0)"/>
+            <rect x="10" y="226" width="180" height="104" rx="14" fill="#C8102E"/><text x="100" y="262" fill="#F4CD00" font-size="20">🖌️ Canvas</text><text x="100" y="292" fill="#fff" font-size="17">ร่าง แก้ต่อ</text><text x="100" y="318" fill="#fff" font-size="17">ส่งออกเป็น Docs</text>
+            <rect x="45" y="345" width="110" height="34" rx="17" fill="#eef1f7"/><text x="100" y="368" fill="#1D2D5F" font-size="16">หัวข้อ G</text>
+          </g>
+          <g transform="translate(800,0)">
+            <path d="M100 92 V118" stroke="#1D2D5F" stroke-width="4" marker-end="url(#c0)"/>
+            <rect x="10" y="122" width="180" height="70" rx="12" fill="#FFF6CC" stroke="#8a6d00" stroke-width="3"/><text x="100" y="152" fill="#2C2C2C" font-size="18">ทำซ้ำทุกเดือน</text><text x="100" y="178" fill="#2C2C2C" font-size="16" font-weight="600">หรืองานยาว</text>
+            <path d="M100 192 V222" stroke="#1D2D5F" stroke-width="4" marker-end="url(#c0)"/>
+            <rect x="10" y="226" width="180" height="104" rx="14" fill="#2C2C2C"/><text x="100" y="262" fill="#F4CD00" font-size="20">🧩 Skill · ⏳ Task</text><text x="100" y="292" fill="#fff" font-size="17">สูตรประจำ</text><text x="100" y="318" fill="#fff" font-size="17">หรือฝากทำเบื้องหลัง</text>
+            <rect x="45" y="345" width="110" height="34" rx="17" fill="#eef1f7"/><text x="100" y="368" fill="#1D2D5F" font-size="16">หัวข้อ H</text>
+          </g>
+          <rect x="10" y="398" width="980" height="48" rx="12" fill="#FDE2E4" stroke="#C8102E" stroke-width="3"/>
+          <text x="500" y="430" fill="#C8102E" font-size="21">ทุกเส้นทางผ่านด่านเดียวกัน: ลบตัวตนก่อนอัปโหลด · ส่งงานพร้อมใบตรวจ 1 บรรทัด</text>
+        </g>
+      </svg>
+    </div>
+    <div class="side"><div class="say">เครื่องมือถูกงาน เหมือนเลือกรูปแบบยาถูกโรค</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) นี่คือหน้าที่สำคัญที่สุดของหัวข้อ 0 เพราะเป็นฐานของ workflow ทั้งวัน ถามห้องว่างานของแต่ละคนอยู่ช่องไหนมากที่สุด ส่วนใหญ่จะอยู่ช่องแรกกับช่องสอง ซึ่งตรงกับภาคบ่าย หัวข้อ D และ E แถบแดงล่างคือกติกาที่ใช้กับทุกเส้นทาง จะลงรายละเอียดในหัวข้อ A และ B ผังนี้เป็นคำแนะนำของวิทยากร Deep Research ยังตอบผิดหรืออ้างลิงก์ที่ไม่ตรงได้ จึงต้องเปิดลิงก์ตรวจเสมอ</aside>
+</section>
+
+<!-- 7 JOURNEY -->
+<section class="s" aria-label="เส้นทางทั้งวัน">
+  <h2 data-k="ส่วนที่ 3 · เลือกให้ถูกงาน">เส้นทางทั้งวัน: แต่ละช่วงเปิดใช้ฟีเจอร์ไหน</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 440" role="img" aria-label="เส้นเวลาของหัวข้อ A ถึง H และฟีเจอร์ที่ใช้">
+        <g font-family="Sarabun" font-weight="800" text-anchor="middle">
+          <line x1="30" y1="140" x2="970" y2="140" stroke="#E8E8E8" stroke-width="26" stroke-linecap="round"/>
+          <line x1="30" y1="340" x2="970" y2="340" stroke="#E8E8E8" stroke-width="26" stroke-linecap="round"/>
+          <text x="30" y="32" fill="#C8102E" font-size="22" text-anchor="start">☀️ ช่วงเช้า · ทำความรู้จักและวางกติกา</text>
+          <text x="30" y="250" fill="#006838" font-size="22" text-anchor="start">🌤️ ช่วงบ่าย · ลงมือกับข้อมูลจริงของกรณีศึกษา</text>
+          <g>
+            <circle cx="120" cy="140" r="34" fill="#1D2D5F"/><text x="120" y="151" fill="#fff" font-size="30">A</text><text x="120" y="80" fill="#2C2C2C" font-size="17">10.40</text><text x="120" y="192" fill="#2C2C2C" font-size="17" font-weight="600">💬 แชต 2 หน้าต่าง</text>
+            <circle cx="380" cy="140" r="34" fill="#C8102E"/><text x="380" y="151" fill="#fff" font-size="30">B</text><text x="380" y="80" fill="#2C2C2C" font-size="17">11.10</text><text x="380" y="192" fill="#2C2C2C" font-size="17" font-weight="600">⚙️ Settings · ไฟจราจร</text>
+            <circle cx="640" cy="140" r="34" fill="#1D2D5F"/><text x="640" y="151" fill="#fff" font-size="30">C</text><text x="640" y="80" fill="#2C2C2C" font-size="17">11.40</text><text x="640" y="192" fill="#2C2C2C" font-size="17" font-weight="600">📎 แนบไฟล์ + สั่งงาน</text>
+            <text x="880" y="151" font-size="34">🍱</text><text x="880" y="80" fill="#9E9E9E" font-size="17">12.00</text>
+          </g>
+          <g>
+            <circle cx="80" cy="340" r="32" fill="#1D2D5F"/><text x="80" y="351" fill="#fff" font-size="28">D</text><text x="80" y="292" fill="#2C2C2C" font-size="17">13.00</text><text x="80" y="398" fill="#2C2C2C" font-size="16" font-weight="600">📎 รันโค้ด + Sheets</text>
+            <circle cx="260" cy="340" r="32" fill="#006838"/><text x="260" y="351" fill="#fff" font-size="28">E</text><text x="260" y="292" fill="#2C2C2C" font-size="17">13.50</text><text x="260" y="398" fill="#2C2C2C" font-size="16" font-weight="600">📚 Notebook</text>
+            <circle cx="440" cy="340" r="32" fill="#8a6d00"/><text x="440" y="351" fill="#fff" font-size="28">F</text><text x="440" y="292" fill="#2C2C2C" font-size="17">14.45</text><text x="440" y="398" fill="#2C2C2C" font-size="16" font-weight="600">💬 แชตช่วยคิดต่อ</text>
+            <circle cx="620" cy="340" r="32" fill="#C8102E"/><text x="620" y="351" fill="#fff" font-size="28">G</text><text x="620" y="292" fill="#2C2C2C" font-size="17">15.10</text><text x="620" y="398" fill="#2C2C2C" font-size="16" font-weight="600">🖌️ Canvas</text>
+            <circle cx="790" cy="340" r="32" fill="#2C2C2C"/><text x="790" y="351" fill="#fff" font-size="28">H</text><text x="790" y="292" fill="#2C2C2C" font-size="17">16.10</text><text x="790" y="398" fill="#2C2C2C" font-size="16" font-weight="600">🧩 Skill · ⏳ Task</text>
+            <text x="940" y="353" font-size="34">🏁</text>
+          </g>
+          <text x="500" y="436" fill="#555" font-size="16" font-weight="600">กรณีศึกษาเดียวตลอดวัน: โครงการขยับกายผู้สูงอายุ 4 ตำบล (ข้อมูลสมมติ)</text>
+        </g>
+      </svg>
+    </div>
+    <div class="side"><div class="say">เช้าเรียนอ่านแผนที่ บ่ายออกเดินทางจริง</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(30 วินาที) เวลาตามแผนการสอน ช่วง 15.50–16.10 เป็นการนำเสนอ 4 กลุ่ม จึงไม่มีในเส้นนี้ ชี้ว่าเช้าเป็นการวางฐาน ส่วนบ่ายใช้ฟีเจอร์จากหน้าแผนที่จริงทีละตัว ทุกช่วงใช้กรณีศึกษาเดียวกัน ข้อมูลเป็นข้อมูลสมมติทั้งหมด จึงใส่ใน Gemini ได้ จบหน้านี้แล้วเข้าหัวข้อ A ได้เลย</aside>
+</section>
+
+<!-- READY -->
+<section class="s" aria-label="ลองฟีเจอร์ด้วยคำสั่งสำเร็จรูป">
+  <h2 data-k="ตัวอย่างสำเร็จรูป">ลองฟีเจอร์ของ Gemini ที่บ้าน: 4 คำสั่งสำเร็จรูป</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-rows:repeat(2,minmax(0,1fr))">
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">🔭 Deep Research · กด + แล้วเลือก<button class="cp">คัดลอก</button></div><pre style="font-size:1.32cqw;line-height:1.42">ค้นหลักฐานว่าโปรแกรมออกกำลังกายแบบกลุ่มในชุมชนช่วยให้ผู้สูงอายุมีกิจกรรมทางกายถึงเกณฑ์ 150 นาทีต่อสัปดาห์ได้หรือไม่ เน้นงานในประเทศไทยและเอเชีย 10 ปีล่าสุด สรุปเป็นตาราง: ชื่องาน ปี กลุ่มตัวอย่าง ผลลัพธ์ ลิงก์ และบอกข้อจำกัดของหลักฐาน</pre></div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">🖌️ Canvas · กด + แล้วเลือก<button class="cp">คัดลอก</button></div><pre style="font-size:1.32cqw;line-height:1.42">ร่างแผ่นพับหนึ่งหน้าเชิญผู้สูงอายุมาร่วมกิจกรรมขยับกายทุกเช้าวันพุธ ที่ศาลาหมู่บ้าน ใช้ภาษาง่าย ตัวอักษรใหญ่ มีหัวข้อ ทำอะไร ใครมาได้ ต้องเตรียมอะไร ติดต่อใคร (เว้นชื่อและเบอร์ไว้ให้ฉันเติมเอง)</pre></div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">🍌 สร้างภาพ<button class="cp">คัดลอก</button></div><pre style="font-size:1.32cqw;line-height:1.42">สร้างภาพประกอบสไตล์การ์ตูนอบอุ่น ผู้สูงอายุไทย 4 คน นั่งเก้าอี้ยกแขนออกกำลังกายใต้ต้นไม้ในหมู่บ้าน แสงยามเช้า ไม่มีตัวหนังสือในภาพ</pre></div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">🎙️ Gemini Live · พูดแทนพิมพ์<button class="cp">คัดลอก</button></div><pre style="font-size:1.32cqw;line-height:1.42">ช่วยฟังฉันซ้อมพูดเชิญชวนผู้สูงอายุมาร่วมกิจกรรมขยับกาย 1 นาที แล้วบอก 2 จุดที่ควรพูดให้ง่ายขึ้น และ 1 ประโยคที่ควรตัดออก</pre></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ภาพที่ AI วาด ตรวจมือ ตรวจหน้า ก่อนเอาไปใช้</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(ตัวอย่างสำเร็จรูป ไม่นับเวลา) คำสั่ง Gemini Live ให้กดไอคอน Live แล้วพูดตาม ไม่ต้องพิมพ์ ทั้งสี่คำสั่งใช้ข้อมูลเขียว Deep Research บัญชีฟรีได้ราว 5 รายงานต่อเดือน อย่าให้ทั้งห้องลองพร้อมกันระหว่างคลาส ภาพที่ AI สร้างควรบอกผู้อ่านว่าเป็นภาพที่สร้างด้วย AI ยังไม่ได้ทดสอบว่าภาพมีตัวอักษรไทยได้ดีแค่ไหน จึงสั่งว่าไม่ให้มีตัวหนังสือ</aside>
+</section>
+
+<!--ID:tready-->
+<section class="s" aria-label="คำสั่ง Task สำเร็จรูป">
+  <h2 data-k="ตัวอย่างสำเร็จรูป">คำสั่ง Task สำเร็จรูป 6 แบบ: วางในแท็บ Task ได้เลย</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow" style="grid-template-rows:repeat(2,minmax(0,1fr))">
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">☀️ เลขาตอนเช้า<button class="cp">คัดลอก</button></div><pre style="font-size:1.16cqw;line-height:1.38">ทุกเช้าวันทำงาน ดูปฏิทินวันนี้ของฉัน สรุปนัดหมาย เวลา สถานที่ และสิ่งที่ต้องเตรียม ถ้ามีนัดชนกันหรือต้องเดินทางไกลให้เตือนไว้บรรทัดแรก</pre></div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">🗂️ เตรียมประชุม<button class="cp">คัดลอก</button></div><pre style="font-size:1.16cqw;line-height:1.38">ก่อนประชุม [ชื่อประชุม] วัน [วัน] หาอีเมลและไฟล์ใน Drive ที่เกี่ยวข้อง ทำเอกสาร 1 หน้า: เรื่องที่ค้าง ใครรับผิดชอบ และ 3 คำถามที่ฉันควรถามในที่ประชุม</pre></div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">📬 จัดกล่องอีเมล<button class="cp">คัดลอก</button></div><pre style="font-size:1.16cqw;line-height:1.38">หาจดหมายข่าวที่ฉันไม่ได้เปิดอ่านใน 30 วันที่ผ่านมา ทำรายการให้ฉันเลือกว่าจะยกเลิกรับอันไหน ยังไม่ต้องยกเลิกเอง รอฉันยืนยันก่อน</pre></div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">📰 งานวิจัยรายสัปดาห์<button class="cp">คัดลอก</button></div><pre style="font-size:1.16cqw;line-height:1.38">ทุกวันจันทร์ ค้นงานวิจัยและข่าวใหม่ใน 7 วันที่ผ่านมา เรื่องกิจกรรมทางกายของผู้สูงอายุในไทย สรุปเป็น PDF หนึ่งหน้า ไม่เกิน 5 ข้อ พร้อมลิงก์ที่มาทุกข้อ ถ้าไม่พบให้บอกว่าไม่พบ</pre></div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">▶️ คลิปความรู้รายสัปดาห์<button class="cp">คัดลอก</button></div><pre style="font-size:1.16cqw;line-height:1.38">ทุกวันศุกร์ หาคลิป YouTube ใหม่เรื่องท่าออกกำลังกายบนเก้าอี้สำหรับผู้สูงอายุ เลือก 3 คลิปจากโรงพยาบาลหรือนักกายภาพบำบัด สรุปคลิปละ 3 บรรทัด พร้อมลิงก์</pre></div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">🪑 สไลด์ประชุม อสม.<button class="cp">คัดลอก</button></div><pre style="font-size:1.16cqw;line-height:1.38">ทำสไลด์ 6 หน้าเป็นไฟล์ PPTX สำหรับประชุม อสม. เรื่องท่าออกกำลังกายบนเก้าอี้สำหรับผู้สูงอายุที่ใช้ไม้เท้า ใช้ภาษาง่าย ตัวอักษรใหญ่ หน้าละ 1 ท่า และหน้าสุดท้ายใส่แหล่งอ้างอิงที่เปิดได้จริง</pre></div>
+      </div>
+      <div class="banner" style="font-size:1.6cqw">แถวบนต้องเชื่อม Workspace (Gemini จะเห็นปฏิทินกับอีเมล) · แถวล่างใช้ข้อมูลสาธารณะ</div>
+    </div>
+    <div class="side"><div class="say">ทุกคำสั่งบอกครบ: ทำอะไร เมื่อไร ได้ผลแบบไหน</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(ตัวอย่างสำเร็จรูป ไม่นับเวลา) โครงของทุกคำสั่งคือ เมื่อไร ทำอะไร ส่งผลแบบไหน และถ้าไม่พบหรือไม่แน่ใจให้ทำอย่างไร บัญชีฟรีตั้งเวลาได้วันละครั้งในช่วงเวลากว้าง ๆ คำว่า "ทุกเช้า" จึงอาจรันช้ากว่าที่ตั้งใจ คำสั่งจัดกล่องอีเมลตั้งใจให้รอยืนยันก่อน ตามหลักของ Google ที่ออกแบบให้ถามก่อนทำเรื่องใหญ่ ยังไม่ได้ทดสอบว่า Task ทำ PPTX ภาษาไทยได้สวยเพียงใด</aside>
+</section>
+
+<!-- NB READY -->
+<section class="s" aria-label="คำสั่ง Studio สำเร็จรูป">
+  <h2 data-k="ตัวอย่างสำเร็จรูป">ลอง Gemini Notebook ที่บ้าน: 4 คำสั่งสำเร็จรูป</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-rows:repeat(2,minmax(0,1fr))">
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">💬 แชตใน Notebook<button class="cp">คัดลอก</button></div><pre style="font-size:1.2cqw;line-height:1.36">สรุปเอกสารทั้งหมดในสมุดนี้เป็น 5 ประเด็นสำคัญ ทุกประเด็นต้องมีการอ้างอิงที่คลิกได้ แล้วบอกว่ามีประเด็นไหนที่เอกสารขัดกันเอง</pre></div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">🎧 Audio Overview<button class="cp">คัดลอก</button></div><pre style="font-size:1.2cqw;line-height:1.36">พูดเป็นภาษาไทย ยาวไม่เกิน 6 นาที สำหรับ อสม. ที่ไม่ได้อ่านรายงาน
+
+เล่า 3 ประเด็นหลักว่าทำไมผู้สูงอายุบางกลุ่มไม่มาร่วมกิจกรรม แล้วจบด้วย 2 สิ่งที่ อสม. ช่วยได้
+
+ห้ามเอ่ยชื่อคนหรือชื่อหมู่บ้าน</pre></div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">📊 Infographic<button class="cp">คัดลอก</button></div><pre style="font-size:1.2cqw;line-height:1.36">ทำภาพสรุปหนึ่งหน้าแนวตั้ง สำหรับติดบอร์ดหมู่บ้าน
+
+หัวข้อ: ขยับกายวันละนิด ผู้สูงอายุแข็งแรง
+
+มี 3 ข้อความหลัก ตัวอักษรใหญ่ ภาษาง่าย ใช้ตัวเลขเฉพาะที่มีในเอกสาร</pre></div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">📋 Data Table<button class="cp">คัดลอก</button></div><pre style="font-size:1.2cqw;line-height:1.36">ทำตารางจากรายงานทุกฉบับ คอลัมน์: รหัสรายงาน ตำบล ผู้รายงาน ปัญหาที่พบ ข้อเสนอ
+
+ถ้ารายงานไหนไม่พูดถึงเรื่องใด ให้ใส่ว่า "ไม่ระบุ" ห้ามเดา</pre></div>
+      </div>
+      <div class="banner g" style="font-size:1.8cqw">ได้งานจาก Studio แล้ว เปิดดูที่มา และเขียนใบตรวจ 1 บรรทัดก่อนส่งต่อ</div>
+    </div>
+    <div class="side"><div class="say">ทั้งสี่แบบใช้กับรายงานภาคสนามในหัวข้อ E ได้เลย</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(ตัวอย่างสำเร็จรูป ไม่นับเวลา) ช่องปรับแต่งอยู่ก่อนกดสร้างแต่ละรายการใน Studio ใช้กับไฟล์รายงานภาคสนาม 9 ฉบับในหัวข้อ E ได้ทันที เพราะเป็นข้อมูลสมมติ ปุ่มปรับแต่งอยู่ข้างแต่ละรายการใน Studio ชื่อปุ่มอาจต่างกันตามบัญชี ยังไม่ได้ทดสอบว่า Infographic แสดงภาษาไทยได้สวยเพียงใด</aside>
+</section>
+
+<!-- 8 RECAP -->
+<section class="s" aria-label="สรุปหัวข้อ 0">
+  <h2 data-k="สำรอง">จำ 3 ข้อ แล้วไปเริ่มหัวข้อ A</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow">
+        <div class="card mid-c" style="text-align:center;gap:.8cqw;border-top:.8cqw solid var(--navy)"><div style="font-size:4cqw">🧠</div><b style="font-size:2.3cqw;color:var(--navy)">กด Auto ไว้ก่อน</b><span style="font-size:1.7cqw">ไม่ต้องจำชื่อรุ่น</span></div>
+        <div class="card mid-c" style="text-align:center;gap:.8cqw;border-top:.8cqw solid var(--green)"><div style="font-size:4cqw">🗺️</div><b style="font-size:2.3cqw;color:var(--green)">ตัวเลข → แนบไฟล์<br>เอกสาร → Notebook</b><span style="font-size:1.7cqw">เลือกเครื่องมือตามงาน</span></div>
+        <div class="card mid-c" style="text-align:center;gap:.8cqw;border-top:.8cqw solid var(--red)"><div style="font-size:4cqw">⚠️</div><b style="font-size:2.3cqw;color:var(--red)">ป้ายแดง = เห็นข้อมูลเรา</b><span style="font-size:1.7cqw">รอฟังหัวข้อ B ก่อนใช้</span></div>
+      </div>
+      <div class="banner" style="font-size:2cqw">ต่อไป หัวข้อ A: AI คิดอย่างไร และทำไมต้องตรวจทุกครั้ง</div>
+    </div>
+    <div class="side"><div class="say">รู้ว่ามีอะไรในกล่องแล้ว ต่อไปมาดูว่ามันคิดอย่างไร</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(สำรอง) ใช้ปิดเมื่อมีเวลาเหลือ ถ้าเวลาตึงให้ข้ามจากหน้าเส้นทางทั้งวันไปหัวข้อ A เลย</aside>
+</section>
+
+<!-- 5 FREE VS PAID -->
+<section class="s" aria-label="บัญชีฟรีได้อะไร">
+  <h2 data-k="สำรอง">บัญชีฟรีได้อะไร: พอสำหรับทั้งวันนี้ ถ้ารู้ข้อจำกัด</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)">
+        <div class="card" style="border-top:.7cqw solid var(--green);gap:0;justify-content:center">
+          <b style="font-size:2cqw;color:var(--green);margin-bottom:.4cqw">✅ บัญชีฟรีใช้ได้</b>
+          <div class="fp"><span>🧠</span><span>Auto เลือกรุ่นให้</span><b class="nv">4 Hydrogen</b></div>
+          <div class="fp"><span>📏</span><span>ความจำต่อแชต</span><b class="nv">32,000 token ≈ 50 หน้า</b></div>
+          <div class="fp"><span>📚</span><span>Gemini Notebook + Studio</span><b class="nv">ใช้ได้ · โควตาตามงาน</b></div>
+          <div class="fp"><span>🔭</span><span>Deep Research</span><b class="nv">5 รายงาน/เดือน</b></div>
+          <div class="fp"><span>⏳</span><span>Task ทำพร้อมกัน</span><b class="nv">15 งาน</b></div>
+          <div class="fp"><span>🎧</span><span>อัปโหลดวิดีโอ · เสียง</span><b class="nv">5 นาที · 10 นาที</b></div>
+          <div class="fp"><span>🖌️</span><span>Canvas · สร้างภาพ · Skills · Live</span><b class="nv">ใช้ได้</b></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1cqw;min-height:0">
+          <div class="card" style="flex:1;border-top:.7cqw solid var(--stone);justify-content:center;gap:.5cqw;background:#f4f4f4">
+            <b style="font-size:2cqw;color:#555">💳 ต้องจ่ายเงิน</b>
+            <span style="font-size:1.55cqw">เลือก Neon เอง · ความจำ 128k–1M token · สร้างวิดีโอ · อัปโหลดไฟล์โค้ด · โควตาสูงขึ้น 2–4 เท่า</span>
+          </div>
+          <div class="card" style="flex:1;background:#FFF6CC;border:.2cqw solid var(--gold);justify-content:center;gap:.4cqw">
+            <b style="font-size:1.8cqw;color:#8a6d00">⚠️ ตัวเลขเปลี่ยนบ่อย</b>
+            <span style="font-size:1.5cqw">ดูโควตาของตัวเองที่ <b>gemini.google.com/usage</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="side"><div class="say">32,000 token คือกระเป๋าใบเล็ก ใส่ได้ราว 50 หน้า</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(สำรอง) ตารางอ้างอิงรวม ใช้เมื่อมีคนถามเรื่องบัญชีฟรีกับแผนเสียเงิน ข้อเท็จจริงจากหลายแหล่ง สถานะ ณ ต้น ธ.ค. 2569: ความจำ 32,000 token, วิดีโอ 5 นาที เสียง 10 นาที, การสร้างวิดีโอและการอัปโหลดไฟล์โค้ดต้องเป็นสมาชิก มาจากบทความ 9to5Google เดือน ก.ค. 2569 ที่อ้างหน้า Help · Gemini Notebook เลิกใช้ตัวเลขโควตาตายตัวตั้งแต่ 2 ก.ย. 2569 · Deep Research 5 รายงานต่อเดือนมาจากหน้า Help ขีดจำกัดของ Gemini Apps · Hydrogen ผ่าน Auto มาจาก 9to5Google 12 พ.ย. · Task 15 งานมาจาก 9to5Google 2 ธ.ค. · Skills อาจารย์ทดสอบเองแล้ว ตัวเลขเหล่านี้เปลี่ยนได้ทุกเดือน ให้เปิด gemini.google.com/usage ดูก่อนวันงาน คำว่า "ราว 50 หน้า" ใช้กับภาษาอังกฤษ ภาษาไทยจะได้น้อยกว่านี้</aside>
+</section>
+
+<!-- BACKUP PI -->
+<section class="s" aria-label="เช็กแอปที่เชื่อมไว้">
+  <h2 data-k="สำรอง">เช็กว่า Gemini เชื่อมแอปอะไรของเราไว้บ้าง: 3 ขั้น</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg viewBox="0 0 1000 180" style="width:100%;height:auto;display:block;flex:0 0 auto" role="img" aria-label="สามขั้นตรวจแอปที่เชื่อม">
+        <defs><marker id="p0" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-family="Sarabun" font-weight="800" text-anchor="middle">
+          <rect x="0" y="20" width="290" height="140" rx="16" fill="#1D2D5F"/><text x="145" y="72" fill="#F4CD00" font-size="36">⚙️</text><text x="145" y="114" fill="#fff" font-size="22">1 เปิด Settings</text><text x="145" y="142" fill="#fff" font-size="16" font-weight="600">หรือแตะรูปโปรไฟล์ในมือถือ</text>
+          <path d="M296 90 H346" stroke="#1D2D5F" stroke-width="5" marker-end="url(#p0)"/>
+          <rect x="355" y="20" width="290" height="140" rx="16" fill="#8a6d00"/><text x="500" y="72" fill="#fff" font-size="36">🔗</text><text x="500" y="114" fill="#fff" font-size="22">2 Connected Apps</text><text x="500" y="142" fill="#fff" font-size="16" font-weight="600">หรือ Personal Intelligence</text>
+          <path d="M651 90 H701" stroke="#1D2D5F" stroke-width="5" marker-end="url(#p0)"/>
+          <rect x="710" y="20" width="290" height="140" rx="16" fill="#C8102E"/><text x="855" y="72" fill="#fff" font-size="36">✂️</text><text x="855" y="114" fill="#fff" font-size="22">3 ปิดแอปที่มีข้อมูลคน</text><text x="855" y="142" fill="#fff" font-size="16" font-weight="600">เช่น Drive ที่เก็บรายชื่อ</text>
+        </g>
+      </svg>
+      <div class="g2 grow">
+        <div class="card" style="justify-content:center;gap:.5cqw;border-left:.6cqw solid var(--green)"><b style="font-size:1.9cqw;color:var(--green)">เปิดได้ ถ้า...</b><span style="font-size:1.6cqw">บัญชีนี้ใช้เรื่องส่วนตัว ไม่มีไฟล์งานที่มีข้อมูลผู้รับบริการ</span></div>
+        <div class="card" style="justify-content:center;gap:.5cqw;border-left:.6cqw solid var(--red)"><b style="font-size:1.9cqw;color:var(--red)">ควรปิด ถ้า...</b><span style="font-size:1.6cqw">Gmail หรือ Drive มีรายชื่อ ผลตรวจ หรือแบบสอบถามที่ระบุตัวคนได้</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ต้องการคุยเรื่องเดียวแบบไม่ดึงอะไรเลย ใช้แชตชั่วคราว</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(สำรอง) ใช้เมื่อมีคนถามเรื่อง Personal Intelligence ตามหน้า Help ของ Google ผู้ใช้เลือกได้ว่าจะเชื่อมแอปไหน และปิดได้ตลอดเวลาจากหน้า Connected Apps ปิดการปรับให้เป็นส่วนตัวรายแชตได้ หรือใช้แชตชั่วคราว ฟีเจอร์นี้ทยอยเปิดและชื่อเมนูอาจต่างกันตามบัญชี เกณฑ์เปิดหรือปิดในการ์ดสองใบล่างเป็นคำแนะนำของวิทยากร</aside>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="ควบคุมสไลด์">
+  <button id="prev" aria-label="สไลด์ก่อนหน้า">‹</button>
+  <span id="pos">1</span>
+  <button id="next" aria-label="สไลด์ถัดไป">›</button>
+  <button id="nb">บทพูด (N)</button>
+  <button id="fs">เต็มจอ (F)</button>
+</nav>
+<div class="notes" id="notes" role="region" aria-label="บทพูดของวิทยากร"></div>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.s')];
+const pos=document.getElementById('pos');
+const notes=document.getElementById('notes');
+let cur=0;
+function show(){pos.textContent=(cur+1)+' / '+slides.length;const n=slides[cur].querySelector('.n');notes.innerHTML='<b>บทพูด สไลด์ '+(cur+1)+'</b><br>'+(n?n.innerHTML:'')}
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});show()}
+const seen=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);show()}}},{root:deck,threshold:[.6]});
+slides.forEach(s=>seen.observe(s));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('nb').onclick=()=>notes.classList.toggle('on');
+document.getElementById('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('button')&&e.key===' ')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on')}
+  else if(e.key==='f'||e.key==='F'){document.getElementById('fs').click()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
+});
+addEventListener('resize',()=>slides[cur].scrollIntoView({inline:'center',block:'nearest'}));
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>{
+  const box=b.closest('.pbox');const pre=box&&box.querySelector('pre');
+  const t=b.dataset.t||(pre?pre.textContent:'');
+  const o=b.textContent;
+  try{navigator.clipboard.writeText(t).then(()=>{b.textContent='คัดลอกแล้ว';setTimeout(()=>b.textContent=o,1400)},()=>{b.textContent='คัดลอกไม่ได้'})}catch(e){b.textContent='คัดลอกไม่ได้'}
+}));
+document.querySelectorAll('.timer').forEach(tm=>{
+  const out=tm.querySelector('.t'),btn=tm.querySelector('button');let left=+tm.dataset.min*60,iv=null;
+  const draw=()=>{out.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
+  btn.addEventListener('click',()=>{
+    if(iv){clearInterval(iv);iv=null;btn.textContent='เริ่มต่อ';return}
+    if(left<=0){left=+tm.dataset.min*60;draw()}
+    btn.textContent='หยุด';iv=setInterval(()=>{left--;draw();if(left<=0){clearInterval(iv);iv=null;btn.textContent='เริ่มใหม่';out.textContent='หมดเวลา'}},1000);
+  });
+});
+document.querySelectorAll('[data-rev]').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById(b.dataset.rev);s.classList.toggle('show');b.textContent=s.classList.contains('show')?'ซ่อนเฉลย':'ดูเฉลย'}));
+show();
+}
+</script>
+<script>(function(){var n=document.querySelector('nav.nav');if(!n)return;if(getComputedStyle(n).position==='static')n.style.position='relative';var a=document.createElement('a');a.href='../';a.textContent='☰ สารบัญ';a.setAttribute('aria-label','กลับไปหน้าสารบัญสไลด์');a.style.cssText='position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#ddd;text-decoration:none;font-size:13.5px;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:4px 10px;font-family:inherit';n.appendChild(a)})();</script>
+</body>
+</html>

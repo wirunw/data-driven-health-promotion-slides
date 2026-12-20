@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section G · สรุปหนึ่งหน้าด้วย SCQA</title>
+<meta name="claude:search" content="ชุดสไลด์ HTML หัวข้อ G สรุปหนึ่งหน้าแบบ SCQA หัวเรื่องที่เป็นข้อสรุป ผู้รับสาร Canvas ใน Gemini เช็กลิสต์ก่อนส่ง เตรียมนำเสนอกลุ่ม กรณีโครงการขยับกาย 4 ตำบล หมีเภสัชกรเล่าเรื่อง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching for non-technical health workers, warm and funny, a bear pharmacist narrates
+   IDEA a clinic-poster deck: one concept per board, drawn as a flowchart, an infographic or a mock screen, then a lab to try it
+   PICTURE every slide is mostly picture; mascot and bubble live in a fixed right column so the board is always full
+   COLOUR Pharm TU red header, gold rule, parchment ground; navy and pharmacy green for working parts; green boards = labs
+   TYPE Sarabun 800 titles + Sarabun 400 body, all sizes in container units so a slide scales as one picture
+   LAYOUT 16:9 boards in a horizontal snap scroller; content grid fills header-to-footer; phones shrink the board whole */
+:root{--red:#C8102E;--crim:#8B0000;--gold:#F4CD00;--green:#006838;--sage:#4CAF50;--navy:#1D2D5F;--parch:#FDF8EE;--ink:#2C2C2C;--grey:#9E9E9E;--pearl:#E8E8E8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#1a1a1a;color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23C8102E%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2236%22%20width%3D%229%22%20height%3D%2216%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2227.5%22%20y%3D%2227%22%20width%3D%229%22%20height%3D%2225%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2216%22%20width%3D%229%22%20height%3D%2236%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M12%2026%20L30%2017%20L40%2021%20L53%209%22%20fill%3D%22none%22%20stroke%3D%22%23F4CD00%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%229%22%20r%3D%224%22%20fill%3D%22%23F4CD00%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../dl-shim.js"></script>
+<script src="../gate.js"></script>
+</head>
+<body>
+<style>
+.deck{height:calc(100% - 52px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;counter-reset:pg;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{--sw:min(calc(100vw - 24px),calc((100dvh - 76px)*16/9));flex:0 0 var(--sw);width:var(--sw);aspect-ratio:16/9;align-self:center;margin-inline:calc((100vw - var(--sw))/2);scroll-snap-align:center;background:var(--parch);position:relative;overflow:hidden;container-type:size;counter-increment:pg;border-radius:6px}
+.s::before{content:"";position:absolute;left:0;top:6.2cqw;bottom:2.8cqw;width:.6cqw;background:var(--red)}
+.s::after{content:"คณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์   |   pharm.tu.ac.th   |   " counter(pg);position:absolute;left:0;right:0;bottom:0;height:2.8cqw;background:var(--red);color:#fff;font-size:1.15cqw;display:flex;align-items:center;justify-content:center;white-space:pre}
+.s h2{position:absolute;left:0;right:0;top:0;height:6.2cqw;margin:0;padding:0 17cqw 0 8.4cqw;background:var(--red);color:#fff;font-size:2.75cqw;font-weight:800;line-height:1.1;display:flex;align-items:center;border-bottom:.35cqw solid var(--gold)}
+.s h2::before{content:"";position:absolute;left:1.6cqw;top:50%;transform:translateY(-50%);width:5.2cqw;height:5.2cqw;background:#fff url(pharmtu-emblem.png) center/86% no-repeat;border-radius:.6cqw;border:.15cqw solid var(--gold)}
+.s h2::after{content:attr(data-k);position:absolute;right:1.6cqw;top:50%;transform:translateY(-50%);font-size:1.25cqw;font-weight:600;color:var(--gold);border:.12cqw solid var(--gold);border-radius:99px;padding:.25cqw 1cqw;white-space:nowrap}
+.c{position:absolute;left:3.2cqw;right:2cqw;top:7.6cqw;bottom:3.8cqw;font-size:2cqw;line-height:1.45;display:grid;grid-template-columns:minmax(0,1fr);gap:2cqw}
+.c.wb{grid-template-columns:minmax(0,1fr) 15.5cqw}
+.main{display:flex;flex-direction:column;gap:1.4cqw;height:100%;min-height:0}
+.grow{flex:1;min-height:0}
+.side{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.8cqw;height:100%}
+.bear{width:14.5cqw;height:auto;display:block}
+.say{width:100%;background:#fff;border:.22cqw solid var(--navy);border-radius:1.4cqw;padding:.9cqw 1.1cqw;font-size:1.6cqw;line-height:1.35;color:var(--navy);font-weight:700;position:relative}
+.say::after{content:"";position:absolute;left:50%;bottom:-1.5cqw;border:.8cqw solid transparent;border-top:.8cqw solid var(--navy);transform:translateX(-50%)}
+.c p{margin:0}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.8cqw}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4cqw}
+.fillg{height:100%;align-items:stretch}
+.card{background:#fff;border:.15cqw solid var(--pearl);border-radius:1.2cqw;padding:1.3cqw 1.6cqw;display:flex;flex-direction:column;gap:.6cqw}
+.card.mid-c{justify-content:center}
+.card h3{margin:0;font-size:2.3cqw;line-height:1.2;color:var(--red)}
+.cl{border-left:.6cqw solid var(--red)}
+.big{font-size:6cqw;font-weight:800;line-height:1;color:var(--red);white-space:nowrap}
+.mid{font-size:2.6cqw;font-weight:700;line-height:1.25;color:var(--navy)}
+.sm{font-size:1.45cqw;color:#5b5b5b;line-height:1.4}
+.tag{display:inline-block;font-size:1.4cqw;font-weight:700;padding:.25cqw 1cqw;border-radius:99px;background:var(--navy);color:#fff;white-space:nowrap;align-self:flex-start}
+.tag.g{background:var(--green)}.tag.r{background:var(--red)}.tag.y{background:var(--gold);color:var(--ink)}
+.hl{background:linear-gradient(transparent 55%,rgba(244,205,0,.65) 55%);font-weight:700}
+.banner{background:var(--navy);color:#fff;border-radius:1.2cqw;padding:1.1cqw 1.8cqw;font-size:2.4cqw;font-weight:800;text-align:center;line-height:1.3}
+.banner.r{background:var(--red)}.banner.g{background:var(--green)}
+svg.fl{width:100%;height:100%;display:block;font-family:Sarabun,sans-serif}
+/* labs */
+.lab{background:var(--green)}
+.lab h2{background:var(--green)}
+.lab::before,.lab::after{background:#004d29}
+.lab .c{color:#fff;grid-template-columns:minmax(0,1fr) 15.5cqw}
+.steps{display:flex;flex-direction:column;gap:.9cqw}
+.step{display:flex;gap:1.1cqw;align-items:center;font-size:1.9cqw;line-height:1.35}
+.step>i{flex:none;font-style:normal;width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:1.9cqw;font-weight:800}
+.pbox{background:#fff;color:var(--ink);border-radius:1.1cqw;padding:1cqw 1.3cqw;display:flex;flex-direction:column;gap:.6cqw;min-height:0}
+.pbox .ph{display:flex;justify-content:space-between;align-items:center;gap:1cqw;font-weight:800;color:var(--green);font-size:1.7cqw}
+.pbox pre{margin:0;flex:1;font:1.6cqw/1.45 Sarabun,sans-serif;white-space:pre-wrap;background:#f5f8f6;border-left:.4cqw solid var(--green);padding:.7cqw 1cqw;border-radius:.5cqw;overflow:hidden}
+button{font:inherit;cursor:pointer}
+.cp{flex:none;font-size:1.35cqw;font-weight:800;border:0;border-radius:99px;padding:.5cqw 1.4cqw;background:var(--gold);color:var(--ink);min-height:2.8cqw}
+.rv{border:0;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:800;font-size:1.5cqw;padding:.6cqw 1.6cqw;min-height:3cqw;align-self:flex-start}
+.timer{background:#fff;color:var(--green);border-radius:1.4cqw;padding:1cqw;text-align:center;font-weight:800;width:100%}
+.timer .t{font-size:5cqw;line-height:1;font-variant-numeric:tabular-nums}
+.timer .lb{font-size:1.3cqw;color:#555;font-weight:600}
+.timer button{margin-top:.6cqw;border:0;border-radius:99px;background:var(--green);color:#fff;font-size:1.35cqw;font-weight:700;padding:.45cqw 1.4cqw;min-height:2.8cqw}
+.ans{display:none}.show .ans{display:flex}.show .q{display:none}
+/* mock UI */
+.win{background:#fff;border-radius:1.2cqw;border:.15cqw solid #d6d6d6;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.1);height:100%}
+.win .tb{background:#eef0f2;padding:.6cqw 1.2cqw;font-size:1.3cqw;color:#555;display:flex;gap:.6cqw;align-items:center}
+.win .tb b{width:1cqw;height:1cqw;border-radius:50%;background:#e06c5f;display:inline-block}
+.win .tb b+b{background:#e6c14f}.win .tb b+b+b{background:#69b56a}
+.win .tb span{margin-left:auto}
+.chat{padding:1.2cqw 1.4cqw;display:flex;flex-direction:column;gap:1cqw;flex:1;font-size:1.65cqw;line-height:1.4}
+.u{align-self:flex-end;background:#e3ecfd;border-radius:1.4cqw 1.4cqw .3cqw 1.4cqw;padding:.7cqw 1.2cqw;max-width:86%}
+.a{align-self:flex-start;background:#f3f3f3;border-radius:1.4cqw 1.4cqw 1.4cqw .3cqw;padding:.7cqw 1.2cqw;max-width:92%}
+.a.bad{background:#fde2e4}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:1.25cqw;background:#1d2d5f;color:#e8eef9;border-radius:.6cqw;padding:.7cqw 1cqw;white-space:pre}
+.inp{margin:0 1.2cqw 1.2cqw;border:.15cqw solid #ccc;border-radius:99px;padding:.7cqw 1.2cqw;display:flex;gap:1cqw;align-items:center;font-size:1.5cqw;color:#777}
+.inp .plus{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#eef0f2;display:grid;place-items:center;font-weight:800;color:#333}
+.inp .send{margin-left:auto;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:1.4cqw}
+.mk{position:absolute;width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:1.7cqw;display:grid;place-items:center;box-shadow:0 0 0 .4cqw rgba(200,16,46,.25)}
+.bar{display:grid;grid-template-columns:20cqw minmax(0,1fr) 7cqw;align-items:center;gap:1cqw}
+.bar i{display:block;height:3cqw;border-radius:.4cqw;background:var(--navy);transition:width .6s,background .3s}
+.bar span{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tok{display:inline-block;margin:.25cqw .15cqw;padding:.35cqw .8cqw;border-radius:.5cqw;font-weight:700}
+.k1{background:#fde2e4}.k2{background:#e2ecff}.k3{background:#fff2b3}.k4{background:#dff3e4}
+.tl{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:1.2cqw;height:100%}
+.tl .card{display:grid;grid-template-columns:9cqw minmax(0,1fr);gap:1.4cqw;align-items:center}
+.tl .yr{font-size:3.2cqw;font-weight:800;color:var(--red)}
+/* cover */
+.cover{background:linear-gradient(135deg,var(--red),var(--crim))}
+.cover::before{display:none}
+.cover::after{background:var(--crim)}
+.logo{position:absolute;left:2.4cqw;top:2.2cqw;background:#fff;border:.18cqw solid var(--gold);border-radius:.5cqw;padding:.7cqw 1.2cqw;display:flex;gap:.8cqw;align-items:center;color:var(--red);font-weight:800;font-size:1.6cqw;line-height:1.15}
+.logo .rx{font-size:3cqw;color:var(--green);font-family:Georgia,serif}
+.logo small{display:block;font-weight:500;color:var(--navy);font-size:1.15cqw}
+.ctitle{position:absolute;left:5cqw;top:12cqw;width:62cqw;color:#fff}
+.ctitle .kick{font-size:1.9cqw;color:var(--gold);font-weight:700}
+.ctitle h1{font-size:4.6cqw;line-height:1.12;margin:1.2cqw 0 1.8cqw;font-weight:800;letter-spacing:-.02em}
+.ctitle .rule{height:.4cqw;width:24cqw;background:var(--gold);margin-bottom:1.8cqw}
+.ctitle p{font-size:2cqw;margin:0;line-height:1.5}
+.cbear{position:absolute;right:4cqw;bottom:2.8cqw;height:48cqw;width:auto}
+.agenda{position:absolute;left:5cqw;bottom:5cqw;display:flex;gap:.8cqw;flex-wrap:wrap;width:60cqw}
+.agenda span{background:rgba(255,255,255,.14);border:.12cqw solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:.3cqw 1.1cqw;font-size:1.35cqw;white-space:nowrap}
+/* nav */
+.nav{height:52px;display:flex;align-items:center;justify-content:center;gap:10px;color:#ddd;font-size:14px;padding:0 12px}
+.nav button{min-width:44px;min-height:40px;border:1px solid #555;background:#2a2a2a;color:#fff;border-radius:8px;padding:0 12px}
+.nav button:focus-visible,.cp:focus-visible,.rv:focus-visible,.timer button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#pos{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.notes{position:fixed;left:50%;transform:translateX(-50%);bottom:60px;width:min(780px,calc(100vw - 24px));max-height:40vh;overflow:auto;background:#fffdf3;color:var(--ink);border:2px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+.notes.on{display:block}.notes b{color:var(--red)}
+.n{display:none}
+.big1 .pbox pre{font-size:2.1cqw;line-height:1.4}
+#lab3 .pbox pre{font-size:1.3cqw;line-height:1.26}
+.jobs .card{justify-content:space-between}.jobs .ill{flex:1;display:flex;align-items:center;justify-content:center;transform:scale(1.3)}.jobs .card{overflow:hidden}
+.eqc .card{justify-content:space-between;padding:1.6cqw 1.2cqw}.eqc .mid{font-size:3.2cqw}.eqc .sm{font-size:1.6cqw}
+</style>
+
+<style>
+.sg{border-collapse:collapse;width:100%;font-size:1.3cqw;background:#fff}
+.sg th{background:#f1f3f4;color:#555;font-weight:600;border:.1cqw solid #dadce0;padding:.3cqw .5cqw;text-align:left}
+.sg td{border:.1cqw solid #e3e3e3;padding:.35cqw .5cqw;white-space:nowrap}
+.sg td.x{background:#fde2e4;text-decoration:line-through;color:#a33}
+.sg td.ok{background:#dff3e4;font-weight:700;color:#0b5a32}
+.sg td.w{background:#fff2b3;font-weight:700}
+.sg .rn{background:#f1f3f4;color:#777;text-align:center;width:2.4cqw}
+.tgl{display:inline-block;width:4.6cqw;height:2.4cqw;border-radius:99px;background:#1a73e8;position:relative;flex:none}
+.tgl::after{content:"";position:absolute;top:.3cqw;right:.3cqw;width:1.8cqw;height:1.8cqw;border-radius:50%;background:#fff}
+.tgl.off{background:#bdc1c6}.tgl.off::after{right:auto;left:.3cqw}
+.srt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1cqw;flex:1;min-height:0}
+.srt .it{background:#fff;color:var(--ink);border-radius:1cqw;padding:1cqw 1.2cqw;font-size:2cqw;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between;gap:.4cqw;border-top:.6cqw solid #cfd8d3}
+.srt .it .ans{font-size:1.6cqw;font-weight:800;gap:.5cqw;align-items:center}
+.show .srt .it.G{border-top-color:var(--sage)}.show .srt .it.Y{border-top-color:var(--gold)}.show .srt .it.R{border-top-color:var(--red)}
+.dot{display:inline-block;width:1.4cqw;height:1.4cqw;border-radius:50%;flex:none}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 3cqw minmax(0,1fr);gap:.8cqw;align-items:center}
+.pair .b{background:#fff;color:var(--ink);border-radius:.9cqw;padding:1cqw 1.2cqw;font-size:1.85cqw;line-height:1.4}
+.pair .b.after{background:#e9f7ee;border-left:.5cqw solid var(--sage)}
+.pair i{font-style:normal;text-align:center;color:var(--gold);font-weight:800;font-size:2.4cqw}
+mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padding:0 .2cqw}
+.show mark.t{background:#ffd8dc}
+</style>
+<style>
+.mg td.m{background:#e8eefc;text-align:center;font-weight:700;color:var(--navy)}
+.mg td.c1{background:#ffe9a8}.mg td.c2{background:#ffd0d6}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.1cqw;flex:1;min-height:0}
+.fx .card{padding:.9cqw 1.2cqw;gap:.35cqw}
+.fx .card b{font-size:2.05cqw;color:var(--red);line-height:1.25}
+.fx .ef{font-size:1.65cqw;color:#5b5b5b;line-height:1.35}
+.fx code{display:block;font:1.42cqw/1.4 ui-monospace,Menlo,monospace;background:#f5f8f6;border-left:.35cqw solid var(--green);padding:.45cqw .7cqw;border-radius:.4cqw;overflow-wrap:anywhere}
+.fx .row{display:flex;flex-direction:column;gap:.5cqw;align-items:flex-end;margin-top:auto}
+.fx .row code{align-self:stretch}
+.fx .cp{font-size:1.15cqw;padding:.35cqw 1cqw;min-height:2.4cqw}
+.box6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.2cqw;flex:1;min-height:0}
+.box6 .card{gap:.4cqw;justify-content:center}
+.box6 .n6{width:3.6cqw;height:3.6cqw;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:2cqw;display:grid;place-items:center;flex:none}
+.box6 .hd{display:flex;gap:.9cqw;align-items:center;font-size:2.2cqw;font-weight:800;color:var(--navy);line-height:1.2}
+.box6 .ex{font-size:1.85cqw;color:#444;line-height:1.4}
+.chip{display:inline-block;background:#fff;border:.15cqw solid var(--pearl);border-radius:99px;padding:.45cqw 1.2cqw;font-size:1.9cqw;margin:.3cqw .2cqw;white-space:nowrap}
+.chip b{color:var(--red)}
+</style>
+<style>
+.a4{background:#fff;border:.15cqw solid #d6d6d6;box-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.12);border-radius:.4cqw;aspect-ratio:1/1.414;height:100%;padding:1.2cqw 1.4cqw;display:flex;flex-direction:column;gap:.55cqw;font-size:.95cqw;line-height:1.4;color:var(--ink);overflow:hidden;margin:0 auto}
+.a4 .tt{font-size:1.45cqw;font-weight:800;color:var(--red);line-height:1.25}
+.a4 .z{border-radius:.3cqw;padding:.35cqw .5cqw}
+.a4 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:.4cqw;text-align:center}
+.a4 .kp div{background:#eef2fb;border-radius:.3cqw;padding:.3cqw}
+.a4 .kp b{display:block;font-size:1.4cqw;color:var(--navy)}
+.zn{display:inline-grid;place-items:center;width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:1.3cqw;flex:none}
+.scqa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1cqw;flex:1;min-height:0}
+.scqa .card{gap:.6cqw}
+.scqa .L{font-size:5cqw;font-weight:800;line-height:1}
+.scqa .nm{font-size:1.9cqw;font-weight:800;color:var(--navy)}
+.scqa .tx{font-size:1.75cqw;line-height:1.5}
+.a4kp{display:grid;grid-template-columns:repeat(3,1fr);gap:.5cqw;text-align:center}
+.a4kp div{background:#eef2fb;border-radius:.4cqw;padding:.4cqw;font-size:1.2cqw}
+.a4kp b{display:block;font-size:1.9cqw;color:var(--navy)}
+</style>
+<main class="deck" id="deck">
+
+<!-- 1 COVER -->
+<section class="s cover" aria-label="ปก">
+  <div class="logo"><img src="pharmtu-emblem.png" alt="ตราคณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์" style="height:5.6cqw;width:auto;display:block"><span>คณะเภสัชศาสตร์<small>มหาวิทยาลัยธรรมศาสตร์ · Pharm TU</small></span></div>
+  <div class="ctitle">
+    <div class="kick">หลักสูตร Data-Driven Health Promotion · หัวข้อ G · ฝึกที่ 3</div>
+    <h1><span style="white-space:nowrap">สรุปหนึ่งหน้าแบบ SCQA</span><br><span style="white-space:nowrap">ให้ผู้บริหารอ่านใน 1 นาที</span></h1>
+    <div class="rule"></div>
+    <p>ดร.ภก.วิรุณ เวชศิริ (อ.หมี)<br>ThaiHealth Academy · 21 ธันวาคม 2569 · 40 นาที</p>
+  </div>
+  <div class="agenda"><span>หัวเรื่องที่เป็นข้อสรุป</span><span>SCQA</span><span>หน้าตาหนึ่งหน้า</span><span>ร่าง SCQA</span><span>ทำหน้าใน Canvas</span><span>ตรวจก่อนส่ง</span></div>
+  <img class="cbear" src="mascot.webp" alt="อ.หมี เภสัชกรหมีโบกมือทักทาย">
+  <aside class="n">(30 วินาที) ช่วงสุดท้ายของการฝึก เราจะเอาตาราง 4 คำถามจากหัวข้อ F มาทำเป็นเอกสารหนึ่งหน้า ที่ผู้บริหารอ่านจบในหนึ่งนาที แล้วแต่ละกลุ่มจะนำเสนอกลุ่มละ 5 นาทีหลังจากนี้ ใช้บัญชีสมาชิกคนที่ 3 ถ้าคนที่ 1 และ 2 ติดโควตา</aside>
+</section>
+
+<!-- 2 WHY ONE PAGE -->
+<section class="s" aria-label="ทำไมต้องหนึ่งหน้า">
+  <h2 data-k="ทำไมหนึ่งหน้า">ทำไมต้องหนึ่งหน้า: ผู้ตัดสินใจไม่ได้ขาดรายงาน เขาขาดเวลาอ่าน</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow">
+        <div class="card mid-c" style="text-align:center;gap:.8cqw;border-top:.8cqw solid var(--red)">
+          <div style="font-size:4.4cqw">📚➡️🗑️</div>
+          <div class="mid">รายงาน 40 หน้า</div>
+          <div style="font-size:1.9cqw;line-height:1.5">ส่งตอนจบโครงการ<br>ผู้บริหารอ่านแค่หน้าแรก</div>
+        </div>
+        <div class="card mid-c" style="text-align:center;gap:.8cqw;border-top:.8cqw solid var(--green)">
+          <div style="font-size:4.4cqw">📄✅</div>
+          <div class="mid" style="color:var(--green)">สรุปหนึ่งหน้า</div>
+          <div style="font-size:1.9cqw;line-height:1.5">ส่งทันตอนต้องตัดสินใจ<br>อ่านจบใน 1 นาที</div>
+        </div>
+      </div>
+      <div class="card" style="flex-direction:row;gap:1.2cqw;align-items:center;padding:.8cqw 1.4cqw"><span style="font-size:2.6cqw">🔍</span><span style="font-size:1.75cqw">งานทบทวน 145 การศึกษา: อุปสรรคอันดับต้นของผู้กำหนดนโยบาย คือ <b>เข้าถึงผลงานที่ตรงประเด็นไม่ได้ และได้ผลไม่ทันเวลา</b> · Oliver et al., BMC Health Services Research 2014</span></div>
+    </div>
+    <div class="side"><div class="say">หมอไม่อ่านแฟ้มคนไข้ 40 หน้าตอนราวด์ เขาอ่านใบสรุปหน้าเดียว</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) Oliver et al. (2014) ทบทวน 145 การศึกษาเรื่องการใช้หลักฐานในการกำหนดนโยบาย พบว่าอุปสรรคที่รายงานบ่อยที่สุดคือเข้าถึงงานวิจัยที่มีคุณภาพและตรงประเด็นไม่ได้ และได้ผลไม่ทันเวลา ส่วนปัจจัยเอื้อคือความร่วมมือและความสัมพันธ์ระหว่างนักวิจัยกับผู้กำหนดนโยบาย เอกสารหนึ่งหน้าที่ส่งทันเวลาตอบโจทย์ข้อแรกโดยตรง</aside>
+</section>
+
+<!-- 3 ACTION TITLE -->
+<section class="s" aria-label="หัวเรื่องที่เป็นข้อสรุป">
+  <h2 data-k="หัวเรื่อง">หัวเรื่องที่ดี อ่านบรรทัดเดียวก็รู้ข้อสรุป</h2>
+  <div class="c wb">
+    <div class="main">
+      <div style="display:flex;flex-direction:column;gap:1.4cqw;flex:1;justify-content:center">
+        <div class="card" style="border-left:.8cqw solid var(--red);gap:.6cqw">
+          <span class="tag r" style="font-size:1.6cqw">❌ หัวเรื่องบอกหัวข้อ</span>
+          <div style="font-size:2.8cqw;font-weight:800;color:#777">"ผลการดำเนินโครงการขยับกาย 6 เดือน"</div>
+          <div style="font-size:1.75cqw">ผู้อ่านต้องอ่านต่อทั้งหน้า ถึงจะรู้ว่าดีหรือไม่ดี</div>
+        </div>
+        <div style="text-align:center;font-size:3cqw;color:var(--gold);font-weight:800">⬇</div>
+        <div class="card" style="border-left:.8cqw solid var(--green);gap:.6cqw">
+          <span class="tag g" style="font-size:1.6cqw">✅ หัวเรื่องบอกข้อสรุป</span>
+          <div style="font-size:2.6cqw;font-weight:800;color:var(--navy);line-height:1.35">"ผู้สูงอายุ 3 จาก 4 ตำบลขยับมากขึ้น แต่ต้องปรับให้ผู้ใช้ไม้เท้าเข้าถึงก่อนขยายผล"</div>
+          <div style="font-size:1.75cqw">อ่านแค่บรรทัดเดียว ก็รู้ทั้งผลและสิ่งที่ต้องทำ</div>
+        </div>
+      </div>
+    </div>
+    <div class="side"><div class="say">หัวเรื่องเหมือนพาดหัวข่าว ไม่ใช่ชื่อแฟ้ม</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ใช้หลักเดียวกับพาดหัวข่าว ถ้าผู้บริหารอ่านแค่บรรทัดแรกแล้ววางเอกสาร เขาควรได้ข้อสรุปไปแล้ว เทคนิคนี้เรียกว่า action title ทดสอบง่าย ๆ ว่าหัวเรื่องที่ดีมีคำกริยา และมีทั้ง "ผล" กับ "สิ่งที่ต้องทำ"</aside>
+</section>
+
+<!-- 4 SCQA -->
+<section class="s" aria-label="SCQA คืออะไร">
+  <h2 data-k="SCQA">SCQA: เล่าเรื่อง 4 จังหวะ แบบรายงานเคสให้หมอฟัง</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="scqa">
+        <div class="card" style="border-top:.8cqw solid var(--navy)"><div class="L" style="color:var(--navy)">S</div><div class="nm">สถานการณ์</div><div class="sm" style="font-size:1.5cqw">เรื่องที่ทุกคนรู้อยู่แล้ว</div><div class="tx">โครงการขยับกายผู้สูงอายุ 4 ตำบล 88 คน วัดก่อนและหลัง</div><div class="sm" style="font-size:1.45cqw;margin-top:auto">💊 "คนไข้ชาย 70 ปี เบาหวาน"</div></div>
+        <div class="card" style="border-top:.8cqw solid var(--red)"><div class="L" style="color:var(--red)">C</div><div class="nm">ปัญหาที่แทรกเข้ามา</div><div class="sm" style="font-size:1.5cqw">สิ่งที่ทำให้ต้องคิดใหม่</div><div class="tx">3 ตำบลดีขึ้น แต่ตำบล ง ไม่ขยับ และผู้ใช้ไม้เท้าเลิกมา</div><div class="sm" style="font-size:1.45cqw;margin-top:auto">💊 "น้ำตาลยังสูง ทั้งที่กินยาครบ"</div></div>
+        <div class="card" style="border-top:.8cqw solid var(--gold)"><div class="L" style="color:#b38f00">Q</div><div class="nm">คำถาม</div><div class="sm" style="font-size:1.5cqw">ที่ผู้อ่านต้องตัดสิน</div><div class="tx">ควรขยายผลด้วยรูปแบบเดิมไหม</div><div class="sm" style="font-size:1.45cqw;margin-top:auto">💊 "ควรเพิ่มยา หรือปรับวิธีกิน"</div></div>
+        <div class="card" style="border-top:.8cqw solid var(--green)"><div class="L" style="color:var(--green)">A</div><div class="nm">คำตอบ</div><div class="sm" style="font-size:1.5cqw">พร้อมเหตุผล 3 ข้อ</div><div class="tx"><b>ปรับก่อนขยาย</b> นำร่องท่านั่งเก้าอี้และจุดใกล้บ้าน</div><div class="sm" style="font-size:1.45cqw;margin-top:auto">💊 "ปรับเวลากินยา ก่อนเพิ่มขนาด"</div></div>
+      </div>
+      <div class="banner" style="font-size:2cqw">ในหนึ่งหน้าจริง ขึ้นต้นด้วยคำตอบ (A) ในหัวเรื่อง แล้วค่อยเล่า S C Q</div>
+    </div>
+    <div class="side"><div class="say">เภสัชกรรายงานเคสแบบนี้ทุกวันอยู่แล้ว แค่ไม่รู้ว่ามันชื่อ SCQA</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) SCQA มาจาก Pyramid Principle ของ Barbara Minto ที่ McKinsey ใช้ แถวล่างของแต่ละการ์ดเทียบกับการรายงานเคสคนไข้ ซึ่งภาคีที่ทำงานสาธารณสุขคุ้นอยู่แล้ว ตาราง SCQA นี้ตรงกับ Handout บทที่ 8 และ Lecture Note ข้อ 70 หลักสำคัญคือขึ้นต้นด้วยคำตอบ คล้ายหลัก BLUF ของทหาร คือบอกข้อสรุปก่อน</aside>
+</section>
+
+<!-- 5 F TO SCQA -->
+<section class="s" aria-label="จากตาราง 4 คำถามสู่ SCQA">
+  <h2 data-k="SCQA">ข่าวดี: ตาราง 4 คำถามจากหัวข้อ F แปลงเป็น SCQA ได้เลย</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 430" role="img" aria-label="แผนภาพจับคู่ตาราง 4 คำถามกับ SCQA">
+        <defs><marker id="g5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-family="Sarabun" font-weight="800" font-size="25">
+          <text x="200" y="35" text-anchor="middle" fill="#1D2D5F" font-size="24">ตาราง 4 คำถาม (F)</text>
+          <text x="800" y="35" text-anchor="middle" fill="#1D2D5F" font-size="24">SCQA (G)</text>
+          <rect x="20" y="55" width="360" height="80" rx="14" fill="#fff" stroke="#1D2D5F" stroke-width="3"/><text x="200" y="104" text-anchor="middle" fill="#1D2D5F">🔎 เกิดอะไรขึ้น</text>
+          <rect x="20" y="150" width="360" height="80" rx="14" fill="#fff" stroke="#1D2D5F" stroke-width="3"/><text x="200" y="199" text-anchor="middle" fill="#1D2D5F">❓ เพราะอะไร</text>
+          <rect x="20" y="245" width="360" height="80" rx="14" fill="#fff" stroke="#C8102E" stroke-width="3"/><text x="200" y="294" text-anchor="middle" fill="#C8102E">💡 หมายความว่าอะไร</text>
+          <rect x="20" y="340" width="360" height="80" rx="14" fill="#fff" stroke="#C8102E" stroke-width="3"/><text x="200" y="389" text-anchor="middle" fill="#C8102E">🎯 ควรทำอะไรต่อ</text>
+          <rect x="620" y="55" width="360" height="80" rx="14" fill="#1D2D5F"/><text x="800" y="104" text-anchor="middle" fill="#fff">S + C สถานการณ์ ปัญหา</text>
+          <rect x="620" y="150" width="360" height="80" rx="14" fill="#8a6d00"/><text x="800" y="199" text-anchor="middle" fill="#fff">เหตุผลใต้คำตอบ</text>
+          <rect x="620" y="245" width="360" height="80" rx="14" fill="#C9A800"/><text x="800" y="294" text-anchor="middle" fill="#2C2C2C">Q คำถามที่ต้องตัดสิน</text>
+          <rect x="620" y="340" width="360" height="80" rx="14" fill="#006838"/><text x="800" y="389" text-anchor="middle" fill="#fff">A คำตอบ + หัวเรื่อง</text>
+          <path d="M382 95 H615" stroke="#1D2D5F" stroke-width="4" marker-end="url(#g5)"/>
+          <path d="M382 190 H615" stroke="#1D2D5F" stroke-width="4" marker-end="url(#g5)"/>
+          <path d="M382 285 H615" stroke="#1D2D5F" stroke-width="4" marker-end="url(#g5)"/>
+          <path d="M382 380 H615" stroke="#1D2D5F" stroke-width="4" marker-end="url(#g5)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="side"><div class="say">ไม่ต้องคิดใหม่ แค่เรียงของเดิมให้ผู้บริหารอ่านง่าย</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ทุกอย่างที่ต้องใช้อยู่ในตารางของกลุ่มแล้ว เกิดอะไรขึ้นกลายเป็น S กับ C เพราะอะไรกลายเป็นเหตุผลใต้คำตอบ หมายความว่าอะไรช่วยตั้งคำถาม Q และควรทำอะไรต่อคือคำตอบ A ซึ่งย่อเป็นหัวเรื่องได้ ช่วงนี้จึงไม่ใช่การวิเคราะห์ใหม่ แต่เป็นการจัดลำดับเพื่อผู้อ่าน</aside>
+</section>
+
+<!-- 6 ONE-PAGE ANATOMY -->
+<section class="s" aria-label="หน้าตาหนึ่งหน้า">
+  <h2 data-k="หน้าตาหนึ่งหน้า">หนึ่งหน้ามี 6 ส่วน เรียงจากบนลงล่าง</h2>
+  <div class="c wb" style="grid-template-rows:minmax(0,1fr)">
+    <div class="g2 fillg" style="grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)">
+      <div class="a4">
+        <div class="tt">ปรับก่อนขยาย: 3 จาก 4 ตำบลขยับมากขึ้น แต่ผู้ใช้ไม้เท้ายังเข้าไม่ถึง</div>
+        <div class="z" style="background:#f3f5fa">S โครงการขยับกาย 4 ตำบล 88 คน · C ตำบล ง ไม่ขยับ ผู้ใช้ไม้เท้าเลิกมา · Q ขยายแบบเดิมไหม · A ปรับก่อนขยาย</div>
+        <div class="kp"><div><b>+23</b>จุด ก ข ค</div><div><b>0</b>จุด ตำบล ง</div><div><b>4</b>คน หลุดออก</div></div>
+        <div class="z" style="background:#eef6f0;flex:1;display:grid;place-items:center;color:#006838;font-weight:800">📊 กราฟ 1 ภาพ</div>
+        <div class="z" style="background:#fff8d6">1 ท่านั่งเก้าอี้ 2 จุด · 2 รอบเย็น · 3 ติดตามผู้ใช้ไม้เท้า</div>
+        <div style="font-size:.85cqw;color:#777">ข้อจำกัด: ไม่มีกลุ่มเปรียบเทียบ · ตอบเอง · หลุด 4 ราย</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.8cqw;justify-content:center;font-size:1.85cqw">
+        <div style="display:flex;gap:1cqw;align-items:center"><span class="zn">1</span><span><b>หัวเรื่องที่เป็นข้อสรุป</b> ไม่เกิน 2 บรรทัด</span></div>
+        <div style="display:flex;gap:1cqw;align-items:center"><span class="zn">2</span><span><b>SCQA</b> ย่อหน้าละ 1–2 ประโยค</span></div>
+        <div style="display:flex;gap:1cqw;align-items:center"><span class="zn">3</span><span><b>ตัวเลขหลัก 3 ตัว</b> ในกล่องเด่น</span></div>
+        <div style="display:flex;gap:1cqw;align-items:center"><span class="zn">4</span><span><b>กราฟ 1 ภาพ</b> จากสถานี 4</span></div>
+        <div style="display:flex;gap:1cqw;align-items:center"><span class="zn">5</span><span><b>ข้อเสนอ 3 ข้อ</b> มีเจ้าของและเวลา</span></div>
+        <div style="display:flex;gap:1cqw;align-items:center"><span class="zn">6</span><span><b>ข้อจำกัด 1 บรรทัด</b> ซื่อสัตย์กับข้อมูล</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ส่วนที่ 6 คนชอบลืม แต่ผู้ให้ทุนเชื่อเราเพราะส่วนนี้</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) ภาพซ้ายคือหนึ่งหน้าแบบย่อ ตัวหนังสือเล็กเพราะให้ดูโครง ไม่ต้องอ่าน ชี้ทีละส่วนตามเลข โครง 6 ส่วนนี้มาจากแผนของหลักสูตร ข้อจำกัดหนึ่งบรรทัดสำคัญมาก เพราะแสดงว่าทีมรู้ว่าข้อมูลบอกอะไรได้และไม่ได้ ข้อมูลชุดนี้มีข้อจำกัดสามข้อ คือไม่มีกลุ่มเปรียบเทียบ รายงานด้วยตนเอง และมีผู้สูญหาย 4 ราย</aside>
+</section>
+
+<!-- 7 AUDIENCE -->
+<section class="s" aria-label="เลือกผู้อ่าน">
+  <h2 data-k="ผู้อ่าน">ก่อนเขียน เลือกผู้อ่าน 1 กลุ่ม: แต่ละกลุ่มอยากรู้ไม่เหมือนกัน</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow">
+        <div class="card" style="border-top:.8cqw solid var(--navy);gap:.9cqw;justify-content:center"><div style="font-size:3.6cqw;text-align:center">👔</div><h3 style="color:var(--navy);text-align:center">ผู้บริหาร</h3><div style="font-size:1.8cqw"><b>อยากรู้ก่อน:</b> ต้องตัดสินใจอะไร ใช้งบเท่าไร</div><div style="font-size:1.8cqw"><b>เน้น:</b> ข้อเสนอ 3 ข้อ เจ้าของ เวลา</div></div>
+        <div class="card" style="border-top:.8cqw solid var(--red);gap:.9cqw;justify-content:center"><div style="font-size:3.6cqw;text-align:center">🏛️</div><h3 style="text-align:center">ผู้ให้ทุน</h3><div style="font-size:1.8cqw"><b>อยากรู้ก่อน:</b> ได้ผลเทียบเป้าไหม ได้บทเรียนอะไร</div><div style="font-size:1.8cqw"><b>เน้น:</b> ตัวเลขหลัก ข้อจำกัด แผนขยาย</div></div>
+        <div class="card" style="border-top:.8cqw solid var(--green);gap:.9cqw;justify-content:center"><div style="font-size:3.6cqw;text-align:center">🏘️</div><h3 style="color:var(--green);text-align:center">ภาคีและชุมชน</h3><div style="font-size:1.8cqw"><b>อยากรู้ก่อน:</b> ชุมชนได้อะไร ต้องช่วยอะไร</div><div style="font-size:1.8cqw"><b>เน้น:</b> ภาษาง่าย คำพูดของผู้สูงอายุ</div></div>
+      </div>
+      <div class="banner" style="font-size:2cqw">โต๊ะเลขคี่เขียนให้ผู้บริหาร · โต๊ะเลขคู่เลือกผู้ให้ทุนหรือชุมชน</div>
+    </div>
+    <div class="side"><div class="say">เอกสารที่เขียนให้ทุกคนอ่าน สุดท้ายไม่มีใครอยากอ่าน</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) หลักจาก Lecture Note ข้อ 55 ว่ารูปแบบเปลี่ยนตามผู้รับสาร แบ่งโต๊ะให้เขียนคนละผู้อ่าน ตอนนำเสนอจะได้เห็นว่าข้อมูลชุดเดียวกันออกมาหน้าตาต่างกันอย่างไร ผู้อ่านที่เลือกต้องใส่ไว้ในคำสั่งทั้งสองห้องลองทำ</aside>
+</section>
+
+<!-- LAB 1 SCQA -->
+<section class="s lab" aria-label="ห้องลองทำ 1 ร่าง SCQA">
+  <h2 data-k="ลองทำ 1 · 7 นาที">ห้องลองทำ 1: ให้ AI ร่าง SCQA จากตาราง 4 คำถามของกลุ่ม</h2>
+  <div class="c">
+    <div class="main">
+      <div class="pbox" style="flex:1"><div class="ph">คำสั่งร่าง SCQA · เปลี่ยน [ผู้อ่าน] ก่อนส่ง<button class="cp">คัดลอก</button></div><pre style="font-size:1.75cqw;line-height:1.55">จากตาราง 4 คำถามด้านล่าง ร่างสรุปแบบ SCQA สำหรับ [ผู้บริหาร / ผู้ให้ทุน / ภาคีและชุมชน]
+S สถานการณ์: 1–2 ประโยค
+C ปัญหาที่แทรกเข้ามา: 1–2 ประโยค มีตัวเลขกำกับ
+Q คำถามที่ผู้อ่านต้องตัดสิน: 1 ประโยค
+A คำตอบ: 1 ประโยค ตามด้วยเหตุผล 3 ข้อ
+แล้วเสนอหัวเรื่องที่เป็นข้อสรุป 3 แบบ แต่ละแบบไม่เกิน 2 บรรทัด
+ใช้เฉพาะข้อมูลในตาราง ห้ามเพิ่มตัวเลขหรือเหตุผลใหม่
+&lt;ตาราง&gt;
+(วางตาราง 4 คำถามของกลุ่ม)
+&lt;/ตาราง&gt;</pre></div>
+      <div style="font-size:1.75cqw;font-weight:700;color:var(--gold)">ใบตรวจ: ตัวเลขใน C ตรงกับตารางไหม · A ตรงกับข้อเสนอของกลุ่มไหม · เลือกหัวเรื่อง 1 แบบ แล้วแก้ให้เป็นภาษาของเรา</div>
+    </div>
+    <div class="side" style="justify-content:space-between">
+      <div class="timer" data-min="7"><div class="lb">เวลาลองทำ</div><div class="t">7:00</div><button>เริ่มจับเวลา</button></div>
+      <img class="bear" src="mascot.webp" alt="">
+    </div>
+  </div>
+  <aside class="n">(7 นาที) ให้ใช้แชตใหม่ใน Gemini วางตารางที่กลุ่มเติมในหัวข้อ F ข้อที่ต้องระวัง: AI ชอบเติมเหตุผลข้อที่ 3 เอง เมื่อตารางมีเหตุผลไม่ถึง 3 ข้อ และชอบเปลี่ยนคำตอบ A ให้ฟังดีกว่าที่กลุ่มตัดสินใจไว้ ให้ยึดคำตอบของกลุ่มเป็นหลัก การขอหัวเรื่อง 3 แบบช่วยให้กลุ่มได้เลือก ไม่ใช่รับแบบเดียว กลุ่มที่ตารางหายให้ใช้ตัวอย่างตารางในสไลด์สำรองของหัวข้อ F</aside>
+</section>
+
+<!-- 8 SCQA ANSWER -->
+<section class="s" aria-label="ตัวอย่าง SCQA">
+  <h2 data-k="ตัวอย่างคำตอบ">ตัวอย่าง SCQA สำหรับผู้บริหาร (หนึ่งในคำตอบที่เป็นไปได้)</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="card" style="border-left:.8cqw solid var(--red);padding:.9cqw 1.4cqw"><div style="font-size:2.3cqw;font-weight:800;color:var(--red);line-height:1.35">ปรับก่อนขยาย: 3 จาก 4 ตำบลขยับมากขึ้น แต่ผู้ใช้ไม้เท้ายังเข้าไม่ถึง</div></div>
+      <div class="card grow" style="gap:.8cqw;justify-content:center;font-size:1.85cqw;line-height:1.55">
+        <div><b style="color:var(--navy)">S</b> โครงการขยับกายผู้สูงอายุ 4 ตำบล 88 คน วัดนาทีกิจกรรมทางกายก่อนและหลังโครงการ</div>
+        <div><b style="color:var(--red)">C</b> ตำบล ก ข ค ผู้ถึงเกณฑ์ 150 นาทีเพิ่มราว 23 จุด แต่ตำบล ง ไม่เปลี่ยน และผู้ใช้อุปกรณ์ช่วยเดิน 4 คนเลิกมาหลังสัปดาห์ที่ 3</div>
+        <div><b style="color:#b38f00">Q</b> ควรขยายผลด้วยรูปแบบเดิมหรือไม่</div>
+        <div><b style="color:var(--green)">A</b> ปรับก่อนขยาย นำร่องท่านั่งเก้าอี้และจุดใกล้บ้านในตำบล ง 3 เดือน แล้วค่อยตัดสินใจ เพราะ (1) รูปแบบเดิมได้ผลกับคนที่มาถึงศาลาได้ (2) คนที่ลำบากที่สุดหลุดออก (3) ชุมชนเองขอท่านั่ง</div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ใช้คำว่า "นำร่อง" เพราะเรายังไม่รู้ว่าท่านั่งได้ผลแค่ไหนกับพื้นที่นี้</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) เทียบกับของกลุ่ม ไม่ต้องเหมือน ชี้คำว่า "นำร่อง" งานทบทวนของ Klempel et al. (2021) รวม 25 การศึกษาเรื่องการออกกำลังกายแบบนั่ง พบว่าแรงบีบมือและการลุกนั่งดีขึ้น แต่ผู้วิจัยเตือนว่าประโยชน์อาจจำกัด และมีเพียง 11 จาก 25 การศึกษาที่บันทึกว่าผู้เข้าร่วมทำต่อเนื่องแค่ไหน ข้อเสนอที่ซื่อสัตย์จึงเป็น "นำร่องแล้ววัดผล" ไม่ใช่ "ท่านั่งเก้าอี้ได้ผล"</aside>
+</section>
+
+<!-- SHORTCUT -->
+<section class="s" aria-label="ทางลัดสำหรับคนตามไม่ทัน">
+  <h2 data-k="ทางลัด">ตามไม่ทัน? มีทางลัด 2 ทาง เลือกได้เลย</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)">
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">ทางลัด 1 · คำสั่งเดียว ได้หนึ่งหน้า (เลือก Canvas ก่อนส่ง)<button class="cp">คัดลอก</button></div><pre style="font-size:1.32cqw;line-height:1.42">ทำสรุปหนึ่งหน้า A4 แบบ SCQA สำหรับ [ผู้บริหาร / ผู้ให้ทุน / ภาคีและชุมชน] จากข้อมูลด้านล่าง เรียง 6 ส่วน: หัวเรื่องที่เป็นข้อสรุป · SCQA · ตัวเลขหลัก 3 ตัว · ตาราง 1 ตาราง · ข้อเสนอ 3 ข้อที่บอกว่าใครทำ ทำอะไร เมื่อไร · ข้อจำกัด 1 บรรทัด
+ใช้ภาษาไทย ใช้เฉพาะข้อมูลนี้ ห้ามเพิ่มตัวเลขหรือเหตุผลใหม่
+&lt;ข้อมูล&gt;
+ผลเชิงปริมาณ (เฉพาะคนที่มีข้อมูลครบ): ร้อยละผู้ถึงเกณฑ์ 150 นาที ตำบล ก 32→55% (n=22) ข 29→52% (n=21) ค 29→52% (n=21) ง 39→39% (n=18) ผู้ใช้อุปกรณ์ช่วยเดิน 4 คนของตำบล ง ไม่มีข้อมูลรอบหลัง
+ผลเชิงคุณภาพ: ตำบล ง จุดจัดไกลเกิน 2 กม. ไม่มีคนพามา (R05) ท่าต้องยืน ผู้ใช้ไม้เท้าเลิกมาหลังสัปดาห์ที่ 3 (R06) คนที่ยังแข็งแรงบอกว่าตารางชนงานสวน (R08) ชุมชนขอท่านั่งเก้าอี้ (R09)
+ข้อเสนอของกลุ่ม: ปรับก่อนขยาย นำร่องท่านั่งเก้าอี้ 2 จุดใกล้บ้านในตำบล ง และรอบเย็น ม.ค.–มี.ค. 2570
+ข้อจำกัด: ไม่มีกลุ่มเปรียบเทียบ ข้อมูลตอบเอง ผู้สูญหาย 4 ราย
+&lt;/ข้อมูล&gt;</pre></div>
+        <div style="display:flex;flex-direction:column;gap:1cqw">
+          <div class="card" style="border-top:.8cqw solid var(--green);gap:.7cqw;flex:1;justify-content:center">
+            <h3 style="color:var(--green)">ทางลัด 2 · ตัวอย่างสำเร็จรูป</h3>
+            <div style="font-size:1.75cqw;line-height:1.5">หนึ่งหน้าที่เขียนเสร็จแล้ว 3 แบบ <b>พร้อม prompt</b> ท้ายชุดสไลด์</div>
+            <div style="font-size:1.75cqw;line-height:1.6">👔 ผู้บริหาร<br>🏛️ ผู้ให้ทุน<br>🏘️ ภาคีและชุมชน</div>
+            <div style="font-size:1.6cqw">กด <b>คัดลอกทั้งหน้า</b> แล้วแก้ให้เป็นของกลุ่ม</div>
+          </div>
+        </div>
+      </div>
+      <div class="banner" style="font-size:1.95cqw">ใช้ทางลัดแล้ว ยังต้องทำเช็กลิสต์ 5 ข้อเหมือนทุกกลุ่ม</div>
+    </div>
+    <div class="side"><div class="say">ทางลัดช่วยเรื่องพิมพ์ แต่ไม่ช่วยเรื่องตรวจ ส่วนนั้นต้องทำเอง</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) บอกห้องตั้งแต่ก่อนเริ่มห้องลองทำ 2 ว่ามีทางลัด จะได้ไม่มีกลุ่มไหนนั่งค้าง ทางลัด 1 รวมข้อมูลทั้งหมดของกรณีศึกษาไว้ในคำสั่งเดียว เปลี่ยนแค่ผู้อ่าน ทางลัด 2 คือหนึ่งหน้าสำเร็จรูป 3 แบบท้ายชุด ทั้งสองทางยังต้องผ่านเช็กลิสต์ 5 ข้อ ข้อมูลในคำสั่งตรงกับเฉลยของหัวข้อ D และ E</aside>
+</section>
+
+
+<!-- 9 CANVAS HOW-TO -->
+<section class="s" aria-label="วิธีเปิด Canvas">
+  <h2 data-k="ทำหน้าใน Canvas · ก่อนเริ่ม">Canvas: เขียนหน้าเอกสารภาษาไทย แก้ได้ ส่งออกไป Docs ได้</h2>
+  <div class="c">
+    <div class="g2 fillg" style="grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr)">
+      <div style="position:relative;height:100%">
+        <div class="win">
+          <div class="tb"><b></b><b></b><b></b><span>gemini.google.com · ภาพจำลอง</span></div>
+          <div style="display:grid;grid-template-columns:38% 1fr;flex:1;min-height:0">
+            <div style="display:flex;flex-direction:column;padding:1cqw;gap:.8cqw;border-right:.15cqw solid #e3e3e3;font-size:1.4cqw">
+              <div class="u" style="font-size:1.35cqw">ทำสรุปหนึ่งหน้า A4 จาก SCQA ...</div>
+              <div class="a" style="font-size:1.35cqw">สร้างเอกสารใน Canvas แล้ว ปรับต่อได้ทางขวา</div>
+              <div class="inp" style="margin:auto 0 0;font-size:1.3cqw"><span class="plus">+</span><span style="background:#fff2b3;border-radius:99px;padding:.2cqw .8cqw;font-weight:800;color:var(--ink)">🧰 Canvas</span><span class="send">➤</span></div>
+            </div>
+            <div style="display:flex;flex-direction:column;padding:1cqw;gap:.6cqw">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:1.3cqw"><b>สรุปหนึ่งหน้า</b><span style="background:#e3ecfd;border-radius:99px;padding:.2cqw .8cqw;font-weight:800;color:var(--navy)">แชร์และส่งออก ▾</span></div>
+              <div style="border:.12cqw solid #e3e3e3;border-radius:.4cqw;padding:.8cqw;font-size:1.2cqw;line-height:1.5;flex:1"><b style="color:var(--red);font-size:1.4cqw">ปรับก่อนขยาย: 3 จาก 4 ตำบล…</b><br>S โครงการขยับกาย…<br>C ตำบล ง ไม่ขยับ…<br><span style="background:#fff2b3">คลุมข้อความแล้วพิมพ์สั่งแก้เฉพาะจุดได้</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="mk" style="left:-.8cqw;bottom:2.2cqw">1</span>
+        <span class="mk" style="right:15cqw;top:4.2cqw">3</span>
+        <span class="mk" style="left:41.5cqw;top:14.5cqw">2</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1cqw;justify-content:center;font-size:1.75cqw">
+        <div class="card" style="padding:1cqw 1.2cqw"><b style="color:var(--red)">1 เลือก Canvas</b>จากปุ่มเครื่องมือในช่องพิมพ์</div>
+        <div class="card" style="padding:1cqw 1.2cqw"><b style="color:var(--red)">2 แก้เฉพาะจุด</b>คลุมข้อความ แล้วสั่งแก้</div>
+        <div class="card" style="padding:1cqw 1.2cqw"><b style="color:var(--red)">3 ส่งออก</b>แชร์และส่งออก → ส่งออกไปยังเอกสาร</div>
+      </div>
+    </div>
+  </div>
+  <aside class="n">(1 นาที) Canvas ใช้ได้ทุกแผน รวมบัญชีฟรี ส่งออกไป Google Docs ได้ ข้อดีเมื่อเทียบกับการขอภาพ infographic คือตัวหนังสือไทยเป็นข้อความจริง แก้ได้ ไม่เพี้ยนเป็นภาพ ปุ่ม Create ใน Canvas ทำ Infographic ได้ แต่สระและวรรณยุกต์ไทยในภาพมักเพี้ยน และตัวเลขในภาพอาจคลาด ต้องทดสอบก่อนวันงาน ชื่อปุ่มภาษาไทยอาจต่างจากภาพนี้</aside>
+</section>
+
+<!-- LAB 2 CANVAS -->
+<section class="s lab" aria-label="ห้องลองทำ 2 ทำหนึ่งหน้า">
+  <h2 data-k="ลองทำ 2 · 12 นาที">ห้องลองทำ 2: ทำหนึ่งหน้าใน Canvas แล้วแก้ให้เป็นของกลุ่ม</h2>
+  <div class="c">
+    <div class="main">
+      <div class="pbox" style="flex:1"><div class="ph">วางในแชตเดิม แล้วเลือก Canvas ก่อนกดส่ง<button class="cp">คัดลอก</button></div><pre style="font-size:1.75cqw;line-height:1.55">ทำสรุปหนึ่งหน้า A4 สำหรับ [ผู้อ่าน] จาก SCQA ด้านบน เรียง 6 ส่วนตามนี้
+1) หัวเรื่องที่เป็นข้อสรุป ไม่เกิน 2 บรรทัด
+2) SCQA ย่อหน้าละ 1–2 ประโยค
+3) ตัวเลขหลัก 3 ตัว ในกล่องเด่น
+4) ตาราง 1 ตาราง: ร้อยละผู้ถึงเกณฑ์ก่อนและหลัง แยกตำบล พร้อม n
+5) ข้อเสนอ 3 ข้อ แต่ละข้อบอกว่าใครทำ ทำอะไร เมื่อไร
+6) ข้อจำกัด 1 บรรทัด
+ใช้ภาษาไทยทั้งหมด ห้ามเพิ่มตัวเลขที่ไม่มีในข้อมูลของเรา</pre></div>
+      <div class="steps" style="gap:.5cqw"><div class="step" style="font-size:1.7cqw"><i>✓</i><div>ได้แล้ว คลุมจุดที่ไม่ชอบ สั่งแก้ทีละจุด · ตามไม่ทัน ใช้ทางลัด หรือตัวอย่างสำเร็จรูปท้ายชุด</div></div></div>
+    </div>
+    <div class="side" style="justify-content:space-between">
+      <div class="timer" data-min="12"><div class="lb">เวลาลองทำ</div><div class="t">12:00</div><button>เริ่มจับเวลา</button></div>
+      <img class="bear" src="mascot.webp" alt="">
+    </div>
+  </div>
+  <aside class="n">(12 นาที) ขอให้ใช้ตารางแทนกราฟใน Canvas เพราะตารางเป็นข้อความ ตรวจตัวเลขได้ง่าย และภาษาไทยไม่เพี้ยน กลุ่มที่อยากได้กราฟ ให้ส่งออกไป Docs แล้วแทรกภาพกราฟจากสถานี 4 หรือทำกราฟใน Sheets ถ้า Canvas ช้าหรือใช้ไม่ได้ ให้ใช้แม่แบบ Docs ในสไลด์สำรอง เดินดูทุกโต๊ะ ชวนกลุ่มที่หัวเรื่องยังเป็นหัวข้อ ให้แก้เป็นข้อสรุป</aside>
+</section>
+
+<!-- 10 EXAMPLE PAGE -->
+<section class="s" aria-label="ตัวอย่างหนึ่งหน้า">
+  <h2 data-k="ตัวอย่างคำตอบ">ตัวอย่างหนึ่งหน้าที่เสร็จแล้ว สำหรับผู้บริหาร</h2>
+  <div class="c wb" style="grid-template-rows:minmax(0,1fr)">
+    <div class="g2 fillg" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div class="a4" style="font-size:1.02cqw">
+        <div class="tt" style="font-size:1.4cqw">ปรับก่อนขยาย: 3 จาก 4 ตำบลขยับมากขึ้น แต่ผู้ใช้ไม้เท้ายังเข้าไม่ถึง</div>
+        <div><b>S</b> โครงการขยับกายผู้สูงอายุ 4 ตำบล 88 คน วัดก่อน–หลัง <b>C</b> ตำบล ก ข ค ถึงเกณฑ์เพิ่มราว 23 จุด แต่ตำบล ง ไม่เปลี่ยน และผู้ใช้ไม้เท้า 4 คนเลิกมา <b>Q</b> ขยายแบบเดิมไหม <b>A</b> ปรับก่อนขยาย นำร่อง 3 เดือน</div>
+        <div class="kp"><div><b>+23 จุด</b>ก ข ค</div><div><b>0 จุด</b>ตำบล ง</div><div><b>4 คน</b>ใช้ไม้เท้า หลุด</div></div>
+        <table style="border-collapse:collapse;width:100%;font-size:.95cqw;text-align:center"><tr style="background:#1D2D5F;color:#fff"><td>ตำบล</td><td>n</td><td>ก่อน</td><td>หลัง</td></tr><tr><td>ก</td><td>22</td><td>32%</td><td>55%</td></tr><tr><td>ข</td><td>21</td><td>29%</td><td>52%</td></tr><tr><td>ค</td><td>21</td><td>29%</td><td>52%</td></tr><tr style="background:#fff2b3"><td>ง</td><td>18</td><td>39%</td><td>39%</td></tr></table>
+        <div style="background:#fff8d6;border-radius:.3cqw;padding:.35cqw .5cqw"><b>ข้อเสนอ</b><br>1 รพ.สต. ง + อสม. นำร่องท่านั่งเก้าอี้ 2 จุดใกล้บ้าน ม.ค.–มี.ค. 70<br>2 ทีมโครงการเพิ่มรอบเย็นในตำบล ง เริ่ม ม.ค. 70<br>3 ทีมประเมินติดตามผู้ใช้ไม้เท้าที่กลับมา ทบทวน เม.ย. 70</div>
+        <div style="font-size:.9cqw;color:#777;margin-top:auto">ข้อจำกัด: ไม่มีกลุ่มเปรียบเทียบ · ตอบเอง · ผู้สูญหาย 4 ราย</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1cqw;justify-content:center">
+        <div class="card cl"><b style="font-size:1.95cqw">ตารางใช้คนที่มีข้อมูลครบ</b><span style="font-size:1.7cqw">ตรงกับกราฟสถานี 4 · มี n ทุกแถว</span></div>
+        <div class="card cl"><b style="font-size:1.95cqw">ข้อเสนอมีเจ้าของและเวลา</b><span style="font-size:1.7cqw">ผู้บริหารเห็นว่าต้องอนุมัติอะไร</span></div>
+        <div class="card cl"><b style="font-size:1.95cqw">ข้อจำกัดอยู่ท้ายหน้า</b><span style="font-size:1.7cqw">สั้น แต่ไม่ซ่อน</span></div>
+        <div class="card" style="background:#eef6f0;border:0"><b style="font-size:1.8cqw;color:var(--green)">📎 ฉบับเต็ม 3 แบบ คัดลอกได้</b><span style="font-size:1.6cqw">ผู้บริหาร · ผู้ให้ทุน · ชุมชน ท้ายชุด</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">หน้านี้อ่านจบในหนึ่งนาที ลองจับเวลาดูก็ได้ครับ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) เป็นตัวอย่างสำหรับผู้บริหาร ถ้าเขียนให้ชุมชน ข้อเสนอจะเปลี่ยนเป็นภาษาง่าย และมีคำพูดของผู้สูงอายุ เช่น "ถ้ามีท่านั่งเก้าอี้ ป้าจะมาทุกครั้ง" ร้อยละในตารางมาจากคนที่มีข้อมูลครบสองรอบ ปัดเป็นจำนวนเต็ม ชื่อหน่วยงานและเดือนเป็นตัวอย่างสมมติ</aside>
+</section>
+
+<!-- 11 CHECKLIST -->
+<section class="s" aria-label="เช็กลิสต์ก่อนส่ง">
+  <h2 data-k="ตรวจก่อนส่ง">ตรวจก่อนส่ง 5 ข้อ: ข้อไหนไม่ผ่าน ยังไม่ส่ง</h2>
+  <div class="c wb">
+    <div class="main">
+      <div style="display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:.8cqw;flex:1;min-height:0">
+        <div class="card" style="flex-direction:row;align-items:center;gap:1.2cqw;padding:.6cqw 1.3cqw"><span class="zn" style="width:3.4cqw;height:3.4cqw;font-size:1.8cqw">1</span><span style="font-size:2cqw"><b>ไม่มีข้อมูลระบุตัวคน</b> · ชื่อ บ้านเลขที่ "คนเดียวในหมู่"</span></div>
+        <div class="card" style="flex-direction:row;align-items:center;gap:1.2cqw;padding:.6cqw 1.3cqw"><span class="zn" style="width:3.4cqw;height:3.4cqw;font-size:1.8cqw">2</span><span style="font-size:2cqw"><b>ตัวเลขตรงกับตารางต้นทาง</b> · สุ่มตรวจ 3 ตัว</span></div>
+        <div class="card" style="flex-direction:row;align-items:center;gap:1.2cqw;padding:.6cqw 1.3cqw"><span class="zn" style="width:3.4cqw;height:3.4cqw;font-size:1.8cqw">3</span><span style="font-size:2cqw"><b>ไม่มีข้อเท็จจริงที่ไม่อยู่ในข้อมูล</b> · เหตุผลที่ AI เติมเอง</span></div>
+        <div class="card" style="flex-direction:row;align-items:center;gap:1.2cqw;padding:.6cqw 1.3cqw"><span class="zn" style="width:3.4cqw;height:3.4cqw;font-size:1.8cqw">4</span><span style="font-size:2cqw"><b>ภาษาเหมาะกับผู้อ่าน</b> · อ่านจบใน 1 นาที</span></div>
+        <div class="card" style="flex-direction:row;align-items:center;gap:1.2cqw;padding:.6cqw 1.3cqw;border:.25cqw solid var(--green)"><span class="zn" style="width:3.4cqw;height:3.4cqw;font-size:1.8cqw;background:var(--green)">5</span><span style="font-size:2cqw"><b>มีใบตรวจ 1 บรรทัด</b> · เช็กอะไร เทียบกับอะไร ผลเป็นอย่างไร</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ข้อ 1 สำคัญที่สุด หนึ่งหน้าส่งต่อกันง่าย หลุดแล้วหลุดเลย</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ดัดแปลงจากเช็กลิสต์ภาคผนวก ค ของ Handout ตัดข้อเรื่องยาออก ข้อ 5 เปลี่ยนจาก "เจอ 1 จุดที่ AI ผิด" เป็นใบตรวจ 1 บรรทัด ตามกติกาของวัน ข้อ 1 เชื่อมกลับไปหัวข้อ B คำพูดของผู้สูงอายุที่ยกมาต้องไม่มีชื่อหรือตัวระบุทางอ้อม ข้อ 2 ให้เทียบกับตารางเฉลยของหัวข้อ D</aside>
+</section>
+
+<!-- LAB 3 CHECK -->
+<section class="s lab big1" aria-label="ห้องลองทำ 3 ตรวจก่อนส่ง">
+  <h2 data-k="ลองทำ 3 · 5 นาที">ห้องลองทำ 3: สลับกันตรวจ แล้วเตรียมนำเสนอ</h2>
+  <div class="c">
+    <div class="main" style="justify-content:center;gap:1.4cqw">
+      <div class="steps" style="gap:1.2cqw">
+        <div class="step" style="font-size:2.1cqw"><i>1</i><div>คนที่<b>ไม่ได้</b>เขียน เป็นคนตรวจ 5 ข้อ</div></div>
+        <div class="step" style="font-size:2.1cqw"><i>2</i><div>สุ่มตัวเลข 3 ตัว เทียบกับตารางเฉลย D</div></div>
+        <div class="step" style="font-size:2.1cqw"><i>3</i><div>เขียนใบตรวจ 1 บรรทัด ไว้เล่าตอนนำเสนอ</div></div>
+      </div>
+      <div class="pbox"><div class="ph">ใบตรวจหนึ่งหน้า<button class="cp">คัดลอก</button></div><pre style="font-size:1.85cqw">ใบตรวจ: เช็ก [ตัวเลข/ประโยค] เทียบกับ [ตารางเฉลย D / รายงาน R..] ผล: [ตรง / ไม่ตรง แก้เป็น ... / ยังไม่แน่ใจ เพราะ ...]</pre></div>
+    </div>
+    <div class="side" style="justify-content:space-between">
+      <div class="timer" data-min="5"><div class="lb">เวลาลองทำ</div><div class="t">5:00</div><button>เริ่มจับเวลา</button></div>
+      <img class="bear" src="mascot.webp" alt="">
+    </div>
+  </div>
+  <aside class="n">(5 นาที) ให้คนที่ไม่ได้เขียนเป็นผู้ตรวจ เพราะคนเขียนมักมองไม่เห็นความผิดของตัวเอง หลักเดียวกับการตรวจสอบซ้ำในการจ่ายยา ถ้าโต๊ะไหนเจอว่าตัวเลขใน Canvas ไม่ตรงกับตาราง ให้เก็บไว้เป็นเรื่องเด่นตอนนำเสนอ</aside>
+</section>
+
+<!-- 12 PRESENT PREP -->
+<section class="s" aria-label="เตรียมนำเสนอ 5 นาที">
+  <h2 data-k="เตรียมนำเสนอ">นำเสนอกลุ่มละ 5 นาที: เล่าตามนี้</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 300" role="img" aria-label="ลำดับเวลาในการนำเสนอห้านาที">
+        <g font-family="Sarabun" font-weight="800" text-anchor="middle">
+          <rect x="0" y="40" width="100" height="150" rx="12" fill="#C8102E"/><text x="50" y="100" fill="#F4CD00" font-size="24">0:30</text><text x="50" y="140" fill="#fff" font-size="20">หัวเรื่อง</text>
+          <rect x="105" y="40" width="400" height="150" rx="12" fill="#1D2D5F"/><text x="305" y="100" fill="#F4CD00" font-size="24">2:00</text><text x="305" y="140" fill="#fff" font-size="22">SCQA + ตัวเลข 3 ตัว + ตาราง</text>
+          <rect x="510" y="40" width="200" height="150" rx="12" fill="#006838"/><text x="610" y="100" fill="#F4CD00" font-size="24">1:00</text><text x="610" y="140" fill="#fff" font-size="22">ข้อเสนอ 3 ข้อ</text>
+          <rect x="715" y="40" width="200" height="150" rx="12" fill="#8a6d00"/><text x="815" y="100" fill="#FFF6CC" font-size="24">1:00</text><text x="815" y="140" fill="#fff" font-size="22">ใบตรวจที่เด็ดที่สุด</text>
+          <rect x="920" y="40" width="80" height="150" rx="12" fill="#9E9E9E"/><text x="960" y="100" fill="#fff" font-size="22">0:30</text><text x="960" y="140" fill="#fff" font-size="18">ถาม</text>
+          <text x="500" y="250" fill="#1D2D5F" font-size="24">ผู้ฟังจะให้คะแนน 2 ข้อ: หัวเรื่องบอกข้อสรุปไหม · ข้อเสนอมีเจ้าของและเวลาไหม</text>
+        </g>
+      </svg>
+      <div class="banner g" style="font-size:2cqw">ไม่ต้องอ่านทั้งหน้า เล่าเหมือนรายงานเคสให้หมอฟัง</div>
+    </div>
+    <div class="side"><div class="say">ช่องสีทอง "ใบตรวจที่เด็ดที่สุด" คือของขวัญที่ห้องอยากฟังที่สุด</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ช่วงนำเสนอ 15.50–16.10 มี 4 กลุ่ม กลุ่มละ 5 นาที ให้คนจับเวลายกป้ายเมื่อเหลือ 1 นาที ช่องใบตรวจที่เด็ดที่สุดคือเรื่องที่ AI พลาด หรือเรื่องที่กลุ่มเกือบเชื่อผิด ซึ่งเป็นบทเรียนที่จำได้นานที่สุดของวัน</aside>
+</section>
+
+<!-- 13 RECAP -->
+<section class="s" aria-label="สรุปหัวข้อ G">
+  <h2 data-k="สรุปหัวข้อ G">จำแค่ 2 ประโยค แล้วไปนำเสนอ</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow">
+        <div class="card mid-c cl" style="gap:1cqw"><div class="big" style="font-size:5cqw">1</div><div class="mid" style="font-size:3cqw">ขึ้นต้นด้วยคำตอบ: หัวเรื่องคือข้อสรุป</div><div class="sm" style="font-size:1.9cqw">แล้วเล่า S C Q A</div></div>
+        <div class="card mid-c" style="gap:1cqw;border-left:.6cqw solid var(--green)"><div class="big" style="font-size:5cqw;color:var(--green)">2</div><div class="mid" style="font-size:3cqw">AI จัดหน้าให้สวย คนตรวจให้ถูก</div><div class="sm" style="font-size:1.9cqw">ตรวจ 5 ข้อก่อนส่งทุกครั้ง</div></div>
+      </div>
+      <div class="banner r">ต่อไป นำเสนอกลุ่มละ 5 นาที แล้วปิดด้วยผู้ช่วย AI ไว้ใช้ต่อ (หัวข้อ H)</div>
+    </div>
+    <div class="side"><div class="say">ทำมาทั้งวัน ได้หนึ่งหน้า แต่หน้านี้ผู้บริหารอ่านจริง</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(30 วินาที) ให้ทั้งห้องพูดสองประโยคนี้พร้อมกัน แล้วเริ่มช่วงนำเสนอ</aside>
+</section>
+
+<!-- EX DIVIDER -->
+<section class="s" aria-label="ชุดตัวอย่างสำเร็จรูป">
+  <h2 data-k="ตัวอย่างสำเร็จรูป">ชุดสำเร็จรูป: หนึ่งหน้า 3 แบบ พร้อม prompt</h2>
+  <div class="c wb">
+    <div class="main" style="justify-content:center">
+      <div class="g3">
+        <div class="card mid-c" style="text-align:center;gap:.6cqw;border-top:.8cqw solid var(--navy)"><div style="font-size:3.6cqw">👔</div><b style="font-size:2.2cqw">ผู้บริหาร</b><span class="sm" style="font-size:1.6cqw">ข้อเสนอ เจ้าของ เวลา</span></div>
+        <div class="card mid-c" style="text-align:center;gap:.6cqw;border-top:.8cqw solid var(--red)"><div style="font-size:3.6cqw">🏛️</div><b style="font-size:2.2cqw">ผู้ให้ทุน</b><span class="sm" style="font-size:1.6cqw">ผลเทียบเป้า บทเรียน ข้อจำกัด</span></div>
+        <div class="card mid-c" style="text-align:center;gap:.6cqw;border-top:.8cqw solid var(--green)"><div style="font-size:3.6cqw">🏘️</div><b style="font-size:2.2cqw">ภาคีและชุมชน</b><span class="sm" style="font-size:1.6cqw">ภาษาง่าย เสียงชุมชน</span></div>
+      </div>
+      <div class="banner" style="font-size:2cqw;margin-top:1.4cqw">แต่ละแบบมี 2 หน้า: หน้าที่เสร็จแล้ว + prompt ที่ใช้สร้าง</div>
+    </div>
+    <div class="side"><div class="say">ลองเทียบสามหน้าดู ประโยคแรกไม่เหมือนกันเลย</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(หน้าคั่น ไม่นับเวลา) ใช้ระหว่างห้องลองทำ 2 สำหรับกลุ่มที่ตามไม่ทัน และใช้ตอนสรุปเพื่อชี้ว่าข้อมูลชุดเดียวกันเปลี่ยนหน้าตาตามผู้อ่าน ผู้เรียนต้องมีลิงก์สไลด์ชุดนี้ถึงจะกดคัดลอกเองได้</aside>
+</section>
+
+
+<section class="s" aria-label="ตัวอย่างสำเร็จรูป ผู้บริหาร">
+  <h2 data-k="ตัวอย่างสำเร็จรูป">👔 ตัวอย่างสำเร็จรูป: หนึ่งหน้าสำหรับผู้บริหาร</h2>
+  <div class="c wb" style="grid-template-rows:minmax(0,1fr)">
+    <div class="main">
+      <div class="card grow" style="border-top:.8cqw solid var(--navy);padding:1.1cqw 1.5cqw;gap:.7cqw">
+        <div style="font-size:2.1cqw;font-weight:800;color:var(--navy);line-height:1.3">ปรับก่อนขยาย: 3 จาก 4 ตำบลขยับมากขึ้น แต่ผู้ใช้ไม้เท้ายังเข้าไม่ถึง</div>
+        <div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1.4cqw;flex:1;min-height:0">
+          <div style="font-size:1.5cqw;line-height:1.5;display:flex;flex-direction:column;gap:.5cqw"><div><b style="color:var(--navy)">S สถานการณ์</b> โครงการขยับกายผู้สูงอายุ 4 ตำบล ผู้เข้าร่วม 88 คน วัดนาทีกิจกรรมทางกายต่อสัปดาห์ก่อนและหลังโครงการ</div><div><b style="color:var(--navy)">C ปัญหา</b> ตำบล ก ข ค ผู้ถึงเกณฑ์ 150 นาทีเพิ่มราว 23 จุด แต่ตำบล ง ไม่เปลี่ยน และผู้ใช้อุปกรณ์ช่วยเดิน 4 คนเลิกมาหลังสัปดาห์ที่ 3</div><div><b style="color:var(--navy)">Q คำถาม</b> ควรขยายผลด้วยรูปแบบเดิมหรือไม่</div><div><b style="color:var(--navy)">A คำตอบ</b> ปรับก่อนขยาย นำร่องท่านั่งเก้าอี้และจุดใกล้บ้านในตำบล ง 3 เดือน แล้วค่อยตัดสินใจ</div>
+            <div style="background:#fff8d6;border-radius:.5cqw;padding:.5cqw .8cqw;font-size:1.42cqw;line-height:1.45"><b>ขออนุมัติ 3 เรื่อง</b><div>1) รพ.สต. ตำบล ง ร่วมกับ อสม. นำร่องท่านั่งเก้าอี้ 2 จุดใกล้บ้าน ม.ค.–มี.ค. 2570</div><div>2) ทีมโครงการเพิ่มรอบเย็นในตำบล ง สำหรับคนที่ทำสวน เริ่ม ม.ค. 2570</div><div>3) ทีมประเมินติดตามจำนวนผู้ใช้ไม้เท้าที่กลับมา รายงาน เม.ย. 2570</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.4cqw;font-size:1.4cqw;line-height:1.45">
+            <div class="a4kp"><div><b>+23 จุด</b>ตำบล ก ข ค</div><div><b>0 จุด</b>ตำบล ง</div><div><b>4 คน</b>ใช้ไม้เท้า เลิกมา</div></div><div style="font-size:1.2cqw;color:#555;margin-top:.4cqw">ร้อยละผู้ถึงเกณฑ์ (คนที่มีข้อมูลครบ)</div><table style="border-collapse:collapse;width:100%;font-size:1.3cqw;text-align:center;margin-top:.3cqw"><tr style="background:#1D2D5F;color:#fff"><td>ตำบล</td><td>n</td><td>ก่อน</td><td>หลัง</td></tr><tr><td>ก</td><td>22</td><td>32%</td><td>55%</td></tr><tr><td>ข</td><td>21</td><td>29%</td><td>52%</td></tr><tr><td>ค</td><td>21</td><td>29%</td><td>52%</td></tr><tr style="background:#fff2b3"><td>ง</td><td>18</td><td>39%</td><td>39%</td></tr></table>
+          </div>
+        </div>
+        <div style="font-size:1.25cqw;color:#666;border-top:.12cqw solid #eee;padding-top:.4cqw">ข้อจำกัด: ไม่มีกลุ่มเปรียบเทียบ · ข้อมูลตอบเอง · ผู้สูญหาย 4 ราย</div>
+      </div>
+      <div style="display:flex;gap:1.2cqw;align-items:center"><button class="cp" data-t="ปรับก่อนขยาย: 3 จาก 4 ตำบลขยับมากขึ้น แต่ผู้ใช้ไม้เท้ายังเข้าไม่ถึง
+
+S สถานการณ์: โครงการขยับกายผู้สูงอายุ 4 ตำบล ผู้เข้าร่วม 88 คน วัดนาทีกิจกรรมทางกายต่อสัปดาห์ก่อนและหลังโครงการ
+C ปัญหา: ตำบล ก ข ค ผู้ถึงเกณฑ์ 150 นาทีเพิ่มราว 23 จุด แต่ตำบล ง ไม่เปลี่ยน และผู้ใช้อุปกรณ์ช่วยเดิน 4 คนเลิกมาหลังสัปดาห์ที่ 3
+Q คำถาม: ควรขยายผลด้วยรูปแบบเดิมหรือไม่
+A คำตอบ: ปรับก่อนขยาย นำร่องท่านั่งเก้าอี้และจุดใกล้บ้านในตำบล ง 3 เดือน แล้วค่อยตัดสินใจ
+
+ตัวเลขหลัก: +23 จุด ตำบล ก ข ค  ·  0 จุด ตำบล ง  ·  4 คน ใช้ไม้เท้า เลิกมา
+
+ร้อยละผู้ถึงเกณฑ์ 150 นาที (เฉพาะคนที่มีข้อมูลครบ)
+ตำบล | n | ก่อน | หลัง
+ก | 22 | 32% | 55%
+ข | 21 | 29% | 52%
+ค | 21 | 29% | 52%
+ง | 18 | 39% | 39%
+
+ขออนุมัติ 3 เรื่อง
+1) รพ.สต. ตำบล ง ร่วมกับ อสม. นำร่องท่านั่งเก้าอี้ 2 จุดใกล้บ้าน ม.ค.–มี.ค. 2570
+2) ทีมโครงการเพิ่มรอบเย็นในตำบล ง สำหรับคนที่ทำสวน เริ่ม ม.ค. 2570
+3) ทีมประเมินติดตามจำนวนผู้ใช้ไม้เท้าที่กลับมา รายงาน เม.ย. 2570
+
+ข้อจำกัด: ไม่มีกลุ่มเปรียบเทียบ · ข้อมูลตอบเอง · ผู้สูญหาย 4 ราย" style="font-size:1.6cqw;padding:.6cqw 1.8cqw">คัดลอกทั้งหน้า</button><span style="font-size:1.6cqw">วางใน docs.new หรือ Canvas แล้วแก้ให้เป็นของกลุ่ม · <b>prompt ที่ใช้สร้างหน้านี้อยู่หน้าถัดไป</b></span></div>
+    </div>
+    <div class="side"><div class="say">ตามไม่ทันไม่เป็นไร คัดลอกหน้านี้ไปแก้ แล้วเน้นเวลาไปที่การตรวจ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(ตัวอย่างสำเร็จรูป ใช้ระหว่างห้องลองทำ ไม่นับเวลา) หนึ่งหน้าสำหรับผู้บริหาร ใช้ข้อมูลจากไฟล์กรณีศึกษาและรายงานภาคสนามชุดเดียวกับหัวข้อ D และ E ชื่อหน่วยงานและเดือนเป็นตัวอย่างสมมติ กลุ่มที่ตามไม่ทันให้คัดลอกไปวาง แล้วใช้เวลาที่เหลือทำเช็กลิสต์ 5 ข้อ ซึ่งเป็นทักษะที่สำคัญกว่าการพิมพ์เอง</aside>
+</section>
+
+<section class="s" aria-label="prompt สำเร็จรูป ผู้บริหาร">
+  <h2 data-k="ตัวอย่างสำเร็จรูป">Prompt ที่ใช้สร้างหน้าผู้บริหาร: คัดลอกไปใช้ได้เลย</h2>
+  <div class="c wb" style="grid-template-rows:minmax(0,1fr)">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)">
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">Prompt สำหรับผู้บริหาร · ข้อมูลกรณีศึกษาใส่ไว้ท้ายคำสั่งแล้ว<button class="cp" data-t="บทบาท: นักประเมินโครงการ เขียนให้ผู้บริหารที่มีเวลาอ่าน 1 นาที
+งาน: ทำสรุปหนึ่งหน้า A4 แบบ SCQA เพื่อขออนุมัติการปรับโครงการ
+รูปแบบ:
+1) หัวเรื่องบอกข้อสรุปและสิ่งที่ต้องตัดสินใจ ไม่เกิน 2 บรรทัด
+2) S C Q A ข้อละ 1–2 ประโยค
+3) ตัวเลขหลัก 3 ตัว ในกล่องเด่น
+4) ตารางร้อยละผู้ถึงเกณฑ์ ก่อน–หลัง แยกตำบล พร้อม n
+5) หัวข้อ &quot;ขออนุมัติ 3 เรื่อง&quot; แต่ละเรื่องบอกใครทำ ทำอะไร เมื่อไร
+6) ข้อจำกัด 1 บรรทัด
+น้ำเสียง: กระชับ เป็นทางการ ไม่เกิน 250 คำ
+ข้อห้าม: ใช้เฉพาะข้อมูลด้านล่าง ห้ามเพิ่มตัวเลข งบประมาณ หรือเหตุผลใหม่ ถ้าข้อมูลไม่พอ ให้เว้น [ ] ไว้ให้เราเติม
+&lt;ข้อมูล&gt;
+ผลเชิงปริมาณ (เฉพาะคนที่มีข้อมูลครบสองรอบ): ร้อยละผู้ถึงเกณฑ์ 150 นาทีต่อสัปดาห์ ตำบล ก 32→55% (n=22) ข 29→52% (n=21) ค 29→52% (n=21) ง 39→39% (n=18) ผู้ใช้อุปกรณ์ช่วยเดิน 4 คนของตำบล ง ไม่มีข้อมูลรอบหลัง
+ผลเชิงคุณภาพ: ตำบล ง จุดจัดไกลเกิน 2 กม. ไม่มีคนพามา (R05) &quot;อยากไปนะ แต่ไกล เดินไม่ไหว&quot; · ท่าต้องยืน ผู้ใช้ไม้เท้าเลิกมาหลังสัปดาห์ที่ 3 (R06) · คนที่ยังแข็งแรงบอกว่าตารางชนงานสวน (R08) · ชุมชนขอท่านั่งเก้าอี้ &quot;ถ้ามีท่านั่งเก้าอี้ ป้าจะมาทุกครั้ง&quot; (R09)
+ข้อเสนอของกลุ่ม: ปรับก่อนขยาย นำร่องท่านั่งเก้าอี้ 2 จุดใกล้บ้านในตำบล ง และเพิ่มรอบเย็น ม.ค.–มี.ค. 2570 แล้วติดตามผู้ใช้ไม้เท้าที่กลับมา
+ข้อจำกัด: ไม่มีกลุ่มเปรียบเทียบ ข้อมูลตอบเอง ผู้สูญหาย 4 ราย
+&lt;/ข้อมูล&gt;">คัดลอก</button></div><pre style="font-size:1.5cqw;line-height:1.48">บทบาท: นักประเมินโครงการ เขียนให้ผู้บริหารที่มีเวลาอ่าน 1 นาที
+งาน: ทำสรุปหนึ่งหน้า A4 แบบ SCQA เพื่อขออนุมัติการปรับโครงการ
+รูปแบบ:
+1) หัวเรื่องบอกข้อสรุปและสิ่งที่ต้องตัดสินใจ ไม่เกิน 2 บรรทัด
+2) S C Q A ข้อละ 1–2 ประโยค
+3) ตัวเลขหลัก 3 ตัว ในกล่องเด่น
+4) ตารางร้อยละผู้ถึงเกณฑ์ ก่อน–หลัง แยกตำบล พร้อม n
+5) หัวข้อ &quot;ขออนุมัติ 3 เรื่อง&quot; แต่ละเรื่องบอกใครทำ ทำอะไร เมื่อไร
+6) ข้อจำกัด 1 บรรทัด
+น้ำเสียง: กระชับ เป็นทางการ ไม่เกิน 250 คำ
+ข้อห้าม: ใช้เฉพาะข้อมูลด้านล่าง ห้ามเพิ่มตัวเลข งบประมาณ หรือเหตุผลใหม่ ถ้าข้อมูลไม่พอ ให้เว้น [ ] ไว้ให้เราเติม
+<span style="color:#888">&lt;ข้อมูล&gt; … ผลเชิงปริมาณ ผลเชิงคุณภาพ ข้อเสนอ ข้อจำกัด … &lt;/ข้อมูล&gt;</span></pre></div>
+        <div style="display:flex;flex-direction:column;gap:.8cqw;justify-content:center">
+          <b style="font-size:1.75cqw;color:var(--navy)">บรรทัดที่ทำให้ต่างจากผู้อ่านอื่น</b>
+          <div class="card cl" style="border-left-color:var(--navy);padding:.7cqw 1.1cqw;gap:.25cqw"><b style="font-size:1.7cqw;color:var(--navy)">หัวเรื่องบอกสิ่งที่ต้องตัดสินใจ</b><span style="font-size:1.5cqw">ผู้บริหารอ่านบรรทัดเดียวก็รู้ว่าต้องทำอะไร</span></div><div class="card cl" style="border-left-color:var(--navy);padding:.7cqw 1.1cqw;gap:.25cqw"><b style="font-size:1.7cqw;color:var(--navy)">&quot;ขออนุมัติ 3 เรื่อง&quot;</b><span style="font-size:1.5cqw">เปลี่ยนข้อเสนอเป็นสิ่งที่เซ็นได้</span></div><div class="card cl" style="border-left-color:var(--navy);padding:.7cqw 1.1cqw;gap:.25cqw"><b style="font-size:1.7cqw;color:var(--navy)">เว้น [ ] ถ้าข้อมูลไม่พอ</b><span style="font-size:1.5cqw">กัน AI แต่งงบประมาณขึ้นเอง</span></div>
+        </div>
+      </div>
+      <div style="font-size:1.55cqw;background:#eef6f0;border-radius:.8cqw;padding:.6cqw 1.1cqw"><b>ใช้กับข้อมูลของกลุ่ม:</b> คัดลอก แล้วแทนส่วน &lt;ข้อมูล&gt; ด้วยตาราง 4 คำถามของกลุ่ม · เลือก Canvas ก่อนกดส่ง</div>
+    </div>
+    <div class="side"><div class="say">Prompt เดียวกัน เปลี่ยนแค่บทบาท รูปแบบ น้ำเสียง ได้หน้าใหม่เลย</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(ตัวอย่างสำเร็จรูป ใช้ระหว่างห้องลองทำ ไม่นับเวลา) ปุ่มคัดลอกได้ทั้ง prompt และข้อมูลกรณีศึกษาเต็มชุด บนสไลด์ย่อส่วนข้อมูลไว้เพื่อให้อ่านโครง prompt ได้ชัด โครงเดียวกับใบมอบหมายงานในหัวข้อ C คือ บทบาท งาน รูปแบบ น้ำเสียง ข้อห้าม ผลที่ได้จะใกล้เคียงหน้าตัวอย่างก่อนหน้านี้ แต่ไม่เหมือนทุกคำ เพราะ AI สุ่มคำต่างกันได้ ยังต้องตรวจ 5 ข้อทุกครั้ง</aside>
+</section>
+
+<section class="s" aria-label="ตัวอย่างสำเร็จรูป ผู้ให้ทุน">
+  <h2 data-k="ตัวอย่างสำเร็จรูป">🏛️ ตัวอย่างสำเร็จรูป: หนึ่งหน้าสำหรับผู้ให้ทุน</h2>
+  <div class="c wb" style="grid-template-rows:minmax(0,1fr)">
+    <div class="main">
+      <div class="card grow" style="border-top:.8cqw solid var(--red);padding:1.1cqw 1.5cqw;gap:.7cqw">
+        <div style="font-size:2.1cqw;font-weight:800;color:var(--red);line-height:1.3">ได้ผลใน 3 จาก 4 ตำบล: ต้องปรับให้ผู้ใช้ไม้เท้าเข้าถึงก่อนขยายผล</div>
+        <div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1.4cqw;flex:1;min-height:0">
+          <div style="font-size:1.5cqw;line-height:1.5;display:flex;flex-direction:column;gap:.5cqw"><div><b style="color:var(--red)">S สถานการณ์</b> โครงการขยับกายผู้สูงอายุ 4 ตำบล 88 คน เป้าหมายคือเพิ่มสัดส่วนผู้มีกิจกรรมทางกายถึงเกณฑ์ 150 นาทีต่อสัปดาห์</div><div><b style="color:var(--red)">C ปัญหา</b> ผู้ถึงเกณฑ์ตำบล ก ข ค เพิ่มจาก 29–32% เป็น 52–55% แต่ตำบล ง คงที่ 39% และผู้ใช้อุปกรณ์ช่วยเดิน 4 คนเลิกเข้าร่วม</div><div><b style="color:var(--red)">Q คำถาม</b> รูปแบบนี้พร้อมขยายผลหรือยัง</div><div><b style="color:var(--red)">A คำตอบ</b> พร้อมในพื้นที่ที่เดินทางสะดวก แต่ต้องปรับรูปแบบก่อนขยายไปพื้นที่ที่มีผู้เดินทางลำบาก</div>
+            <div style="background:#fff8d6;border-radius:.5cqw;padding:.5cqw .8cqw;font-size:1.42cqw;line-height:1.45"><b>บทเรียน 3 ข้อ และแผนต่อ</b><div>1) ยืนเต้นที่จุดเดียว ได้ผลกับคนที่เดินทางมาถึงได้</div><div>2) ระยะทางและท่ายืน คืออุปสรรคของผู้ใช้ไม้เท้า (R05 R06)</div><div>3) ชุมชนขอท่านั่งเก้าอี้ (R09) → นำร่องตำบล ง ม.ค.–มี.ค. 2570</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.4cqw;font-size:1.4cqw;line-height:1.45">
+            <div class="a4kp"><div><b>52–55%</b>ถึงเกณฑ์ ก ข ค</div><div><b>39%</b>ตำบล ง เท่าเดิม</div><div><b>4 คน</b>ใช้ไม้เท้า เลิกมา</div></div><div style="font-size:1.2cqw;color:#555;margin-top:.4cqw">ร้อยละผู้ถึงเกณฑ์ (คนที่มีข้อมูลครบ)</div><table style="border-collapse:collapse;width:100%;font-size:1.3cqw;text-align:center;margin-top:.3cqw"><tr style="background:#1D2D5F;color:#fff"><td>ตำบล</td><td>n</td><td>ก่อน</td><td>หลัง</td></tr><tr><td>ก</td><td>22</td><td>32%</td><td>55%</td></tr><tr><td>ข</td><td>21</td><td>29%</td><td>52%</td></tr><tr><td>ค</td><td>21</td><td>29%</td><td>52%</td></tr><tr style="background:#fff2b3"><td>ง</td><td>18</td><td>39%</td><td>39%</td></tr></table>
+          </div>
+        </div>
+        <div style="font-size:1.25cqw;color:#666;border-top:.12cqw solid #eee;padding-top:.4cqw">ข้อจำกัด: ไม่มีกลุ่มเปรียบเทียบ · ข้อมูลตอบเอง · ผู้สูญหาย 4 ราย จึงยังสรุปไม่ได้ว่าเกิดจากโครงการ</div>
+      </div>
+      <div style="display:flex;gap:1.2cqw;align-items:center"><button class="cp" data-t="ได้ผลใน 3 จาก 4 ตำบล: ต้องปรับให้ผู้ใช้ไม้เท้าเข้าถึงก่อนขยายผล
+
+S สถานการณ์: โครงการขยับกายผู้สูงอายุ 4 ตำบล 88 คน เป้าหมายคือเพิ่มสัดส่วนผู้มีกิจกรรมทางกายถึงเกณฑ์ 150 นาทีต่อสัปดาห์
+C ปัญหา: ผู้ถึงเกณฑ์ตำบล ก ข ค เพิ่มจาก 29–32% เป็น 52–55% แต่ตำบล ง คงที่ 39% และผู้ใช้อุปกรณ์ช่วยเดิน 4 คนเลิกเข้าร่วม
+Q คำถาม: รูปแบบนี้พร้อมขยายผลหรือยัง
+A คำตอบ: พร้อมในพื้นที่ที่เดินทางสะดวก แต่ต้องปรับรูปแบบก่อนขยายไปพื้นที่ที่มีผู้เดินทางลำบาก
+
+ตัวเลขหลัก: 52–55% ถึงเกณฑ์ ก ข ค  ·  39% ตำบล ง เท่าเดิม  ·  4 คน ใช้ไม้เท้า เลิกมา
+
+ร้อยละผู้ถึงเกณฑ์ 150 นาที (เฉพาะคนที่มีข้อมูลครบ)
+ตำบล | n | ก่อน | หลัง
+ก | 22 | 32% | 55%
+ข | 21 | 29% | 52%
+ค | 21 | 29% | 52%
+ง | 18 | 39% | 39%
+
+บทเรียน 3 ข้อ และแผนต่อ
+1) ยืนเต้นที่จุดเดียว ได้ผลกับคนที่เดินทางมาถึงได้
+2) ระยะทางและท่ายืน คืออุปสรรคของผู้ใช้ไม้เท้า (R05 R06)
+3) ชุมชนขอท่านั่งเก้าอี้ (R09) → นำร่องตำบล ง ม.ค.–มี.ค. 2570
+
+ข้อจำกัด: ไม่มีกลุ่มเปรียบเทียบ · ข้อมูลตอบเอง · ผู้สูญหาย 4 ราย จึงยังสรุปไม่ได้ว่าเกิดจากโครงการ" style="font-size:1.6cqw;padding:.6cqw 1.8cqw">คัดลอกทั้งหน้า</button><span style="font-size:1.6cqw">วางใน docs.new หรือ Canvas แล้วแก้ให้เป็นของกลุ่ม · <b>prompt ที่ใช้สร้างหน้านี้อยู่หน้าถัดไป</b></span></div>
+    </div>
+    <div class="side"><div class="say">ตามไม่ทันไม่เป็นไร คัดลอกหน้านี้ไปแก้ แล้วเน้นเวลาไปที่การตรวจ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(ตัวอย่างสำเร็จรูป ใช้ระหว่างห้องลองทำ ไม่นับเวลา) หนึ่งหน้าสำหรับผู้ให้ทุน ใช้ข้อมูลจากไฟล์กรณีศึกษาและรายงานภาคสนามชุดเดียวกับหัวข้อ D และ E ชื่อหน่วยงานและเดือนเป็นตัวอย่างสมมติ กลุ่มที่ตามไม่ทันให้คัดลอกไปวาง แล้วใช้เวลาที่เหลือทำเช็กลิสต์ 5 ข้อ ซึ่งเป็นทักษะที่สำคัญกว่าการพิมพ์เอง</aside>
+</section>
+
+<section class="s" aria-label="prompt สำเร็จรูป ผู้ให้ทุน">
+  <h2 data-k="ตัวอย่างสำเร็จรูป">Prompt ที่ใช้สร้างหน้าผู้ให้ทุน: คัดลอกไปใช้ได้เลย</h2>
+  <div class="c wb" style="grid-template-rows:minmax(0,1fr)">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)">
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">Prompt สำหรับผู้ให้ทุน · ข้อมูลกรณีศึกษาใส่ไว้ท้ายคำสั่งแล้ว<button class="cp" data-t="บทบาท: ผู้รับทุน รายงานผลต่อผู้ให้ทุน
+งาน: ทำสรุปหนึ่งหน้า A4 แบบ SCQA ที่บอกทั้งส่วนที่ได้ผลและไม่ได้ผล
+รูปแบบ:
+1) หัวเรื่องบอกผลและบทเรียนสำคัญ ไม่เกิน 2 บรรทัด
+2) S C Q A ข้อละ 1–2 ประโยค ใน C บอกตัวเลขเทียบก่อน–หลัง
+3) ตัวเลขหลัก 3 ตัว ในกล่องเด่น
+4) ตารางร้อยละผู้ถึงเกณฑ์ ก่อน–หลัง แยกตำบล พร้อม n
+5) หัวข้อ &quot;บทเรียน 3 ข้อ และแผนต่อ&quot; ทุกข้ออ้างชื่อรายงาน เช่น (R06)
+6) ข้อจำกัดเต็มประโยค และบอกว่ายังสรุปไม่ได้ว่าการเปลี่ยนแปลงเกิดจากโครงการ
+น้ำเสียง: ซื่อตรง เป็นทางการ ไม่เกิน 300 คำ
+ข้อห้าม: ใช้เฉพาะข้อมูลด้านล่าง ห้ามเพิ่มตัวเลขหรือเหตุผลใหม่ ห้ามใช้คำว่า &quot;ประสบความสำเร็จ&quot; ถ้ามีตำบลที่ไม่ดีขึ้น
+&lt;ข้อมูล&gt;
+ผลเชิงปริมาณ (เฉพาะคนที่มีข้อมูลครบสองรอบ): ร้อยละผู้ถึงเกณฑ์ 150 นาทีต่อสัปดาห์ ตำบล ก 32→55% (n=22) ข 29→52% (n=21) ค 29→52% (n=21) ง 39→39% (n=18) ผู้ใช้อุปกรณ์ช่วยเดิน 4 คนของตำบล ง ไม่มีข้อมูลรอบหลัง
+ผลเชิงคุณภาพ: ตำบล ง จุดจัดไกลเกิน 2 กม. ไม่มีคนพามา (R05) &quot;อยากไปนะ แต่ไกล เดินไม่ไหว&quot; · ท่าต้องยืน ผู้ใช้ไม้เท้าเลิกมาหลังสัปดาห์ที่ 3 (R06) · คนที่ยังแข็งแรงบอกว่าตารางชนงานสวน (R08) · ชุมชนขอท่านั่งเก้าอี้ &quot;ถ้ามีท่านั่งเก้าอี้ ป้าจะมาทุกครั้ง&quot; (R09)
+ข้อเสนอของกลุ่ม: ปรับก่อนขยาย นำร่องท่านั่งเก้าอี้ 2 จุดใกล้บ้านในตำบล ง และเพิ่มรอบเย็น ม.ค.–มี.ค. 2570 แล้วติดตามผู้ใช้ไม้เท้าที่กลับมา
+ข้อจำกัด: ไม่มีกลุ่มเปรียบเทียบ ข้อมูลตอบเอง ผู้สูญหาย 4 ราย
+&lt;/ข้อมูล&gt;">คัดลอก</button></div><pre style="font-size:1.5cqw;line-height:1.48">บทบาท: ผู้รับทุน รายงานผลต่อผู้ให้ทุน
+งาน: ทำสรุปหนึ่งหน้า A4 แบบ SCQA ที่บอกทั้งส่วนที่ได้ผลและไม่ได้ผล
+รูปแบบ:
+1) หัวเรื่องบอกผลและบทเรียนสำคัญ ไม่เกิน 2 บรรทัด
+2) S C Q A ข้อละ 1–2 ประโยค ใน C บอกตัวเลขเทียบก่อน–หลัง
+3) ตัวเลขหลัก 3 ตัว ในกล่องเด่น
+4) ตารางร้อยละผู้ถึงเกณฑ์ ก่อน–หลัง แยกตำบล พร้อม n
+5) หัวข้อ &quot;บทเรียน 3 ข้อ และแผนต่อ&quot; ทุกข้ออ้างชื่อรายงาน เช่น (R06)
+6) ข้อจำกัดเต็มประโยค และบอกว่ายังสรุปไม่ได้ว่าการเปลี่ยนแปลงเกิดจากโครงการ
+น้ำเสียง: ซื่อตรง เป็นทางการ ไม่เกิน 300 คำ
+ข้อห้าม: ใช้เฉพาะข้อมูลด้านล่าง ห้ามเพิ่มตัวเลขหรือเหตุผลใหม่ ห้ามใช้คำว่า &quot;ประสบความสำเร็จ&quot; ถ้ามีตำบลที่ไม่ดีขึ้น
+<span style="color:#888">&lt;ข้อมูล&gt; … ผลเชิงปริมาณ ผลเชิงคุณภาพ ข้อเสนอ ข้อจำกัด … &lt;/ข้อมูล&gt;</span></pre></div>
+        <div style="display:flex;flex-direction:column;gap:.8cqw;justify-content:center">
+          <b style="font-size:1.75cqw;color:var(--navy)">บรรทัดที่ทำให้ต่างจากผู้อ่านอื่น</b>
+          <div class="card cl" style="border-left-color:var(--red);padding:.7cqw 1.1cqw;gap:.25cqw"><b style="font-size:1.7cqw;color:var(--red)">บอกทั้งส่วนที่ได้ผลและไม่ได้ผล</b><span style="font-size:1.5cqw">ผู้ให้ทุนเชื่อรายงานที่ไม่ซ่อนตำบล ง</span></div><div class="card cl" style="border-left-color:var(--red);padding:.7cqw 1.1cqw;gap:.25cqw"><b style="font-size:1.7cqw;color:var(--red)">ทุกข้ออ้างชื่อรายงาน</b><span style="font-size:1.5cqw">บทเรียนตรวจย้อนกลับได้</span></div><div class="card cl" style="border-left-color:var(--red);padding:.7cqw 1.1cqw;gap:.25cqw"><b style="font-size:1.7cqw;color:var(--red)">ห้ามใช้คำว่า &quot;ประสบความสำเร็จ&quot;</b><span style="font-size:1.5cqw">กัน AI เขียนเกินข้อมูล</span></div>
+        </div>
+      </div>
+      <div style="font-size:1.55cqw;background:#eef6f0;border-radius:.8cqw;padding:.6cqw 1.1cqw"><b>ใช้กับข้อมูลของกลุ่ม:</b> คัดลอก แล้วแทนส่วน &lt;ข้อมูล&gt; ด้วยตาราง 4 คำถามของกลุ่ม · เลือก Canvas ก่อนกดส่ง</div>
+    </div>
+    <div class="side"><div class="say">Prompt เดียวกัน เปลี่ยนแค่บทบาท รูปแบบ น้ำเสียง ได้หน้าใหม่เลย</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(ตัวอย่างสำเร็จรูป ใช้ระหว่างห้องลองทำ ไม่นับเวลา) ปุ่มคัดลอกได้ทั้ง prompt และข้อมูลกรณีศึกษาเต็มชุด บนสไลด์ย่อส่วนข้อมูลไว้เพื่อให้อ่านโครง prompt ได้ชัด โครงเดียวกับใบมอบหมายงานในหัวข้อ C คือ บทบาท งาน รูปแบบ น้ำเสียง ข้อห้าม ผลที่ได้จะใกล้เคียงหน้าตัวอย่างก่อนหน้านี้ แต่ไม่เหมือนทุกคำ เพราะ AI สุ่มคำต่างกันได้ ยังต้องตรวจ 5 ข้อทุกครั้ง</aside>
+</section>
+
+<section class="s" aria-label="ตัวอย่างสำเร็จรูป ภาคีและชุมชน">
+  <h2 data-k="ตัวอย่างสำเร็จรูป">🏘️ ตัวอย่างสำเร็จรูป: หนึ่งหน้าสำหรับภาคีและชุมชน</h2>
+  <div class="c wb" style="grid-template-rows:minmax(0,1fr)">
+    <div class="main">
+      <div class="card grow" style="border-top:.8cqw solid var(--green);padding:1.1cqw 1.5cqw;gap:.7cqw">
+        <div style="font-size:2.1cqw;font-weight:800;color:var(--green);line-height:1.3">เพื่อนผู้สูงอายุขยับมากขึ้นแล้ว ต่อไปเราจะชวนคนใช้ไม้เท้ามาร่วมด้วย</div>
+        <div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1.4cqw;flex:1;min-height:0">
+          <div style="font-size:1.5cqw;line-height:1.5;display:flex;flex-direction:column;gap:.5cqw"><div><b style="color:var(--green)">เกิดอะไรขึ้น</b> ใน 3 ตำบล ผู้สูงอายุที่ออกกำลังถึงเกณฑ์เพิ่มจากราว 3 ใน 10 คน เป็นราว 5 ใน 10 คน</div><div><b style="color:var(--green)">แต่ยังมีเพื่อนที่มาไม่ได้</b> ตำบล ง ยังเหมือนเดิม และเพื่อนที่ใช้ไม้เท้า 4 คนเลิกมาหลังสัปดาห์ที่ 3</div><div><b style="color:var(--green)">เสียงจากชุมชน</b> &quot;อยากไปนะ แต่ไกล เดินไม่ไหว&quot; · &quot;ถ้ามีท่านั่งเก้าอี้ ป้าจะมาทุกครั้ง&quot;</div><div><b style="color:var(--green)">เราจะทำอะไรต่อ</b> เพิ่มท่านั่งเก้าอี้ใกล้บ้าน รอบเย็นสำหรับคนทำสวน และเสียงชุดท่าให้ทำที่บ้าน</div>
+            <div style="background:#fff8d6;border-radius:.5cqw;padding:.5cqw .8cqw;font-size:1.42cqw;line-height:1.45"><b>ชุมชนช่วยได้ 3 ทาง</b><div>1) ชวนเพื่อนบ้านที่ใช้ไม้เท้า มาลองท่านั่งเก้าอี้ เริ่ม ม.ค. 2570</div><div>2) ให้ยืมเก้าอี้ และลานบ้านเป็นจุดออกกำลังใกล้บ้าน</div><div>3) อาสาพาเพื่อนที่เดินทางลำบากมาร่วม สัปดาห์ละครั้ง</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.4cqw;font-size:1.4cqw;line-height:1.45">
+            <div class="a4kp"><div><b>3 ใน 10</b>คน ก่อนโครงการ</div><div><b>5 ใน 10</b>คน หลังโครงการ</div><div><b>4 คน</b>เพื่อนที่ยังมาไม่ได้</div></div><div style="background:#eef6f0;border-left:.5cqw solid var(--green);border-radius:.5cqw;padding:.8cqw 1cqw;font-size:1.9cqw;line-height:1.5;margin-top:.6cqw;font-weight:700;color:var(--green)">💬 "ถ้ามีท่านั่งเก้าอี้<br>ป้าจะมาทุกครั้ง"<div style="font-size:1.3cqw;color:#555;font-weight:400">เสียงจากผู้สูงอายุในชุมชน</div></div>
+          </div>
+        </div>
+        <div style="font-size:1.25cqw;color:#666;border-top:.12cqw solid #eee;padding-top:.4cqw">ตัวเลขมาจากการถามผู้เข้าร่วมเอง และยังไม่มีพื้นที่เปรียบเทียบ</div>
+      </div>
+      <div style="display:flex;gap:1.2cqw;align-items:center"><button class="cp" data-t="เพื่อนผู้สูงอายุขยับมากขึ้นแล้ว ต่อไปเราจะชวนคนใช้ไม้เท้ามาร่วมด้วย
+
+เกิดอะไรขึ้น: ใน 3 ตำบล ผู้สูงอายุที่ออกกำลังถึงเกณฑ์เพิ่มจากราว 3 ใน 10 คน เป็นราว 5 ใน 10 คน
+แต่ยังมีเพื่อนที่มาไม่ได้: ตำบล ง ยังเหมือนเดิม และเพื่อนที่ใช้ไม้เท้า 4 คนเลิกมาหลังสัปดาห์ที่ 3
+เสียงจากชุมชน: &quot;อยากไปนะ แต่ไกล เดินไม่ไหว&quot; · &quot;ถ้ามีท่านั่งเก้าอี้ ป้าจะมาทุกครั้ง&quot;
+เราจะทำอะไรต่อ: เพิ่มท่านั่งเก้าอี้ใกล้บ้าน รอบเย็นสำหรับคนทำสวน และเสียงชุดท่าให้ทำที่บ้าน
+
+ตัวเลขหลัก: 3 ใน 10 คน ก่อนโครงการ  ·  5 ใน 10 คน หลังโครงการ  ·  4 คน เพื่อนที่ยังมาไม่ได้
+
+ชุมชนช่วยได้ 3 ทาง
+1) ชวนเพื่อนบ้านที่ใช้ไม้เท้า มาลองท่านั่งเก้าอี้ เริ่ม ม.ค. 2570
+2) ให้ยืมเก้าอี้ และลานบ้านเป็นจุดออกกำลังใกล้บ้าน
+3) อาสาพาเพื่อนที่เดินทางลำบากมาร่วม สัปดาห์ละครั้ง
+
+ตัวเลขมาจากการถามผู้เข้าร่วมเอง และยังไม่มีพื้นที่เปรียบเทียบ" style="font-size:1.6cqw;padding:.6cqw 1.8cqw">คัดลอกทั้งหน้า</button><span style="font-size:1.6cqw">วางใน docs.new หรือ Canvas แล้วแก้ให้เป็นของกลุ่ม · <b>prompt ที่ใช้สร้างหน้านี้อยู่หน้าถัดไป</b></span></div>
+    </div>
+    <div class="side"><div class="say">ตามไม่ทันไม่เป็นไร คัดลอกหน้านี้ไปแก้ แล้วเน้นเวลาไปที่การตรวจ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(ตัวอย่างสำเร็จรูป ใช้ระหว่างห้องลองทำ ไม่นับเวลา) หนึ่งหน้าสำหรับภาคีและชุมชน ใช้ข้อมูลจากไฟล์กรณีศึกษาและรายงานภาคสนามชุดเดียวกับหัวข้อ D และ E ชื่อหน่วยงานและเดือนเป็นตัวอย่างสมมติ กลุ่มที่ตามไม่ทันให้คัดลอกไปวาง แล้วใช้เวลาที่เหลือทำเช็กลิสต์ 5 ข้อ ซึ่งเป็นทักษะที่สำคัญกว่าการพิมพ์เอง</aside>
+</section>
+
+<section class="s" aria-label="prompt สำเร็จรูป ภาคีและชุมชน">
+  <h2 data-k="ตัวอย่างสำเร็จรูป">Prompt ที่ใช้สร้างหน้าภาคีและชุมชน: คัดลอกไปใช้ได้เลย</h2>
+  <div class="c wb" style="grid-template-rows:minmax(0,1fr)">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)">
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">Prompt สำหรับภาคีและชุมชน · ข้อมูลกรณีศึกษาใส่ไว้ท้ายคำสั่งแล้ว<button class="cp" data-t="บทบาท: อสม. เล่าผลให้ผู้สูงอายุและผู้นำชุมชนฟัง ในเวทีประชาคม
+งาน: ทำสรุปหนึ่งหน้า ภาษาพูด ชวนชุมชนช่วยกันต่อ
+รูปแบบ:
+1) หัวเรื่องภาษาพูด ชวนร่วมมือ ไม่เกิน 2 บรรทัด
+2) 4 ช่วง: เกิดอะไรขึ้น · แต่ยังมีเพื่อนที่มาไม่ได้ · เสียงจากชุมชน (ยกคำพูด 1–2 ข้อ) · เราจะทำอะไรต่อ
+3) ตัวเลขเป็นภาษาคน เช่น &quot;กี่คนใน 10 คน&quot; ห้ามใช้ร้อยละหรือ n
+4) หัวข้อ &quot;ชุมชนช่วยได้ 3 ทาง&quot; ที่ชาวบ้านทำได้จริง
+5) บรรทัดท้าย บอกว่าตัวเลขมาจากการถามผู้เข้าร่วมเอง
+น้ำเสียง: อบอุ่น ประโยคสั้น ไม่เกิน 200 คำ
+ข้อห้าม: ห้ามใส่ชื่อคน บ้านเลขที่ หรือคำที่ชี้ตัวคนได้ เช่น &quot;คนเดียวในหมู่&quot; ใช้เฉพาะข้อมูลด้านล่าง
+&lt;ข้อมูล&gt;
+ผลเชิงปริมาณ (เฉพาะคนที่มีข้อมูลครบสองรอบ): ร้อยละผู้ถึงเกณฑ์ 150 นาทีต่อสัปดาห์ ตำบล ก 32→55% (n=22) ข 29→52% (n=21) ค 29→52% (n=21) ง 39→39% (n=18) ผู้ใช้อุปกรณ์ช่วยเดิน 4 คนของตำบล ง ไม่มีข้อมูลรอบหลัง
+ผลเชิงคุณภาพ: ตำบล ง จุดจัดไกลเกิน 2 กม. ไม่มีคนพามา (R05) &quot;อยากไปนะ แต่ไกล เดินไม่ไหว&quot; · ท่าต้องยืน ผู้ใช้ไม้เท้าเลิกมาหลังสัปดาห์ที่ 3 (R06) · คนที่ยังแข็งแรงบอกว่าตารางชนงานสวน (R08) · ชุมชนขอท่านั่งเก้าอี้ &quot;ถ้ามีท่านั่งเก้าอี้ ป้าจะมาทุกครั้ง&quot; (R09)
+ข้อเสนอของกลุ่ม: ปรับก่อนขยาย นำร่องท่านั่งเก้าอี้ 2 จุดใกล้บ้านในตำบล ง และเพิ่มรอบเย็น ม.ค.–มี.ค. 2570 แล้วติดตามผู้ใช้ไม้เท้าที่กลับมา
+ข้อจำกัด: ไม่มีกลุ่มเปรียบเทียบ ข้อมูลตอบเอง ผู้สูญหาย 4 ราย
+&lt;/ข้อมูล&gt;">คัดลอก</button></div><pre style="font-size:1.5cqw;line-height:1.48">บทบาท: อสม. เล่าผลให้ผู้สูงอายุและผู้นำชุมชนฟัง ในเวทีประชาคม
+งาน: ทำสรุปหนึ่งหน้า ภาษาพูด ชวนชุมชนช่วยกันต่อ
+รูปแบบ:
+1) หัวเรื่องภาษาพูด ชวนร่วมมือ ไม่เกิน 2 บรรทัด
+2) 4 ช่วง: เกิดอะไรขึ้น · แต่ยังมีเพื่อนที่มาไม่ได้ · เสียงจากชุมชน (ยกคำพูด 1–2 ข้อ) · เราจะทำอะไรต่อ
+3) ตัวเลขเป็นภาษาคน เช่น &quot;กี่คนใน 10 คน&quot; ห้ามใช้ร้อยละหรือ n
+4) หัวข้อ &quot;ชุมชนช่วยได้ 3 ทาง&quot; ที่ชาวบ้านทำได้จริง
+5) บรรทัดท้าย บอกว่าตัวเลขมาจากการถามผู้เข้าร่วมเอง
+น้ำเสียง: อบอุ่น ประโยคสั้น ไม่เกิน 200 คำ
+ข้อห้าม: ห้ามใส่ชื่อคน บ้านเลขที่ หรือคำที่ชี้ตัวคนได้ เช่น &quot;คนเดียวในหมู่&quot; ใช้เฉพาะข้อมูลด้านล่าง
+<span style="color:#888">&lt;ข้อมูล&gt; … ผลเชิงปริมาณ ผลเชิงคุณภาพ ข้อเสนอ ข้อจำกัด … &lt;/ข้อมูล&gt;</span></pre></div>
+        <div style="display:flex;flex-direction:column;gap:.8cqw;justify-content:center">
+          <b style="font-size:1.75cqw;color:var(--navy)">บรรทัดที่ทำให้ต่างจากผู้อ่านอื่น</b>
+          <div class="card cl" style="border-left-color:var(--green);padding:.7cqw 1.1cqw;gap:.25cqw"><b style="font-size:1.7cqw;color:var(--green)">ตัวเลขเป็น &quot;กี่คนใน 10 คน&quot;</b><span style="font-size:1.5cqw">ชาวบ้านเข้าใจทันที ไม่ต้องรู้จักร้อยละ</span></div><div class="card cl" style="border-left-color:var(--green);padding:.7cqw 1.1cqw;gap:.25cqw"><b style="font-size:1.7cqw;color:var(--green)">&quot;ชุมชนช่วยได้ 3 ทาง&quot;</b><span style="font-size:1.5cqw">เปลี่ยนรายงานเป็นคำชวน</span></div><div class="card cl" style="border-left-color:var(--green);padding:.7cqw 1.1cqw;gap:.25cqw"><b style="font-size:1.7cqw;color:var(--green)">ห้ามคำที่ชี้ตัวคนได้</b><span style="font-size:1.5cqw">ยกคำพูดได้ แต่ต้องผ่าน 3 ด่านของหัวข้อ B</span></div>
+        </div>
+      </div>
+      <div style="font-size:1.55cqw;background:#eef6f0;border-radius:.8cqw;padding:.6cqw 1.1cqw"><b>ใช้กับข้อมูลของกลุ่ม:</b> คัดลอก แล้วแทนส่วน &lt;ข้อมูล&gt; ด้วยตาราง 4 คำถามของกลุ่ม · เลือก Canvas ก่อนกดส่ง</div>
+    </div>
+    <div class="side"><div class="say">Prompt เดียวกัน เปลี่ยนแค่บทบาท รูปแบบ น้ำเสียง ได้หน้าใหม่เลย</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(ตัวอย่างสำเร็จรูป ใช้ระหว่างห้องลองทำ ไม่นับเวลา) ปุ่มคัดลอกได้ทั้ง prompt และข้อมูลกรณีศึกษาเต็มชุด บนสไลด์ย่อส่วนข้อมูลไว้เพื่อให้อ่านโครง prompt ได้ชัด โครงเดียวกับใบมอบหมายงานในหัวข้อ C คือ บทบาท งาน รูปแบบ น้ำเสียง ข้อห้าม ผลที่ได้จะใกล้เคียงหน้าตัวอย่างก่อนหน้านี้ แต่ไม่เหมือนทุกคำ เพราะ AI สุ่มคำต่างกันได้ ยังต้องตรวจ 5 ข้อทุกครั้ง</aside>
+</section>
+
+<!-- APPX -->
+<section class="s" aria-label="สไลด์สำรอง">
+  <h2 data-k="สำรอง">สไลด์สำรอง: ใช้เมื่อ Canvas ไม่ร่วมมือ</h2>
+  <div class="c wb">
+    <div class="main" style="justify-content:center">
+      <div class="g2">
+        <div class="card mid-c" style="text-align:center;gap:.6cqw"><div style="font-size:3.4cqw">📝</div><b style="font-size:2.1cqw">แม่แบบหนึ่งหน้าใน Docs</b><span class="sm" style="font-size:1.6cqw">วางแล้วเติมเอง</span></div>
+        <div class="card mid-c" style="text-align:center;gap:.6cqw"><div style="font-size:3.4cqw">🛠️</div><b style="font-size:2.1cqw">ติดปัญหาใน Canvas</b><span class="sm" style="font-size:1.6cqw">อาการที่เจอบ่อย</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ไม่ต้องใช้ทุกหน้า หยิบเฉพาะที่ห้องต้องการ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">หน้าคั่น ไม่นับเวลา</aside>
+</section>
+
+<!-- BK1 DOCS TEMPLATE -->
+<section class="s" aria-label="แม่แบบหนึ่งหน้าใน Docs">
+  <h2 data-k="สำรอง">แม่แบบหนึ่งหน้า: วางใน Google Docs แล้วเติมเอง</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="pbox grow" style="border:.15cqw solid var(--pearl)"><div class="ph">แม่แบบ · เปิด docs.new แล้ววาง<button class="cp">คัดลอก</button></div><pre style="font-size:1.55cqw;line-height:1.42">[หัวเรื่องที่เป็นข้อสรุป ไม่เกิน 2 บรรทัด]
+
+S สถานการณ์:
+C ปัญหาที่แทรกเข้ามา:
+Q คำถามที่ต้องตัดสิน:
+A คำตอบ และเหตุผล 3 ข้อ:
+
+ตัวเลขหลัก:  [ตัวเลข 1]  ·  [ตัวเลข 2]  ·  [ตัวเลข 3]
+
+[ตารางหรือกราฟ 1 ภาพ]
+
+ข้อเสนอ
+1) ใคร · ทำอะไร · เมื่อไร
+2)
+3)
+
+ข้อจำกัด: </pre></div>
+    </div>
+    <div class="side"><div class="say">Canvas ช้า ก็ไม่ต้องรอ หัวใจคือโครง 6 ส่วน ไม่ใช่เครื่องมือ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(สำรอง) ใช้เมื่อ Canvas ช้า ติดโควตา หรือใช้ไม่ได้ ให้กลุ่มเปิด docs.new วางแม่แบบ แล้วคัดลอก SCQA จากห้องลองทำ 1 มาเติม</aside>
+</section>
+
+<!-- BK2 TROUBLE -->
+<section class="s" aria-label="ติดปัญหาใน Canvas">
+  <h2 data-k="สำรอง">ติดปัญหาใน Canvas: 6 อาการ และทางแก้</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow" style="grid-template-rows:repeat(2,minmax(0,1fr))">
+        <div class="card cl"><b style="font-size:2.2cqw">🧰 หาปุ่ม Canvas ไม่เจอ</b><span style="font-size:1.9cqw">พิมพ์ในคำสั่งว่า "ทำใน Canvas"</span></div>
+        <div class="card cl"><b style="font-size:2.2cqw">🔣 ภาษาไทยในภาพเพี้ยน</b><span style="font-size:1.9cqw">อย่าใช้ Infographic ใช้เอกสารข้อความแทน</span></div>
+        <div class="card cl"><b style="font-size:2.2cqw">🔢 ตัวเลขเปลี่ยนไปเอง</b><span style="font-size:1.9cqw">คลุมตัวเลข สั่ง "ใช้ตัวเลขจากตารางเท่านั้น"</span></div>
+        <div class="card cl"><b style="font-size:2.2cqw">📏 ยาวเกินหนึ่งหน้า</b><span style="font-size:1.9cqw">สั่ง "ตัดให้เหลือ 250 คำ คง 6 ส่วนไว้"</span></div>
+        <div class="card cl"><b style="font-size:2.2cqw">📤 ส่งออกไม่ได้</b><span style="font-size:1.9cqw">คัดลอกทั้งหน้า วางใน docs.new</span></div>
+        <div class="card cl"><b style="font-size:2.2cqw">⏳ ติดโควตา</b><span style="font-size:1.9cqw">ใช้แม่แบบ Docs หน้าก่อน</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ปัญหาที่เจอวันนี้ คือปัญหาที่จะเจอตอนทำงานจริง</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(สำรอง) ทีมผู้ช่วยควรถ่ายรูปหน้านี้ไว้ ต้องทดสอบ Canvas กับบัญชีฟรีก่อนวันงาน โดยเฉพาะการส่งออกไป Docs และภาษาไทยในปุ่ม Create</aside>
+</section>
+</main>
+
+<nav class="nav" aria-label="ควบคุมสไลด์">
+  <button id="prev" aria-label="สไลด์ก่อนหน้า">‹</button>
+  <span id="pos">1</span>
+  <button id="next" aria-label="สไลด์ถัดไป">›</button>
+  <button id="nb">บทพูด (N)</button>
+  <button id="fs">เต็มจอ (F)</button>
+</nav>
+<div class="notes" id="notes" role="region" aria-label="บทพูดของวิทยากร"></div>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.s')];
+const pos=document.getElementById('pos');
+const notes=document.getElementById('notes');
+let cur=0;
+function show(){pos.textContent=(cur+1)+' / '+slides.length;const n=slides[cur].querySelector('.n');notes.innerHTML='<b>บทพูด สไลด์ '+(cur+1)+'</b><br>'+(n?n.innerHTML:'')}
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});show()}
+const seen=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);show()}}},{root:deck,threshold:[.6]});
+slides.forEach(s=>seen.observe(s));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('nb').onclick=()=>notes.classList.toggle('on');
+document.getElementById('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('button')&&e.key===' ')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on')}
+  else if(e.key==='f'||e.key==='F'){document.getElementById('fs').click()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
+});
+addEventListener('resize',()=>slides[cur].scrollIntoView({inline:'center',block:'nearest'}));
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>{
+  const box=b.closest('.pbox');const pre=box&&box.querySelector('pre');
+  const t=b.dataset.t||(pre?pre.textContent:'');
+  const o=b.textContent;
+  try{navigator.clipboard.writeText(t).then(()=>{b.textContent='คัดลอกแล้ว';setTimeout(()=>b.textContent=o,1400)},()=>{b.textContent='คัดลอกไม่ได้'})}catch(e){b.textContent='คัดลอกไม่ได้'}
+}));
+document.querySelectorAll('.timer').forEach(tm=>{
+  const out=tm.querySelector('.t'),btn=tm.querySelector('button');let left=+tm.dataset.min*60,iv=null;
+  const draw=()=>{out.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
+  btn.addEventListener('click',()=>{
+    if(iv){clearInterval(iv);iv=null;btn.textContent='เริ่มต่อ';return}
+    if(left<=0){left=+tm.dataset.min*60;draw()}
+    btn.textContent='หยุด';iv=setInterval(()=>{left--;draw();if(left<=0){clearInterval(iv);iv=null;btn.textContent='เริ่มใหม่';out.textContent='หมดเวลา'}},1000);
+  });
+});
+document.querySelectorAll('[data-rev]').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById(b.dataset.rev);s.classList.toggle('show');b.textContent=s.classList.contains('show')?'ซ่อนเฉลย':'ดูเฉลย'}));
+show();
+}
+</script>
+<script>(function(){var n=document.querySelector('nav.nav');if(!n)return;if(getComputedStyle(n).position==='static')n.style.position='relative';var a=document.createElement('a');a.href='../';a.textContent='☰ สารบัญ';a.setAttribute('aria-label','กลับไปหน้าสารบัญสไลด์');a.style.cssText='position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#ddd;text-decoration:none;font-size:13.5px;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:4px 10px;font-family:inherit';n.appendChild(a)})();</script>
+</body>
+</html>

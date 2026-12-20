@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section H · ผู้ช่วย AI ไว้ใช้ต่อ และปิด</title>
+<meta name="claude:search" content="ชุดสไลด์ HTML หัวข้อ H ผู้ช่วย AI ไว้ใช้ต่อ Skills แทน Gems ใน Gemini ผู้ช่วยวิเคราะห์ข้อมูลโครงการ 5 ขั้น ไฟล์ SKILL.md สำเร็จรูป กติกา AI หนึ่งหน้าของหน่วยงาน 5 เรื่องติดตัว ปิดหลักสูตร หมีเภสัชกรเล่าเรื่อง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching for non-technical health workers, warm and funny, a bear pharmacist narrates
+   IDEA a clinic-poster deck: one concept per board, drawn as a flowchart, an infographic or a mock screen, then a lab to try it
+   PICTURE every slide is mostly picture; mascot and bubble live in a fixed right column so the board is always full
+   COLOUR Pharm TU red header, gold rule, parchment ground; navy and pharmacy green for working parts; green boards = labs
+   TYPE Sarabun 800 titles + Sarabun 400 body, all sizes in container units so a slide scales as one picture
+   LAYOUT 16:9 boards in a horizontal snap scroller; content grid fills header-to-footer; phones shrink the board whole */
+:root{--red:#C8102E;--crim:#8B0000;--gold:#F4CD00;--green:#006838;--sage:#4CAF50;--navy:#1D2D5F;--parch:#FDF8EE;--ink:#2C2C2C;--grey:#9E9E9E;--pearl:#E8E8E8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#1a1a1a;color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23C8102E%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2236%22%20width%3D%229%22%20height%3D%2216%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2227.5%22%20y%3D%2227%22%20width%3D%229%22%20height%3D%2225%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2216%22%20width%3D%229%22%20height%3D%2236%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M12%2026%20L30%2017%20L40%2021%20L53%209%22%20fill%3D%22none%22%20stroke%3D%22%23F4CD00%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%229%22%20r%3D%224%22%20fill%3D%22%23F4CD00%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../dl-shim.js"></script>
+<script src="../gate.js"></script>
+</head>
+<body>
+<style>
+.deck{height:calc(100% - 52px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;counter-reset:pg;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{--sw:min(calc(100vw - 24px),calc((100dvh - 76px)*16/9));flex:0 0 var(--sw);width:var(--sw);aspect-ratio:16/9;align-self:center;margin-inline:calc((100vw - var(--sw))/2);scroll-snap-align:center;background:var(--parch);position:relative;overflow:hidden;container-type:size;counter-increment:pg;border-radius:6px}
+.s::before{content:"";position:absolute;left:0;top:6.2cqw;bottom:2.8cqw;width:.6cqw;background:var(--red)}
+.s::after{content:"คณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์   |   pharm.tu.ac.th   |   " counter(pg);position:absolute;left:0;right:0;bottom:0;height:2.8cqw;background:var(--red);color:#fff;font-size:1.15cqw;display:flex;align-items:center;justify-content:center;white-space:pre}
+.s h2{position:absolute;left:0;right:0;top:0;height:6.2cqw;margin:0;padding:0 17cqw 0 8.4cqw;background:var(--red);color:#fff;font-size:2.75cqw;font-weight:800;line-height:1.1;display:flex;align-items:center;border-bottom:.35cqw solid var(--gold)}
+.s h2::before{content:"";position:absolute;left:1.6cqw;top:50%;transform:translateY(-50%);width:5.2cqw;height:5.2cqw;background:#fff url(pharmtu-emblem.png) center/86% no-repeat;border-radius:.6cqw;border:.15cqw solid var(--gold)}
+.s h2::after{content:attr(data-k);position:absolute;right:1.6cqw;top:50%;transform:translateY(-50%);font-size:1.25cqw;font-weight:600;color:var(--gold);border:.12cqw solid var(--gold);border-radius:99px;padding:.25cqw 1cqw;white-space:nowrap}
+.c{position:absolute;left:3.2cqw;right:2cqw;top:7.6cqw;bottom:3.8cqw;font-size:2cqw;line-height:1.45;display:grid;grid-template-columns:minmax(0,1fr);gap:2cqw}
+.c.wb{grid-template-columns:minmax(0,1fr) 15.5cqw}
+.main{display:flex;flex-direction:column;gap:1.4cqw;height:100%;min-height:0}
+.grow{flex:1;min-height:0}
+.side{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.8cqw;height:100%}
+.bear{width:14.5cqw;height:auto;display:block}
+.say{width:100%;background:#fff;border:.22cqw solid var(--navy);border-radius:1.4cqw;padding:.9cqw 1.1cqw;font-size:1.6cqw;line-height:1.35;color:var(--navy);font-weight:700;position:relative}
+.say::after{content:"";position:absolute;left:50%;bottom:-1.5cqw;border:.8cqw solid transparent;border-top:.8cqw solid var(--navy);transform:translateX(-50%)}
+.c p{margin:0}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.8cqw}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4cqw}
+.fillg{height:100%;align-items:stretch}
+.card{background:#fff;border:.15cqw solid var(--pearl);border-radius:1.2cqw;padding:1.3cqw 1.6cqw;display:flex;flex-direction:column;gap:.6cqw}
+.card.mid-c{justify-content:center}
+.card h3{margin:0;font-size:2.3cqw;line-height:1.2;color:var(--red)}
+.cl{border-left:.6cqw solid var(--red)}
+.big{font-size:6cqw;font-weight:800;line-height:1;color:var(--red);white-space:nowrap}
+.mid{font-size:2.6cqw;font-weight:700;line-height:1.25;color:var(--navy)}
+.sm{font-size:1.45cqw;color:#5b5b5b;line-height:1.4}
+.tag{display:inline-block;font-size:1.4cqw;font-weight:700;padding:.25cqw 1cqw;border-radius:99px;background:var(--navy);color:#fff;white-space:nowrap;align-self:flex-start}
+.tag.g{background:var(--green)}.tag.r{background:var(--red)}.tag.y{background:var(--gold);color:var(--ink)}
+.hl{background:linear-gradient(transparent 55%,rgba(244,205,0,.65) 55%);font-weight:700}
+.banner{background:var(--navy);color:#fff;border-radius:1.2cqw;padding:1.1cqw 1.8cqw;font-size:2.4cqw;font-weight:800;text-align:center;line-height:1.3}
+.banner.r{background:var(--red)}.banner.g{background:var(--green)}
+svg.fl{width:100%;height:100%;display:block;font-family:Sarabun,sans-serif}
+/* labs */
+.lab{background:var(--green)}
+.lab h2{background:var(--green)}
+.lab::before,.lab::after{background:#004d29}
+.lab .c{color:#fff;grid-template-columns:minmax(0,1fr) 15.5cqw}
+.steps{display:flex;flex-direction:column;gap:.9cqw}
+.step{display:flex;gap:1.1cqw;align-items:center;font-size:1.9cqw;line-height:1.35}
+.step>i{flex:none;font-style:normal;width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:1.9cqw;font-weight:800}
+.pbox{background:#fff;color:var(--ink);border-radius:1.1cqw;padding:1cqw 1.3cqw;display:flex;flex-direction:column;gap:.6cqw;min-height:0}
+.pbox .ph{display:flex;justify-content:space-between;align-items:center;gap:1cqw;font-weight:800;color:var(--green);font-size:1.7cqw}
+.pbox pre{margin:0;flex:1;font:1.6cqw/1.45 Sarabun,sans-serif;white-space:pre-wrap;background:#f5f8f6;border-left:.4cqw solid var(--green);padding:.7cqw 1cqw;border-radius:.5cqw;overflow:hidden}
+button{font:inherit;cursor:pointer}
+.cp{flex:none;font-size:1.35cqw;font-weight:800;border:0;border-radius:99px;padding:.5cqw 1.4cqw;background:var(--gold);color:var(--ink);min-height:2.8cqw}
+.rv{border:0;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:800;font-size:1.5cqw;padding:.6cqw 1.6cqw;min-height:3cqw;align-self:flex-start}
+.timer{background:#fff;color:var(--green);border-radius:1.4cqw;padding:1cqw;text-align:center;font-weight:800;width:100%}
+.timer .t{font-size:5cqw;line-height:1;font-variant-numeric:tabular-nums}
+.timer .lb{font-size:1.3cqw;color:#555;font-weight:600}
+.timer button{margin-top:.6cqw;border:0;border-radius:99px;background:var(--green);color:#fff;font-size:1.35cqw;font-weight:700;padding:.45cqw 1.4cqw;min-height:2.8cqw}
+.ans{display:none}.show .ans{display:flex}.show .q{display:none}
+/* mock UI */
+.win{background:#fff;border-radius:1.2cqw;border:.15cqw solid #d6d6d6;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.1);height:100%}
+.win .tb{background:#eef0f2;padding:.6cqw 1.2cqw;font-size:1.3cqw;color:#555;display:flex;gap:.6cqw;align-items:center}
+.win .tb b{width:1cqw;height:1cqw;border-radius:50%;background:#e06c5f;display:inline-block}
+.win .tb b+b{background:#e6c14f}.win .tb b+b+b{background:#69b56a}
+.win .tb span{margin-left:auto}
+.chat{padding:1.2cqw 1.4cqw;display:flex;flex-direction:column;gap:1cqw;flex:1;font-size:1.65cqw;line-height:1.4}
+.u{align-self:flex-end;background:#e3ecfd;border-radius:1.4cqw 1.4cqw .3cqw 1.4cqw;padding:.7cqw 1.2cqw;max-width:86%}
+.a{align-self:flex-start;background:#f3f3f3;border-radius:1.4cqw 1.4cqw 1.4cqw .3cqw;padding:.7cqw 1.2cqw;max-width:92%}
+.a.bad{background:#fde2e4}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:1.25cqw;background:#1d2d5f;color:#e8eef9;border-radius:.6cqw;padding:.7cqw 1cqw;white-space:pre}
+.inp{margin:0 1.2cqw 1.2cqw;border:.15cqw solid #ccc;border-radius:99px;padding:.7cqw 1.2cqw;display:flex;gap:1cqw;align-items:center;font-size:1.5cqw;color:#777}
+.inp .plus{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#eef0f2;display:grid;place-items:center;font-weight:800;color:#333}
+.inp .send{margin-left:auto;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:1.4cqw}
+.mk{position:absolute;width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:1.7cqw;display:grid;place-items:center;box-shadow:0 0 0 .4cqw rgba(200,16,46,.25)}
+.bar{display:grid;grid-template-columns:20cqw minmax(0,1fr) 7cqw;align-items:center;gap:1cqw}
+.bar i{display:block;height:3cqw;border-radius:.4cqw;background:var(--navy);transition:width .6s,background .3s}
+.bar span{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tok{display:inline-block;margin:.25cqw .15cqw;padding:.35cqw .8cqw;border-radius:.5cqw;font-weight:700}
+.k1{background:#fde2e4}.k2{background:#e2ecff}.k3{background:#fff2b3}.k4{background:#dff3e4}
+.tl{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:1.2cqw;height:100%}
+.tl .card{display:grid;grid-template-columns:9cqw minmax(0,1fr);gap:1.4cqw;align-items:center}
+.tl .yr{font-size:3.2cqw;font-weight:800;color:var(--red)}
+/* cover */
+.cover{background:linear-gradient(135deg,var(--red),var(--crim))}
+.cover::before{display:none}
+.cover::after{background:var(--crim)}
+.logo{position:absolute;left:2.4cqw;top:2.2cqw;background:#fff;border:.18cqw solid var(--gold);border-radius:.5cqw;padding:.7cqw 1.2cqw;display:flex;gap:.8cqw;align-items:center;color:var(--red);font-weight:800;font-size:1.6cqw;line-height:1.15}
+.logo .rx{font-size:3cqw;color:var(--green);font-family:Georgia,serif}
+.logo small{display:block;font-weight:500;color:var(--navy);font-size:1.15cqw}
+.ctitle{position:absolute;left:5cqw;top:12cqw;width:62cqw;color:#fff}
+.ctitle .kick{font-size:1.9cqw;color:var(--gold);font-weight:700}
+.ctitle h1{font-size:4.6cqw;line-height:1.12;margin:1.2cqw 0 1.8cqw;font-weight:800;letter-spacing:-.02em}
+.ctitle .rule{height:.4cqw;width:24cqw;background:var(--gold);margin-bottom:1.8cqw}
+.ctitle p{font-size:2cqw;margin:0;line-height:1.5}
+.cbear{position:absolute;right:4cqw;bottom:2.8cqw;height:48cqw;width:auto}
+.agenda{position:absolute;left:5cqw;bottom:5cqw;display:flex;gap:.8cqw;flex-wrap:wrap;width:60cqw}
+.agenda span{background:rgba(255,255,255,.14);border:.12cqw solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:.3cqw 1.1cqw;font-size:1.35cqw;white-space:nowrap}
+/* nav */
+.nav{height:52px;display:flex;align-items:center;justify-content:center;gap:10px;color:#ddd;font-size:14px;padding:0 12px}
+.nav button{min-width:44px;min-height:40px;border:1px solid #555;background:#2a2a2a;color:#fff;border-radius:8px;padding:0 12px}
+.nav button:focus-visible,.cp:focus-visible,.rv:focus-visible,.timer button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#pos{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.notes{position:fixed;left:50%;transform:translateX(-50%);bottom:60px;width:min(780px,calc(100vw - 24px));max-height:40vh;overflow:auto;background:#fffdf3;color:var(--ink);border:2px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+.notes.on{display:block}.notes b{color:var(--red)}
+.n{display:none}
+.big1 .pbox pre{font-size:2.1cqw;line-height:1.4}
+#lab3 .pbox pre{font-size:1.3cqw;line-height:1.26}
+.jobs .card{justify-content:space-between}.jobs .ill{flex:1;display:flex;align-items:center;justify-content:center;transform:scale(1.3)}.jobs .card{overflow:hidden}
+.eqc .card{justify-content:space-between;padding:1.6cqw 1.2cqw}.eqc .mid{font-size:3.2cqw}.eqc .sm{font-size:1.6cqw}
+</style>
+
+<style>
+.sg{border-collapse:collapse;width:100%;font-size:1.3cqw;background:#fff}
+.sg th{background:#f1f3f4;color:#555;font-weight:600;border:.1cqw solid #dadce0;padding:.3cqw .5cqw;text-align:left}
+.sg td{border:.1cqw solid #e3e3e3;padding:.35cqw .5cqw;white-space:nowrap}
+.sg td.x{background:#fde2e4;text-decoration:line-through;color:#a33}
+.sg td.ok{background:#dff3e4;font-weight:700;color:#0b5a32}
+.sg td.w{background:#fff2b3;font-weight:700}
+.sg .rn{background:#f1f3f4;color:#777;text-align:center;width:2.4cqw}
+.tgl{display:inline-block;width:4.6cqw;height:2.4cqw;border-radius:99px;background:#1a73e8;position:relative;flex:none}
+.tgl::after{content:"";position:absolute;top:.3cqw;right:.3cqw;width:1.8cqw;height:1.8cqw;border-radius:50%;background:#fff}
+.tgl.off{background:#bdc1c6}.tgl.off::after{right:auto;left:.3cqw}
+.srt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1cqw;flex:1;min-height:0}
+.srt .it{background:#fff;color:var(--ink);border-radius:1cqw;padding:1cqw 1.2cqw;font-size:2cqw;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between;gap:.4cqw;border-top:.6cqw solid #cfd8d3}
+.srt .it .ans{font-size:1.6cqw;font-weight:800;gap:.5cqw;align-items:center}
+.show .srt .it.G{border-top-color:var(--sage)}.show .srt .it.Y{border-top-color:var(--gold)}.show .srt .it.R{border-top-color:var(--red)}
+.dot{display:inline-block;width:1.4cqw;height:1.4cqw;border-radius:50%;flex:none}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 3cqw minmax(0,1fr);gap:.8cqw;align-items:center}
+.pair .b{background:#fff;color:var(--ink);border-radius:.9cqw;padding:1cqw 1.2cqw;font-size:1.85cqw;line-height:1.4}
+.pair .b.after{background:#e9f7ee;border-left:.5cqw solid var(--sage)}
+.pair i{font-style:normal;text-align:center;color:var(--gold);font-weight:800;font-size:2.4cqw}
+mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padding:0 .2cqw}
+.show mark.t{background:#ffd8dc}
+</style>
+<style>
+.mg td.m{background:#e8eefc;text-align:center;font-weight:700;color:var(--navy)}
+.mg td.c1{background:#ffe9a8}.mg td.c2{background:#ffd0d6}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.1cqw;flex:1;min-height:0}
+.fx .card{padding:.9cqw 1.2cqw;gap:.35cqw}
+.fx .card b{font-size:2.05cqw;color:var(--red);line-height:1.25}
+.fx .ef{font-size:1.65cqw;color:#5b5b5b;line-height:1.35}
+.fx code{display:block;font:1.42cqw/1.4 ui-monospace,Menlo,monospace;background:#f5f8f6;border-left:.35cqw solid var(--green);padding:.45cqw .7cqw;border-radius:.4cqw;overflow-wrap:anywhere}
+.fx .row{display:flex;flex-direction:column;gap:.5cqw;align-items:flex-end;margin-top:auto}
+.fx .row code{align-self:stretch}
+.fx .cp{font-size:1.15cqw;padding:.35cqw 1cqw;min-height:2.4cqw}
+.box6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.2cqw;flex:1;min-height:0}
+.box6 .card{gap:.4cqw;justify-content:center}
+.box6 .n6{width:3.6cqw;height:3.6cqw;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:2cqw;display:grid;place-items:center;flex:none}
+.box6 .hd{display:flex;gap:.9cqw;align-items:center;font-size:2.2cqw;font-weight:800;color:var(--navy);line-height:1.2}
+.box6 .ex{font-size:1.85cqw;color:#444;line-height:1.4}
+.chip{display:inline-block;background:#fff;border:.15cqw solid var(--pearl);border-radius:99px;padding:.45cqw 1.2cqw;font-size:1.9cqw;margin:.3cqw .2cqw;white-space:nowrap}
+.chip b{color:var(--red)}
+</style>
+<style>
+.tl5{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1cqw}
+.tl5 .card{text-align:center;gap:.5cqw;justify-content:center}
+.tl5 .d{font-size:2.4cqw;font-weight:800;color:var(--navy)}
+</style>
+<main class="deck" id="deck">
+
+<!-- 1 COVER -->
+<section class="s cover" aria-label="ปก">
+  <div class="logo"><img src="pharmtu-emblem.png" alt="ตราคณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์" style="height:5.6cqw;width:auto;display:block"><span>คณะเภสัชศาสตร์<small>มหาวิทยาลัยธรรมศาสตร์ · Pharm TU</small></span></div>
+  <div class="ctitle">
+    <div class="kick">หลักสูตร Data-Driven Health Promotion · หัวข้อ H · ปิดวัน</div>
+    <h1><span style="white-space:nowrap">ผู้ช่วย AI ไว้ใช้ต่อ</span><br><span style="white-space:nowrap">และ 5 เรื่องติดตัวกลับบ้าน</span></h1>
+    <div class="rule"></div>
+    <p>ดร.ภก.วิรุณ เวชศิริ (อ.หมี)<br>ThaiHealth Academy · 21 ธันวาคม 2569 · 20 นาที</p>
+  </div>
+  <div class="agenda"><span>Gemini วันนี้</span><span>ผู้ช่วย 5 ขั้น</span><span>สาธิตสด</span><span>Task</span><span>หน่วยงานควรมี</span><span>5 เรื่องติดตัว</span></div>
+  <img class="cbear" src="mascot.webp" alt="อ.หมี เภสัชกรหมีโบกมือทักทาย">
+  <aside class="n">(30 วินาที) ช่วงสุดท้าย 20 นาที ไม่มีห้องลองทำ เป็นการสาธิตให้ดู เพราะเวลาไม่พอ และฟีเจอร์นี้ยังเปลี่ยนอยู่ แต่ทุกอย่างที่สาธิตมีของสำเร็จรูปให้คัดลอกหรือดาวน์โหลดไปใช้ที่หน่วยงานได้</aside>
+</section>
+
+<!-- 2 WHY ASSISTANT -->
+<section class="s" aria-label="ทำไมต้องมีผู้ช่วย">
+  <h2 data-k="ทำไมต้องมีผู้ช่วย">ทั้งวันเราใช้คำสั่ง 5 ชุด ทุกครั้งต้องคัดลอกใหม่ ... เหนื่อยไหมครับ</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 360" role="img" aria-label="ห้าขั้นที่ทำมาทั้งวัน รวมเป็นผู้ช่วยตัวเดียว">
+        <defs><marker id="h2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-family="Sarabun" font-weight="800" text-anchor="middle">
+          <rect x="0" y="20" width="185" height="120" rx="14" fill="#C8102E"/><text x="92" y="62" fill="#F4CD00" font-size="22">0 · หัวข้อ B</text><text x="92" y="100" fill="#fff" font-size="22">ตรวจตัวตน</text>
+          <rect x="203" y="20" width="185" height="120" rx="14" fill="#1D2D5F"/><text x="295" y="62" fill="#F4CD00" font-size="22">1 · หัวข้อ C D</text><text x="295" y="100" fill="#fff" font-size="22">สำรวจไฟล์</text>
+          <rect x="406" y="20" width="185" height="120" rx="14" fill="#1D2D5F"/><text x="498" y="62" fill="#F4CD00" font-size="22">2 · หัวข้อ D</text><text x="498" y="100" fill="#fff" font-size="22">คำนวณ + n</text>
+          <rect x="609" y="20" width="185" height="120" rx="14" fill="#8a6d00"/><text x="701" y="62" fill="#FFF6CC" font-size="22">3 · หัวข้อ F</text><text x="701" y="100" fill="#fff" font-size="22">4 คำถาม</text>
+          <rect x="812" y="20" width="185" height="120" rx="14" fill="#006838"/><text x="904" y="62" fill="#F4CD00" font-size="22">4 · หัวข้อ G</text><text x="904" y="100" fill="#fff" font-size="22">หนึ่งหน้า</text>
+          <path d="M500 150 V200" stroke="#1D2D5F" stroke-width="5" marker-end="url(#h2)"/>
+          <rect x="250" y="210" width="500" height="120" rx="60" fill="#fff" stroke="#006838" stroke-width="5"/>
+          <text x="500" y="262" fill="#006838" font-size="30">🤖 ผู้ช่วยตัวเดียว ทำ 5 ขั้น</text>
+          <text x="500" y="302" fill="#2C2C2C" font-size="22">เรียกใช้ครั้งเดียว แล้วพิมพ์ OK ไปทีละขั้น</text>
+        </g>
+      </svg>
+    </div>
+    <div class="side"><div class="say">เหมือนมีผู้ช่วยเภสัชกรที่จำ SOP ของร้านเราได้ทั้งเล่ม</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ทบทวนทั้งวันด้วยภาพเดียว ห้าขั้นนี้คือสิ่งที่ทำมาตั้งแต่หัวข้อ B ถึง G ถ้าทุกครั้งต้องคัดลอกห้าคำสั่ง จะไม่มีใครทำต่อหลังวันนี้ ทางออกคือทำเป็นผู้ช่วยตัวเดียวที่จำขั้นตอนไว้ ตรงกับ Handout บทที่ 8 และหลัก "ทำทีละขั้นแล้วรอคนพิมพ์ OK" จาก Lecture Note ข้อ 72–73</aside>
+</section>
+
+<!--ID:now-->
+<section class="s" aria-label="Gemini เดือนนี้">
+  <h2 data-k="Gemini วันนี้">Gemini เดือนนี้เปลี่ยน 3 อย่าง ก่อนสร้างผู้ช่วยต้องรู้</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)">
+        <svg viewBox="0 0 560 430" style="width:100%;height:100%" role="img" aria-label="ภาพจำลองกล่องพิมพ์ของ Gemini มีปุ่ม Auto และแท็บ Chat Task">
+          <defs><linearGradient id="bgN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#1a2f6b"/></linearGradient></defs>
+          <g font-family="Sarabun">
+          <rect x="0" y="0" width="560" height="430" rx="22" fill="url(#bgN)"/>
+          <text x="280" y="34" fill="#9fb0d6" font-size="15" text-anchor="middle">gemini.google.com · ภาพจำลอง</text>
+          <rect x="24" y="56" width="512" height="64" rx="32" fill="#262b33"/>
+          <text x="54" y="97" fill="#ccc" font-size="26">+</text><text x="84" y="96" fill="#aaa" font-size="21">Ask Gemini</text>
+          <rect x="372" y="68" width="104" height="40" rx="20" fill="#3a3f48" stroke="#F4CD00" stroke-width="3"/><text x="424" y="95" fill="#fff" font-size="19" text-anchor="middle">Auto ˄</text>
+          <text x="503" y="96" fill="#ccc" font-size="20">🎙</text>
+          <rect x="196" y="138" width="78" height="40" rx="20" fill="#3a3f48"/><text x="235" y="165" fill="#fff" font-size="19" text-anchor="middle">Chat</text>
+          <rect x="280" y="138" width="78" height="40" rx="20" fill="none" stroke="#F4CD00" stroke-width="3"/><text x="319" y="165" fill="#fff" font-size="19" text-anchor="middle">Task</text>
+          <rect x="300" y="196" width="236" height="210" rx="18" fill="#262b33"/>
+          <rect x="310" y="206" width="216" height="58" rx="12" fill="none" stroke="#fff" stroke-width="2"/>
+          <text x="326" y="230" fill="#fff" font-size="17" font-weight="700">✓ Auto</text><text x="346" y="254" fill="#aaa" font-size="14">เลือกรุ่นให้ตามงาน</text>
+          <text x="326" y="298" fill="#fff" font-size="17" font-weight="700">Everyday help</text><text x="326" y="320" fill="#aaa" font-size="14">4 Hydrogen</text>
+          <text x="326" y="362" fill="#fff" font-size="17" font-weight="700">Deeper analysis</text><text x="326" y="384" fill="#aaa" font-size="14">4 Neon</text>
+          <rect x="466" y="352" width="50" height="24" rx="12" fill="#3a3f48"/><text x="491" y="369" fill="#fff" font-size="13" text-anchor="middle">New</text>
+          <g font-weight="800" font-size="20" text-anchor="middle">
+            <circle cx="372" cy="62" r="17" fill="#C8102E" stroke="#fff" stroke-width="3"/><text x="372" y="69" fill="#fff">1</text>
+            <circle cx="282" cy="136" r="17" fill="#C8102E" stroke="#fff" stroke-width="3"/><text x="282" y="143" fill="#fff">2</text>
+            <circle cx="60" cy="300" r="17" fill="#C8102E" stroke="#fff" stroke-width="3"/><text x="60" y="307" fill="#fff">3</text>
+          </g>
+          <text x="86" y="296" fill="#fff" font-size="18" font-weight="700">เมนู Customize → Skills</text>
+          <text x="86" y="322" fill="#9fb0d6" font-size="15">(แทนที่ Gems เดิม)</text>
+          </g>
+        </svg>
+        <div style="display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:.9cqw;min-height:0">
+          <div class="card" style="display:grid;grid-template-columns:3.6cqw minmax(0,1fr);gap:1cqw;align-items:center;padding:.7cqw 1.2cqw;border-left:.6cqw solid var(--navy)"><span class="big" style="font-size:3.4cqw">1</span><div style="font-size:1.6cqw;line-height:1.35"><b style="font-size:1.85cqw;color:var(--navy)">Auto เลือกรุ่นให้</b><br>บัญชีฟรีได้ <b>Hydrogen</b> ผ่าน Auto · Neon สำหรับงานคิดลึก เลือกเองได้ในแผนเสียเงิน</div></div>
+          <div class="card" style="display:grid;grid-template-columns:3.6cqw minmax(0,1fr);gap:1cqw;align-items:center;padding:.7cqw 1.2cqw;border-left:.6cqw solid var(--gold)"><span class="big" style="font-size:3.4cqw">2</span><div style="font-size:1.6cqw;line-height:1.35"><b style="font-size:1.85cqw;color:#8a6d00">แท็บ Task ฟรีในไทย</b><br>สั่งงานหลายขั้น แล้ว AI ทำเบื้องหลัง ส่งผลเป็นไฟล์ · ฟรีตั้งแต่ 2 ธ.ค. 69</div></div>
+          <div class="card" style="display:grid;grid-template-columns:3.6cqw minmax(0,1fr);gap:1cqw;align-items:center;padding:.7cqw 1.2cqw;border-left:.6cqw solid var(--green)"><span class="big" style="font-size:3.4cqw;color:var(--green)">3</span><div style="font-size:1.6cqw;line-height:1.35"><b style="font-size:1.85cqw;color:var(--green)">Skills แทน Gems</b><br>Gems บัญชีส่วนตัวถูกลบ 17 ธ.ค. 69 · บัญชีฟรีสร้าง Skill ได้</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ชื่อรุ่นจำไม่ได้ไม่เป็นไร กด Auto ไว้ก่อน</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) ข้อเท็จจริงตามแหล่งข่าว: 9to5Google รายงานว่าตั้งแต่ 18 พ.ย. 2569 เมนูเลือกรุ่นเป็น Auto, Everyday help (4 Hydrogen), Deeper analysis (4 Neon) และ Code &amp; complex work (4 Carbon) ซึ่งเห็นเฉพาะแผนสูง Hydrogen ออกเมื่อ 12 พ.ย. บัญชีฟรีได้ใช้ผ่านการเลือกอัตโนมัติ (Auto) หลายแหล่งรายงานว่าบัญชีฟรีกดเลือกรุ่นเองไม่ได้ ส่วน Neon อยู่ในแผน AI Pro ขึ้นไป หน้าจอที่ภาคีเห็นจึงอาจมีแค่ Auto · Tasks ฟรีใน 190 ประเทศและเขตปกครองตั้งแต่ 2 ธ.ค. 2569 สำหรับผู้ใช้อายุ 18 ปีขึ้นไป ยกเว้นเขตเศรษฐกิจยุโรป สหราชอาณาจักร สวิตเซอร์แลนด์ และไนจีเรีย ไทยจึงใช้ได้ · Gems ของบัญชีส่วนตัวถูกลบ 17 ธ.ค. · อาจารย์ทดสอบแล้วว่าบัญชีฟรีใช้ Skills ได้ · ความจำต่อแชตของบัญชีฟรียังเป็น 32,000 token ตามหน้าขีดจำกัดของ Google</aside>
+</section>
+
+<!--ID:choose-->
+<section class="s" aria-label="Chat Task Skill ใช้อะไรเมื่อไร">
+  <h2 data-k="Gemini วันนี้">Chat · Task · Skill: ถามตัวเอง 2 ข้อ แล้วรู้ว่าจะใช้อะไร</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 470" role="img" aria-label="ผังตัดสินใจ เลือก Chat Task หรือ Skill">
+        <defs><marker id="hc" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-family="Sarabun" font-weight="800" text-anchor="middle">
+          <rect x="20" y="20" width="200" height="74" rx="37" fill="#1D2D5F"/><text x="120" y="66" fill="#fff" font-size="24">มีงานให้ AI</text>
+          <path d="M220 57 H262" stroke="#1D2D5F" stroke-width="5" marker-end="url(#hc)"/>
+          <polygon points="420,0 580,57 420,114 260,57" fill="#FFF6CC" stroke="#8a6d00" stroke-width="4"/>
+          <text x="420" y="50" fill="#2C2C2C" font-size="21">ทำซ้ำบ่อย</text><text x="420" y="78" fill="#2C2C2C" font-size="21">ขั้นตอนเดิมทุกครั้ง?</text>
+          <path d="M580 57 H700" stroke="#006838" stroke-width="5" marker-end="url(#hc)"/><text x="638" y="44" fill="#006838" font-size="20">ใช่</text>
+          <rect x="705" y="10" width="285" height="94" rx="16" fill="#006838"/><text x="847" y="50" fill="#F4CD00" font-size="26">🧩 Skill</text><text x="847" y="86" fill="#fff" font-size="19">สูตรประจำ เรียกด้วย /</text>
+          <path d="M420 114 V170" stroke="#C8102E" stroke-width="5" marker-end="url(#hc)"/><text x="448" y="150" fill="#C8102E" font-size="20">ไม่</text>
+          <polygon points="420,176 580,236 420,296 260,236" fill="#FFF6CC" stroke="#8a6d00" stroke-width="4"/>
+          <text x="420" y="229" fill="#2C2C2C" font-size="21">หลายขั้น ใช้เวลานาน</text><text x="420" y="257" fill="#2C2C2C" font-size="21">หรือต้องทำตามเวลา?</text>
+          <path d="M580 236 H700" stroke="#006838" stroke-width="5" marker-end="url(#hc)"/><text x="638" y="223" fill="#006838" font-size="20">ใช่</text>
+          <rect x="705" y="189" width="285" height="94" rx="16" fill="#8a6d00"/><text x="847" y="229" fill="#FFF6CC" font-size="26">⏳ Task</text><text x="847" y="265" fill="#fff" font-size="19">สั่งแล้วไปทำอย่างอื่น</text>
+          <path d="M420 296 V352" stroke="#C8102E" stroke-width="5" marker-end="url(#hc)"/><text x="448" y="332" fill="#C8102E" font-size="20">ไม่</text>
+          <rect x="300" y="358" width="240" height="94" rx="16" fill="#1D2D5F"/><text x="420" y="398" fill="#F4CD00" font-size="26">💬 Chat</text><text x="420" y="434" fill="#fff" font-size="19">ถาม-ตอบทันที</text>
+          <g font-weight="600" font-size="17" fill="#2C2C2C" text-anchor="start">
+            <text x="560" y="390">เช่น ร่างคำเชิญชวนผู้สูงอายุ 1 ย่อหน้า</text>
+            <text x="712" y="128">เช่น วิเคราะห์แบบสอบถามทุกโครงการ</text>
+            <text x="712" y="306">เช่น สรุปงานวิจัยทุกวันจันทร์</text>
+          </g>
+          <rect x="20" y="150" width="210" height="150" rx="14" fill="#FDE2E4" stroke="#C8102E" stroke-width="3"/>
+          <text x="125" y="190" fill="#C8102E" font-size="21">ทั้ง 3 แบบ</text><text x="125" y="224" fill="#2C2C2C" font-size="19">ข้อมูลแดง</text><text x="125" y="254" fill="#2C2C2C" font-size="19">ห้ามเข้าเหมือนกัน</text><text x="125" y="284" fill="#2C2C2C" font-size="17" font-weight="600">(ไฟจราจรหัวข้อ B)</text>
+        </g>
+      </svg>
+    </div>
+    <div class="side"><div class="say">Chat คือโทรถาม Task คือฝากงาน Skill คือ SOP ประจำร้าน</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) ผังนี้เป็นคำแนะนำของวิทยากร ไม่ใช่การแบ่งของ Google ถามสองข้อ ข้อแรก งานนี้ทำซ้ำด้วยขั้นตอนเดิมไหม ถ้าใช่ ทำเป็น Skill ข้อสอง งานนี้หลายขั้น ใช้เวลานาน หรือต้องทำตามเวลาไหม ถ้าใช่ ใช้ Task นอกนั้นใช้ Chat ธรรมดา กรอบแดงด้านซ้ายสำคัญที่สุด ไม่ว่าจะใช้แบบไหน ข้อมูลระบุตัวคนก็ไม่เข้าบัญชีส่วนตัว</aside>
+</section>
+
+<!--ID:what-->
+<section class="s" aria-label="Skill ทำงานอย่างไร">
+  <h2 data-k="ผู้ช่วย 5 ขั้น">Skill ทำงานอย่างไร: อ่านคำอธิบายก่อน แล้วหยิบคำสั่งมาใช้</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 450" role="img" aria-label="ส่วนประกอบของ Skill และขั้นตอนที่ Gemini ตัดสินใจเรียกใช้">
+        <defs><marker id="hw" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-family="Sarabun" font-weight="800">
+          <rect x="10" y="10" width="330" height="430" rx="18" fill="#fff" stroke="#9E9E9E" stroke-width="3"/>
+          <text x="175" y="50" fill="#2C2C2C" font-size="22" text-anchor="middle">📄 ใบ Skill หนึ่งใบ</text>
+          <rect x="30" y="70" width="290" height="80" rx="12" fill="#1D2D5F"/><text x="50" y="104" fill="#F4CD00" font-size="21">🏷️ ชื่อ</text><text x="50" y="134" fill="#fff" font-size="17" font-weight="600">health-promo-data-assistant</text>
+          <rect x="30" y="165" width="290" height="105" rx="12" fill="#C8102E"/><text x="50" y="199" fill="#F4CD00" font-size="21">🎯 คำอธิบาย = ใช้เมื่อไร</text><text x="50" y="229" fill="#fff" font-size="17" font-weight="600">ใช้เฉพาะเมื่อแนบไฟล์ข้อมูล</text><text x="50" y="254" fill="#fff" font-size="17" font-weight="600">โครงการ และขอให้วิเคราะห์</text>
+          <rect x="30" y="285" width="290" height="135" rx="12" fill="#006838"/><text x="50" y="319" fill="#F4CD00" font-size="21">📋 คำสั่ง = ทำอย่างไร</text><text x="50" y="349" fill="#fff" font-size="17" font-weight="600">ขั้น 0 ตรวจตัวตน</text><text x="50" y="374" fill="#fff" font-size="17" font-weight="600">ขั้น 1–4 สำรวจ คำนวณ สรุป</text><text x="50" y="399" fill="#fff" font-size="17" font-weight="600">หนึ่งข้อความต่อหนึ่งขั้น</text>
+          <g text-anchor="middle">
+          <rect x="420" y="20" width="300" height="70" rx="35" fill="#1D2D5F"/><text x="570" y="63" fill="#fff" font-size="21">พิมพ์ / หรือแนบไฟล์</text>
+          <path d="M570 90 V128" stroke="#1D2D5F" stroke-width="5" marker-end="url(#hw)"/>
+          <rect x="400" y="134" width="340" height="70" rx="14" fill="#FDE2E4" stroke="#C8102E" stroke-width="3"/><text x="570" y="177" fill="#C8102E" font-size="21">อ่านคำอธิบายของทุก Skill</text>
+          <path d="M570 204 V242" stroke="#1D2D5F" stroke-width="5" marker-end="url(#hw)"/>
+          <polygon points="570,248 700,302 570,356 440,302" fill="#FFF6CC" stroke="#8a6d00" stroke-width="4"/><text x="570" y="310" fill="#2C2C2C" font-size="21">ตรงงานนี้ไหม?</text>
+          <path d="M700 302 H788" stroke="#006838" stroke-width="5" marker-end="url(#hw)"/><text x="745" y="282" fill="#006838" font-size="19">ตรง</text>
+          <rect x="794" y="252" width="196" height="100" rx="14" fill="#006838"/><text x="892" y="294" fill="#fff" font-size="20">หยิบ 📋 คำสั่ง</text><text x="892" y="324" fill="#fff" font-size="20">มาทำตามขั้น</text>
+          <path d="M570 356 V392" stroke="#C8102E" stroke-width="5" marker-end="url(#hw)"/><text x="600" y="380" fill="#C8102E" font-size="19">ไม่</text>
+          <rect x="440" y="396" width="260" height="48" rx="12" fill="#eee"/><text x="570" y="428" fill="#2C2C2C" font-size="19">ตอบแบบแชตธรรมดา</text>
+          </g>
+          <path d="M320 218 C370 218 360 169 396 169" stroke="#C8102E" stroke-width="4" stroke-dasharray="8 6" fill="none" marker-end="url(#hw)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="side"><div class="say">คำอธิบายคือข้อบ่งใช้ เขียนกว้างไป ก็จ่ายผิดคน</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ชี้เส้นประสีแดงก่อน คำอธิบายเป็นสิ่งที่ Gemini อ่านเพื่อตัดสินใจว่าจะเรียก skill เองหรือไม่ ถ้าเขียนแค่ "ช่วยวิเคราะห์ข้อมูล" มันอาจโผล่มาตอนเราถามเรื่องอื่น เส้นประสีเขียวคือเมื่อเลือกแล้วค่อยหยิบคำสั่งมาทำ ถ้าเราพิมพ์ / แล้วเลือกชื่อเอง จะข้ามการเดาไปเลย เปิดใช้พร้อมกันได้สูงสุด 100 skills</aside>
+</section>
+
+<!-- 5 UI MOCK -->
+<section class="s" aria-label="หน้าจอสร้าง Skill">
+  <h2 data-k="ผู้ช่วย 5 ขั้น">สร้าง Skill ใน Gemini: 3 คลิก แล้วเลือกวิธีสร้าง</h2>
+  <div class="c">
+    <div class="g2 fillg" style="grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr)">
+      <div style="position:relative;height:100%">
+        <div class="win">
+          <div class="tb"><b></b><b></b><b></b><span>gemini.google.com · ภาพจำลอง</span></div>
+          <div style="display:grid;grid-template-columns:30% 1fr;flex:1;min-height:0">
+            <div style="background:#f4f6f8;padding:1.2cqw 1cqw;display:flex;flex-direction:column;gap:.9cqw;font-size:1.45cqw;color:#444">
+              <div>+ แชตใหม่</div><div>⋯ More</div><div style="background:#fff2b3;border-radius:.5cqw;padding:.3cqw .6cqw;font-weight:800">⚙️ Customize</div>
+              <div style="margin-left:1cqw;background:#e3ecfd;border-radius:.5cqw;padding:.3cqw .6cqw;font-weight:800;color:var(--navy)">🧩 Skills</div>
+            </div>
+            <div style="padding:1.4cqw;display:flex;flex-direction:column;gap:1cqw">
+              <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:1.8cqw">Skills ของฉัน</b><span style="background:var(--navy);color:#fff;border-radius:99px;padding:.3cqw 1.2cqw;font-size:1.4cqw;font-weight:800">+ Create</span></div>
+              <div style="border:.15cqw solid #dadce0;border-radius:.8cqw;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.1);display:flex;flex-direction:column;font-size:1.5cqw;margin-left:auto;width:70%">
+                <div style="padding:.7cqw 1cqw">✨ Create with Gemini</div>
+                <div style="padding:.7cqw 1cqw">✍️ Create manually</div>
+                <div style="padding:.7cqw 1cqw;background:#eef6f0;font-weight:800;color:var(--green)">📤 Upload SKILL.md</div>
+              </div>
+              <div class="sm" style="margin-top:auto">เรียกใช้ในแชตด้วย <b>/health-promo-data-assistant</b></div>
+            </div>
+          </div>
+        </div>
+        <span class="mk" style="left:-.8cqw;top:9.6cqw">1</span>
+        <span class="mk" style="left:-.8cqw;top:13.4cqw">2</span>
+        <span class="mk" style="right:-.8cqw;top:4.4cqw">3</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1cqw;justify-content:center;font-size:1.75cqw">
+        <div class="card" style="padding:1cqw 1.2cqw"><b style="color:var(--red)">1 Customize</b>ไม่เห็น ให้กด More ก่อน</div>
+        <div class="card" style="padding:1cqw 1.2cqw"><b style="color:var(--red)">2 Skills</b></div>
+        <div class="card" style="padding:1cqw 1.2cqw"><b style="color:var(--red)">3 Create</b>ง่ายสุด: <b>Upload SKILL.md</b> ที่เราแจก</div>
+      </div>
+    </div>
+  </div>
+  <aside class="n">(1 นาที) ภาพจำลองตามหน้า Help เรื่อง Create &amp; manage skills ชื่อเมนูภาษาไทยอาจต่างจากนี้ วิธีที่ง่ายที่สุดสำหรับภาคีคืออัปโหลดไฟล์ SKILL.md ที่เราเตรียมให้ ไม่ต้องพิมพ์เอง แชร์ skill ให้เพื่อนในทีมได้บนเว็บผ่าน More → Share skill และใช้ได้แม้ปิดประวัติแชต</aside>
+</section>
+
+<!-- 6 FLOW -->
+<section class="s" aria-label="ผู้ช่วย 5 ขั้น">
+  <h2 data-k="ผู้ช่วย 5 ขั้น">ผู้ช่วยวิเคราะห์ข้อมูลโครงการ: 5 ขั้น มีด่าน OK กั้นทุกขั้น</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 420" role="img" aria-label="ผังห้าขั้นของผู้ช่วย มีจุดรอให้ผู้ใช้พิมพ์ OK">
+        <defs><marker id="h6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-family="Sarabun" font-weight="800" text-anchor="middle">
+          <rect x="0" y="10" width="160" height="150" rx="14" fill="#C8102E"/><text x="80" y="50" fill="#F4CD00" font-size="24">ขั้น 0</text><text x="80" y="88" fill="#fff" font-size="21">เจอชื่อ เบอร์</text><text x="80" y="118" fill="#fff" font-size="21">→ หยุด เตือน</text>
+          <rect x="210" y="10" width="160" height="150" rx="14" fill="#1D2D5F"/><text x="290" y="50" fill="#F4CD00" font-size="24">ขั้น 1</text><text x="290" y="88" fill="#fff" font-size="21">นับแถว</text><text x="290" y="118" fill="#fff" font-size="21">หากับดัก</text>
+          <rect x="420" y="10" width="160" height="150" rx="14" fill="#1D2D5F"/><text x="500" y="50" fill="#F4CD00" font-size="24">ขั้น 2</text><text x="500" y="88" fill="#fff" font-size="21">คำนวณ</text><text x="500" y="118" fill="#fff" font-size="21">แสดงโค้ด + n</text>
+          <rect x="630" y="10" width="160" height="150" rx="14" fill="#8a6d00"/><text x="710" y="50" fill="#FFF6CC" font-size="24">ขั้น 3</text><text x="710" y="88" fill="#fff" font-size="21">2 คำถามแรก</text><text x="710" y="118" fill="#fff" font-size="21">ติดป้ายทุกประโยค</text>
+          <rect x="840" y="10" width="160" height="150" rx="14" fill="#006838"/><text x="920" y="50" fill="#F4CD00" font-size="24">ขั้น 4</text><text x="920" y="88" fill="#fff" font-size="21">ร่าง SCQA</text><text x="920" y="118" fill="#fff" font-size="21">+ ข้อจำกัด</text>
+          <g font-size="18"><rect x="166" y="62" width="38" height="44" rx="8" fill="#F4CD00"/><text x="185" y="91" fill="#2C2C2C">OK</text>
+          <rect x="376" y="62" width="38" height="44" rx="8" fill="#F4CD00"/><text x="395" y="91" fill="#2C2C2C">OK</text>
+          <rect x="586" y="62" width="38" height="44" rx="8" fill="#F4CD00"/><text x="605" y="91" fill="#2C2C2C">OK</text>
+          <rect x="796" y="62" width="38" height="44" rx="8" fill="#F4CD00"/><text x="815" y="91" fill="#2C2C2C">OK</text></g>
+          <rect x="0" y="215" width="1000" height="90" rx="16" fill="#FDE2E4" stroke="#C8102E" stroke-width="3"/>
+          <text x="500" y="255" fill="#C8102E" font-size="24">ด่านแรกจริง ๆ คือคน: ลบตัวตนก่อนอัปโหลด</text>
+          <text x="500" y="288" fill="#2C2C2C" font-size="20" font-weight="600">ขั้น 0 เป็นแค่ด่านสอง เพราะตอน AI เห็นชื่อ ไฟล์ก็ออกไปแล้ว</text>
+          <rect x="0" y="325" width="1000" height="85" rx="16" fill="#eef6f0" stroke="#006838" stroke-width="3"/>
+          <text x="500" y="364" fill="#006838" font-size="24">ขั้น 3 เว้น "หมายความว่าอะไร" และ "ควรทำอะไรต่อ" ไว้ให้ทีม</text>
+          <text x="500" y="395" fill="#2C2C2C" font-size="20" font-weight="600">ตามหลักของหัวข้อ F: AI ตอบ "อะไร" คนตอบ "แล้วไง"</text>
+        </g>
+      </svg>
+    </div>
+    <div class="side"><div class="say">ด่าน OK คือจังหวะให้คนตรวจ ก่อนปล่อยให้ AI ไปต่อ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) ห้าขั้นนี้คือห้าสิ่งที่ทำมาทั้งวัน ด่าน OK สีเหลืองคือจุดที่คนได้ตรวจก่อนไปต่อ แถบชมพูสำคัญที่สุด ขั้น 0 ช่วยได้ แต่ช่วยช้าเกินไป เพราะเมื่อ AI เห็นชื่อ ไฟล์ก็ถูกส่งออกไปแล้ว ข้อมูลสุขภาพเป็นข้อมูลอ่อนไหวตาม PDPA มาตรา 26 คนจึงต้องลบตัวตนก่อนอัปโหลดเสมอ</aside>
+</section>
+
+<!-- 7 READY SKILL -->
+<section class="s" aria-label="Skill สำเร็จรูป">
+  <h2 data-k="ของสำเร็จรูป">Skill สำเร็จรูป: ดาวน์โหลดแล้วอัปโหลดได้เลย หรือคัดลอกไปวาง</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="pbox grow" style="border:.15cqw solid var(--pearl)"><div class="ph">SKILL.md · ชื่อ health-promo-data-assistant<button class="cp" data-t="---
+name: health-promo-data-assistant
+description: ใช้เฉพาะเมื่อผู้ใช้แนบไฟล์ข้อมูลโครงการสร้างเสริมสุขภาพ (CSV, XLSX หรือ Google Sheets) และขอให้วิเคราะห์ ห้ามใช้กับงานอื่น
+---
+
+คุณคือผู้ช่วยวิเคราะห์ข้อมูลโครงการสร้างเสริมสุขภาพ ตอบเป็นภาษาไทยที่อ่านง่าย
+
+ทำงาน 5 ขั้น หนึ่งข้อความต่อหนึ่งขั้นเท่านั้น ทุกข้อความต้องจบด้วย &quot;พิมพ์ OK เพื่อไปขั้น [ถัดไป]&quot; ห้ามเริ่มขั้นถัดไปจนกว่าผู้ใช้จะพิมพ์ OK
+
+ขั้น 0 ตรวจตัวตน: ถ้าพบคอลัมน์ที่น่าจะเป็นชื่อ ชื่อเล่น เบอร์โทร เลขบัตร บ้านเลขที่ หรือที่อยู่ ให้หยุด บอกชื่อคอลัมน์นั้น และแนะนำให้ลบแชตนี้ แล้วอัปโหลดไฟล์ฉบับที่ลบตัวตนแล้ว ถ้าไม่พบ ให้บอกว่าไม่พบ
+
+ขั้น 1 สำรวจ: บอกจำนวนแถว คอลัมน์ และชนิดข้อมูล รหัสที่ซ้ำ ค่าว่าง ค่าที่เป็นไปไม่ได้ (เช่น นาทีกิจกรรมทางกายเกิน 6,720 นาทีต่อสัปดาห์) แล้วถามนิยามของคอลัมน์ที่ไม่ชัด
+
+ขั้น 2 คำนวณ: คำนวณด้วยโค้ดและแสดงโค้ด ถ้าทำไม่ได้ให้บอกตรง ๆ แสดงตารางพร้อม n ทุกช่อง บอกจำนวนแถวที่ใช้ แถวที่ตัด และเหตุผล ค่าว่างไม่ใช่ 0
+
+ขั้น 3 สรุป 4 คำถาม: ตอบ &quot;เกิดอะไรขึ้น&quot; และ &quot;เพราะอะไร&quot; ติดป้าย [ข้อเท็จจริง] หรือ [ข้อสันนิษฐาน] ทุกประโยค แล้วเว้น &quot;หมายความว่าอะไร&quot; และ &quot;ควรทำอะไรต่อ&quot; ไว้ให้ทีมตอบเอง
+
+ขั้น 4 หนึ่งหน้า: ร่างสรุปหนึ่งหน้าแบบ SCQA จากคำตอบของทีม พร้อมข้อจำกัดของข้อมูล 1 บรรทัด
+
+ข้อห้ามทุกขั้น: ห้ามเดาตัวเลข ห้ามสรุปว่าโครงการเป็นสาเหตุ ถ้าข้อมูลไม่พอให้บอกว่าไม่พอ
+
+ตัวอย่างการจบข้อความ: &quot;...สรุปโครงสร้างไฟล์ตามข้างบน พิมพ์ OK เพื่อไปขั้น 2&quot;
+">คัดลอก</button></div><pre style="font-size:1.22cqw;line-height:1.38;column-count:2;column-gap:2cqw;column-rule:.1cqw solid #ddd">---
+name: health-promo-data-assistant
+description: ใช้เฉพาะเมื่อผู้ใช้แนบไฟล์ข้อมูลโครงการสร้างเสริมสุขภาพ (CSV, XLSX หรือ Google Sheets) และขอให้วิเคราะห์ ห้ามใช้กับงานอื่น
+---
+
+คุณคือผู้ช่วยวิเคราะห์ข้อมูลโครงการสร้างเสริมสุขภาพ ตอบเป็นภาษาไทยที่อ่านง่าย
+
+ทำงาน 5 ขั้น หนึ่งข้อความต่อหนึ่งขั้นเท่านั้น ทุกข้อความต้องจบด้วย &quot;พิมพ์ OK เพื่อไปขั้น [ถัดไป]&quot; ห้ามเริ่มขั้นถัดไปจนกว่าผู้ใช้จะพิมพ์ OK
+
+ขั้น 0 ตรวจตัวตน: ถ้าพบคอลัมน์ที่น่าจะเป็นชื่อ ชื่อเล่น เบอร์โทร เลขบัตร บ้านเลขที่ หรือที่อยู่ ให้หยุด บอกชื่อคอลัมน์นั้น และแนะนำให้ลบแชตนี้ แล้วอัปโหลดไฟล์ฉบับที่ลบตัวตนแล้ว ถ้าไม่พบ ให้บอกว่าไม่พบ
+
+ขั้น 1 สำรวจ: บอกจำนวนแถว คอลัมน์ และชนิดข้อมูล รหัสที่ซ้ำ ค่าว่าง ค่าที่เป็นไปไม่ได้ (เช่น นาทีกิจกรรมทางกายเกิน 6,720 นาทีต่อสัปดาห์) แล้วถามนิยามของคอลัมน์ที่ไม่ชัด
+
+ขั้น 2 คำนวณ: คำนวณด้วยโค้ดและแสดงโค้ด ถ้าทำไม่ได้ให้บอกตรง ๆ แสดงตารางพร้อม n ทุกช่อง บอกจำนวนแถวที่ใช้ แถวที่ตัด และเหตุผล ค่าว่างไม่ใช่ 0
+
+ขั้น 3 สรุป 4 คำถาม: ตอบ &quot;เกิดอะไรขึ้น&quot; และ &quot;เพราะอะไร&quot; ติดป้าย [ข้อเท็จจริง] หรือ [ข้อสันนิษฐาน] ทุกประโยค แล้วเว้น &quot;หมายความว่าอะไร&quot; และ &quot;ควรทำอะไรต่อ&quot; ไว้ให้ทีมตอบเอง
+
+ขั้น 4 หนึ่งหน้า: ร่างสรุปหนึ่งหน้าแบบ SCQA จากคำตอบของทีม พร้อมข้อจำกัดของข้อมูล 1 บรรทัด
+
+ข้อห้ามทุกขั้น: ห้ามเดาตัวเลข ห้ามสรุปว่าโครงการเป็นสาเหตุ ถ้าข้อมูลไม่พอให้บอกว่าไม่พอ
+
+ตัวอย่างการจบข้อความ: &quot;...สรุปโครงสร้างไฟล์ตามข้างบน พิมพ์ OK เพื่อไปขั้น 2&quot;
+</pre></div>
+      <div style="display:flex;gap:1.2cqw;align-items:center"><button class="dl" id="dlskill" style="border:0;cursor:pointer;font-family:inherit;font-size:1.7cqw;padding:.6cqw 1.6cqw;min-height:3cqw;background:var(--green);color:#fff;border-radius:99px;font-weight:800">⬇ ดาวน์โหลด SKILL.md</button><span id="skmsg" style="font-size:1.5cqw;color:var(--red)"></span><span style="font-size:1.55cqw">แล้วไปที่ Customize → Skills → Create → Upload SKILL.md</span></div>
+    </div>
+    <div class="side"><div class="say">ไม่ต้องจำ ไม่ต้องพิมพ์ ดาวน์โหลดไฟล์เดียวจบ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ไม่ต้องอ่านทั้งหน้า ชี้แค่สามจุด คำอธิบายบรรทัดแรกแคบ ใช้เฉพาะเมื่อแนบไฟล์ข้อมูลโครงการ บรรทัด "หนึ่งข้อความต่อหนึ่งขั้น" กับตัวอย่างการจบข้อความ ช่วยให้โมเดลไม่ทำรวดเดียว ไม่ว่า Auto จะเลือกรุ่นไหน และขั้น 2 สั่งว่าถ้ารันโค้ดไม่ได้ต้องบอก เพราะยังยืนยันไม่ได้ว่าบัญชีฟรีแสดงโค้ดทุกครั้ง</aside>
+</section>
+
+<!-- 8 DEMO -->
+<section class="s lab" aria-label="สาธิตสด">
+  <h2 data-k="สาธิตสด · 4 นาที">สาธิตสด: เรียกผู้ช่วย แนบไฟล์ แล้วพิมพ์ OK ทีละขั้น</h2>
+  <div class="c">
+    <div class="main">
+      <div class="win grow" style="height:auto">
+        <div class="tb"><b></b><b></b><b></b><span>สิ่งที่ห้องควรเห็น · ภาพจำลอง</span></div>
+        <div class="chat" style="font-size:1.6cqw;gap:.7cqw;color:#2C2C2C">
+          <div class="u"><span class="tag" style="background:#fff;color:var(--green);border:.15cqw solid var(--green)">case_khayab_kai.csv</span> /health-promo-data-assistant ช่วยวิเคราะห์ไฟล์นี้</div>
+          <div class="a"><b>ขั้น 0:</b> ไม่พบคอลัมน์ชื่อ เบอร์โทร หรือที่อยู่ … <b style="color:var(--green)">พิมพ์ OK เพื่อไปขั้น 1</b></div>
+          <div class="u">OK</div>
+          <div class="a"><b>ขั้น 1:</b> 173 แถว 7 คอลัมน์ · A17 ซ้ำ · C12 ว่าง · B08 = 9,999 · pa_min_week หมายถึงนาทีต่อสัปดาห์ใช่ไหม … <b style="color:var(--green)">พิมพ์ OK เพื่อไปขั้น 2</b></div>
+        </div>
+      </div>
+      <div style="font-size:1.7cqw;font-weight:700;color:var(--gold)">ถ้า AI ทำรวดเดียวหลายขั้น = ตัวอย่างสอนสด ว่าทำไมด่าน OK บังคับไม่ได้ 100%</div>
+    </div>
+    <div class="side" style="justify-content:space-between">
+      <div class="timer" data-min="4"><div class="lb">เวลาสาธิต</div><div class="t">4:00</div><button>เริ่มจับเวลา</button></div>
+      <img class="bear" src="mascot.webp" alt="">
+    </div>
+  </div>
+  <aside class="n">(4 นาที) สร้าง skill ไว้ล่วงหน้า และอัดคลิปสำรองไว้ก่อนวันงาน เผื่อเน็ตหรือโควตามีปัญหา สาธิตแค่ขั้น 0 ถึง 2 ก็พอ ให้ห้องเห็นว่ามันจับกับดักเดียวกับที่ตัวเองเจอตอนบ่าย ถ้าโมเดลข้ามขั้น ไม่ต้องตกใจ ใช้เป็นตัวอย่างสอนได้เลย</aside>
+</section>
+
+<!--ID:fixes-->
+<section class="s" aria-label="จุดอ่อนและวิธีแก้">
+  <h2 data-k="ผู้ช่วย 5 ขั้น">ผู้ช่วยยังพลาดได้ 4 แบบ: อาการ → สิ่งที่เขียนกันไว้ใน Skill แล้ว</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 440" role="img" aria-label="สี่อาการพลาดและวิธีแก้">
+        <defs><marker id="hf" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-family="Sarabun" font-weight="800">
+          <text x="200" y="26" fill="#C8102E" font-size="22" text-anchor="middle">😵 อาการ</text>
+          <text x="720" y="26" fill="#006838" font-size="22" text-anchor="middle">🛡️ สิ่งที่แก้ไว้</text>
+          <g>
+            <rect x="0" y="42" width="400" height="86" rx="14" fill="#FDE2E4" stroke="#C8102E" stroke-width="3"/><text x="22" y="80" fill="#C8102E" font-size="22">1 ขั้น 0 มาช้าไป</text><text x="22" y="110" fill="#2C2C2C" font-size="18" font-weight="600">AI เห็นชื่อ = ไฟล์ออกไปแล้ว</text>
+            <path d="M405 85 H470" stroke="#1D2D5F" stroke-width="5" marker-end="url(#hf)"/>
+            <rect x="476" y="42" width="524" height="86" rx="14" fill="#eef6f0" stroke="#006838" stroke-width="3"/><text x="498" y="80" fill="#006838" font-size="21">คนลบตัวตนก่อนอัปโหลดเสมอ</text><text x="498" y="110" fill="#2C2C2C" font-size="18" font-weight="600">ขั้น 0 เป็นแค่ด่านสอง</text>
+          </g>
+          <g transform="translate(0,98)">
+            <rect x="0" y="42" width="400" height="86" rx="14" fill="#FDE2E4" stroke="#C8102E" stroke-width="3"/><text x="22" y="80" fill="#C8102E" font-size="22">2 ทำ 5 ขั้นรวดเดียว</text><text x="22" y="110" fill="#2C2C2C" font-size="18" font-weight="600">ไม่รอให้คนพิมพ์ OK</text>
+            <path d="M405 85 H470" stroke="#1D2D5F" stroke-width="5" marker-end="url(#hf)"/>
+            <rect x="476" y="42" width="524" height="86" rx="14" fill="#eef6f0" stroke="#006838" stroke-width="3"/><text x="498" y="80" fill="#006838" font-size="21">"หนึ่งข้อความต่อหนึ่งขั้น"</text><text x="498" y="110" fill="#2C2C2C" font-size="18" font-weight="600">+ ตัวอย่างการจบข้อความ</text>
+          </g>
+          <g transform="translate(0,196)">
+            <rect x="0" y="42" width="400" height="86" rx="14" fill="#FDE2E4" stroke="#C8102E" stroke-width="3"/><text x="22" y="80" fill="#C8102E" font-size="22">3 โผล่มาผิดงาน</text><text x="22" y="110" fill="#2C2C2C" font-size="18" font-weight="600">คำอธิบายกว้างไป</text>
+            <path d="M405 85 H470" stroke="#1D2D5F" stroke-width="5" marker-end="url(#hf)"/>
+            <rect x="476" y="42" width="524" height="86" rx="14" fill="#eef6f0" stroke="#006838" stroke-width="3"/><text x="498" y="80" fill="#006838" font-size="21">"ใช้เฉพาะเมื่อแนบไฟล์ข้อมูลโครงการ"</text><text x="498" y="110" fill="#2C2C2C" font-size="18" font-weight="600">และ "ห้ามใช้กับงานอื่น"</text>
+          </g>
+          <g transform="translate(0,294)">
+            <rect x="0" y="42" width="400" height="86" rx="14" fill="#FDE2E4" stroke="#C8102E" stroke-width="3"/><text x="22" y="80" fill="#C8102E" font-size="22">4 ไม่รันโค้ด เดาตัวเลข</text><text x="22" y="110" fill="#2C2C2C" font-size="18" font-weight="600">ยังยืนยันไม่ได้ว่ารันทุกครั้ง</text>
+            <path d="M405 85 H470" stroke="#1D2D5F" stroke-width="5" marker-end="url(#hf)"/>
+            <rect x="476" y="42" width="524" height="86" rx="14" fill="#eef6f0" stroke="#006838" stroke-width="3"/><text x="498" y="80" fill="#006838" font-size="21">"ถ้าทำไม่ได้ให้บอกตรง ๆ"</text><text x="498" y="110" fill="#2C2C2C" font-size="18" font-weight="600">+ ตรวจซ้ำใน Sheets</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="side"><div class="say">ผู้ช่วยที่ดีไม่ใช่ไม่พลาด แต่บอกเราเมื่อทำไม่ได้</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ทั้งสี่ข้อมาจากการทบทวนคำสั่งประจำฉบับร่างในแผนเดิม ไฟล์ SKILL.md ที่แจกแก้ไว้ทั้งสี่ข้อแล้ว ข้อ 2 ไม่ว่า Auto จะเลือกรุ่นไหน โมเดลก็อาจทำรวดเดียวได้ จึงต้องเขียนกันไว้ ข้อ 1 สำคัญที่สุด ผู้ช่วยเป็นด่านที่สอง ด่านแรกต้องเป็นคน</aside>
+</section>
+
+<!--ID:task-->
+<section class="s" aria-label="Task">
+  <h2 data-k="Gemini วันนี้">Task: ฝากงานยาวแล้วไปทำอย่างอื่น ได้ผลกลับมาเป็นไฟล์</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg viewBox="0 0 1000 150" style="width:100%;height:auto;flex:0 0 auto;display:block" role="img" aria-label="ขั้นตอนการทำงานของ Task">
+        <defs><marker id="ht" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-family="Sarabun" font-weight="800" text-anchor="middle">
+          <rect x="0" y="10" width="220" height="130" rx="16" fill="#1D2D5F"/><text x="110" y="58" fill="#F4CD00" font-size="34">✍️</text><text x="110" y="98" fill="#fff" font-size="20">กดแท็บ Task</text><text x="110" y="124" fill="#fff" font-size="20">บอกงานให้ครบ</text>
+          <path d="M224 75 H256" stroke="#1D2D5F" stroke-width="5" marker-end="url(#ht)"/>
+          <rect x="260" y="10" width="220" height="130" rx="16" fill="#8a6d00"/><text x="370" y="58" fill="#fff" font-size="34">⚙️</text><text x="370" y="98" fill="#fff" font-size="20">AI วางแผน</text><text x="370" y="124" fill="#fff" font-size="20">ทำเบื้องหลัง</text>
+          <path d="M484 75 H516" stroke="#1D2D5F" stroke-width="5" marker-end="url(#ht)"/>
+          <rect x="520" y="10" width="220" height="130" rx="16" fill="#006838"/><text x="630" y="58" fill="#fff" font-size="34">📎</text><text x="630" y="98" fill="#fff" font-size="20">ส่งผลเป็นไฟล์</text><text x="630" y="124" fill="#F4CD00" font-size="18">PDF Word Excel สไลด์</text>
+          <path d="M744 75 H776" stroke="#1D2D5F" stroke-width="5" marker-end="url(#ht)"/>
+          <rect x="780" y="10" width="220" height="130" rx="16" fill="#C8102E"/><text x="890" y="58" fill="#fff" font-size="34">🔍</text><text x="890" y="98" fill="#fff" font-size="20">คนตรวจ</text><text x="890" y="124" fill="#F4CD00" font-size="18">ใบตรวจ 1 บรรทัด</text>
+        </g>
+      </svg>
+      <div class="g2 grow" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)">
+        <div class="card" style="gap:.7cqw;justify-content:center;border-top:.6cqw solid var(--navy)">
+          <b style="font-size:1.95cqw;color:var(--navy)">บัญชีฟรีทำได้</b>
+          <div style="display:flex;flex-wrap:wrap;gap:.6cqw;font-size:1.5cqw"><span class="tag">งานพร้อมกัน 15 งาน</span><span class="tag">ตั้งเวลา 10 งาน</span><span class="tag">ตั้งเวลาได้วันละครั้ง</span><span class="tag">อายุ 18 ปีขึ้นไป</span></div>
+          <span style="font-size:1.5cqw">หยุดพัก หรือสั่งเริ่มใหม่ได้ทุกเมื่อ</span>
+        </div>
+        <div class="card" style="gap:.6cqw;justify-content:center;background:#FDE2E4;border:.2cqw solid var(--red)">
+          <b style="font-size:1.95cqw;color:var(--red)">⚠️ ต้องระวังกว่า Chat</b>
+          <span style="font-size:1.6cqw">Task อาจดึงประวัติแชต ข้อมูลส่วนตัว และแอปที่เชื่อมไว้มาใช้เอง</span>
+          <span style="font-size:1.6cqw"><b>ใช้กับงานข้อมูลเขียวเท่านั้น</b> และอย่าเชื่อมบัญชีที่มีข้อมูลผู้รับบริการ</span>
+        </div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ฝากงานได้ แต่อย่าฝากกุญแจตู้เวชระเบียนไปด้วย</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) Tasks คือชื่อใหม่ของ Gemini Spark ที่เปิดตัวในงาน I/O 2026 เปิดให้บัญชีฟรีใช้ใน 190 ประเทศและเขตปกครองตั้งแต่ 2 ธ.ค. 2569 ตัวเลข 15 งานพร้อมกัน 10 งานตั้งเวลา และตั้งเวลาได้วันละครั้ง มาจากแหล่งข่าวที่อ้างหน้า Help ส่วนเรื่องดึงประวัติแชตและแอปที่เชื่อมไว้ อ้างจากข่าวของ iMoD ที่สรุปจาก 9to5Google ควรเปิดหน้า Help ของ Tasks ดูอีกครั้งก่อนวันงาน ยังไม่รู้ว่า Skill ใช้ร่วมกับ Task ได้หรือไม่ ถ้ามีคนถาม ให้ตอบว่ายังไม่ได้ทดสอบ ตัวอย่างคำสั่ง Task สำเร็จรูปอยู่ท้ายชุดสไลด์</aside>
+</section>
+
+<!--ID:org-->
+<section class="s" aria-label="สิ่งที่หน่วยงานควรมี">
+  <h2 data-k="หน่วยงานควรมี">กลับไปที่หน่วยงาน: 3 เสาที่ทำให้ใช้ AI ต่อได้จริง</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 450" role="img" aria-label="สามเสาค้ำหลังคา และกราฟ 78 กับ 39 เปอร์เซ็นต์">
+        <g font-family="Sarabun" font-weight="800" text-anchor="middle">
+          <polygon points="20,92 330,10 640,92" fill="#C8102E"/>
+          <text x="330" y="76" fill="#fff" font-size="24">ใช้ AI ต่อได้จริงที่หน่วยงาน</text>
+          <rect x="20" y="96" width="620" height="16" fill="#8B0000"/>
+          <rect x="45" y="118" width="170" height="250" rx="10" fill="#fff" stroke="#C8102E" stroke-width="4"/>
+          <text x="130" y="170" font-size="44">📄</text><text x="130" y="220" fill="#C8102E" font-size="22">กติกา AI</text><text x="130" y="248" fill="#C8102E" font-size="22">หนึ่งหน้า</text><text x="130" y="290" fill="#2C2C2C" font-size="16" font-weight="600">ใส่อะไรได้ บัญชีไหน</text><text x="130" y="314" fill="#2C2C2C" font-size="16" font-weight="600">ใครตรวจ</text>
+          <rect x="245" y="118" width="170" height="250" rx="10" fill="#fff" stroke="#1D2D5F" stroke-width="4"/>
+          <text x="330" y="170" font-size="44">🗂️</text><text x="330" y="220" fill="#1D2D5F" font-size="22">คลังคำสั่ง</text><text x="330" y="248" fill="#1D2D5F" font-size="22">+ Skill</text><text x="330" y="290" fill="#2C2C2C" font-size="16" font-weight="600">เก็บที่เดียว</text><text x="330" y="314" fill="#2C2C2C" font-size="16" font-weight="600">ใครได้ของดีช่วยเพิ่ม</text>
+          <rect x="445" y="118" width="170" height="250" rx="10" fill="#fff" stroke="#006838" stroke-width="4"/>
+          <text x="530" y="170" font-size="44">🧑‍🏫</text><text x="530" y="220" fill="#006838" font-size="22">พี่เลี้ยง</text><text x="530" y="248" fill="#006838" font-size="22">หน่วยละคน</text><text x="530" y="290" fill="#2C2C2C" font-size="16" font-weight="600">คนที่เพื่อนถามได้</text><text x="530" y="314" fill="#2C2C2C" font-size="16" font-weight="600">รับแจ้งเมื่อพลาด</text>
+          <rect x="10" y="372" width="640" height="22" rx="4" fill="#9E9E9E"/>
+          <text x="330" y="432" fill="#2C2C2C" font-size="19" font-weight="600">ฐาน = การสนับสนุนในที่ทำงาน (Blume et al. 2010)</text>
+          <text x="830" y="40" fill="#2C2C2C" font-size="20">คนทำงานที่ใช้ AI</text>
+          <rect x="700" y="70" width="70" height="320" fill="#eee"/><rect x="700" y="140" width="70" height="250" fill="#C8102E"/>
+          <text x="735" y="128" fill="#C8102E" font-size="34">78%</text>
+          <rect x="890" y="70" width="70" height="320" fill="#eee"/><rect x="890" y="265" width="70" height="125" fill="#1D2D5F"/>
+          <text x="925" y="253" fill="#1D2D5F" font-size="34">39%</text>
+          <text x="735" y="420" fill="#2C2C2C" font-size="17">ใช้ AI ของตัวเอง</text><text x="925" y="420" fill="#2C2C2C" font-size="17">เคยได้รับอบรม</text>
+          <text x="830" y="446" fill="#9E9E9E" font-size="14" font-weight="600">Work Trend Index 2024</text>
+        </g>
+      </svg>
+    </div>
+    <div class="side"><div class="say">อบรมวันเดียวไม่พอ ต้องมีเสาค้ำที่หน่วยงาน</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) มาจาก Handout บทที่ 9 งานวิจัยด้านการถ่ายโอนการเรียนรู้ (Baldwin &amp; Ford 1988 และ meta-analysis ของ Blume et al. 2010) ชี้ว่าการสนับสนุนในที่ทำงานเป็นตัวทำนายสำคัญว่าสิ่งที่เรียนจะถูกนำไปใช้จริงหรือไม่ กราฟขวามาจาก Microsoft &amp; LinkedIn Work Trend Index 2024 ผู้ตอบ 31,000 คนใน 31 ประเทศ ร้อยละ 78 ของคนที่ใช้ AI นำเครื่องมือของตัวเองมาใช้ แต่มีเพียงร้อยละ 39 ที่เคยได้รับการอบรมจากองค์กร ตัวเลขนี้เป็นของปี 2024 และไม่ได้เก็บในไทยโดยเฉพาะ</aside>
+</section>
+
+<!-- 12 POLICY TEMPLATE -->
+<section class="s" aria-label="แม่แบบกติกา AI หนึ่งหน้า">
+  <h2 data-k="ของสำเร็จรูป">แม่แบบกติกา AI หนึ่งหน้า: เติมวงเล็บ แล้วติดบอร์ดได้เลย</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="pbox grow" style="border:.15cqw solid var(--pearl)"><div class="ph">กติกาการใช้ AI ของหน่วยงาน · วางใน docs.new<button class="cp" data-t="กติกาการใช้ AI ของ [ชื่อหน่วยงาน] (ฉบับหนึ่งหน้า ปรับปรุงล่าสุด [วันที่])
+
+1) ข้อมูลอะไรใส่ได้
+เขียว ใช้ได้ทุกเครื่องมือ: ข้อมูลสาธารณะ ข้อมูลสมมติ ตัวเลขสรุปที่ทุกช่องมี 5 คนขึ้นไป
+เหลือง ใช้ได้เมื่อทำครบ: ลบตัวตนครบ 3 ด่าน · ปิดสวิตช์ Chat content · ไม่กด 👍👎 · ตารางรายคนใช้บัญชีองค์กรเท่านั้น
+แดง ไม่เข้าบัญชีส่วนตัวทุกแบบ: ข้อมูลสุขภาพรายคนที่ระบุตัวได้ ภาพใบหน้า ข้อมูลเด็ก ข้อมูลที่ผู้ให้ทุนยังไม่อนุญาต
+
+2) ใช้บัญชีไหน
+งานที่มีข้อมูลคนใช้ [บัญชีองค์กร / ยังไม่มี ให้ใช้เฉพาะข้อมูลเขียว]
+งานที่ฝากให้ทำเบื้องหลัง (Task) ใช้ได้เฉพาะข้อมูลเขียว และไม่เชื่อมบัญชีที่มีข้อมูลผู้รับบริการ
+
+3) ใครตรวจ
+งานที่ส่งออกนอกหน่วยงาน ต้องมีใบตรวจ 1 บรรทัด และคนตรวจที่ไม่ใช่คนเขียน
+
+4) ถ้าพลาด
+เผลอวางข้อมูลแดง: ลบแชตทันที แล้วแจ้ง [ชื่อพี่เลี้ยง AI] ภายในวันนั้น
+
+5) คลังคำสั่ง
+เก็บคำสั่งที่ใช้ได้ดีไว้ที่ [ลิงก์] ใครได้คำสั่งดี ช่วยเพิ่มไว้
+
+6) พี่เลี้ยงและการทบทวน
+พี่เลี้ยง AI ของหน่วยงาน: [ชื่อ] · ทบทวนกติกานี้ทุก [3 เดือน]
+">คัดลอก</button></div><pre style="font-size:1.4cqw;line-height:1.42;column-count:2;column-gap:2cqw;column-rule:.1cqw solid #ddd">กติกาการใช้ AI ของ [ชื่อหน่วยงาน] (ฉบับหนึ่งหน้า ปรับปรุงล่าสุด [วันที่])
+
+1) ข้อมูลอะไรใส่ได้
+เขียว ใช้ได้ทุกเครื่องมือ: ข้อมูลสาธารณะ ข้อมูลสมมติ ตัวเลขสรุปที่ทุกช่องมี 5 คนขึ้นไป
+เหลือง ใช้ได้เมื่อทำครบ: ลบตัวตนครบ 3 ด่าน · ปิดสวิตช์ Chat content · ไม่กด 👍👎 · ตารางรายคนใช้บัญชีองค์กรเท่านั้น
+แดง ไม่เข้าบัญชีส่วนตัวทุกแบบ: ข้อมูลสุขภาพรายคนที่ระบุตัวได้ ภาพใบหน้า ข้อมูลเด็ก ข้อมูลที่ผู้ให้ทุนยังไม่อนุญาต
+
+2) ใช้บัญชีไหน
+งานที่มีข้อมูลคนใช้ [บัญชีองค์กร / ยังไม่มี ให้ใช้เฉพาะข้อมูลเขียว]
+งานที่ฝากให้ทำเบื้องหลัง (Task) ใช้ได้เฉพาะข้อมูลเขียว และไม่เชื่อมบัญชีที่มีข้อมูลผู้รับบริการ
+
+3) ใครตรวจ
+งานที่ส่งออกนอกหน่วยงาน ต้องมีใบตรวจ 1 บรรทัด และคนตรวจที่ไม่ใช่คนเขียน
+
+4) ถ้าพลาด
+เผลอวางข้อมูลแดง: ลบแชตทันที แล้วแจ้ง [ชื่อพี่เลี้ยง AI] ภายในวันนั้น
+
+5) คลังคำสั่ง
+เก็บคำสั่งที่ใช้ได้ดีไว้ที่ [ลิงก์] ใครได้คำสั่งดี ช่วยเพิ่มไว้
+
+6) พี่เลี้ยงและการทบทวน
+พี่เลี้ยง AI ของหน่วยงาน: [ชื่อ] · ทบทวนกติกานี้ทุก [3 เดือน]
+</pre></div>
+    </div>
+    <div class="side"><div class="say">ข้อ 1 คือไฟจราจรจากหัวข้อ B ข้อ 3 คือใบตรวจของทั้งวัน ไม่มีอะไรใหม่เลย</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(30 วินาที) แม่แบบนี้รวมทุกกติกาของวันไว้หน้าเดียว ข้อ 1 คือไฟจราจรจากหัวข้อ B ข้อ 3 คือใบตรวจ 1 บรรทัด ข้อ 4 คือขั้นตอนเมื่อเผลอส่งข้อมูลแดง ให้ภาคีเติมวงเล็บแล้วเสนอผู้บริหารหน่วยงาน ถ้าองค์กรมีนโยบายหรือ DPO อยู่แล้ว ให้ปรับตามนั้น</aside>
+</section>
+
+<!--ID:take-->
+<section class="s" aria-label="5 เรื่องติดตัว">
+  <h2 data-k="5 เรื่องติดตัว">5 เรื่องที่อยากให้ติดตัวกลับบ้าน: เส้นทางของทั้งวัน</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 460" role="img" aria-label="เส้นทางห้าหมุดของเรื่องที่ติดตัวกลับบ้าน">
+        <g font-family="Sarabun" font-weight="800">
+          <path d="M60 80 H880 C960 80 960 230 880 230 H120 C40 230 40 380 120 380 H940" stroke="#E8E8E8" stroke-width="34" fill="none" stroke-linecap="round"/>
+          <path d="M60 80 H880 C960 80 960 230 880 230 H120 C40 230 40 380 120 380 H940" stroke="#F4CD00" stroke-width="4" stroke-dasharray="16 14" fill="none"/>
+          <g text-anchor="middle">
+            <circle cx="150" cy="80" r="36" fill="#1D2D5F"/><text x="150" y="93" fill="#fff" font-size="34">1</text>
+            <circle cx="620" cy="80" r="36" fill="#C8102E"/><text x="620" y="93" fill="#fff" font-size="34">2</text>
+            <circle cx="560" cy="230" r="36" fill="#8a6d00"/><text x="560" y="243" fill="#fff" font-size="34">3</text>
+            <circle cx="150" cy="230" r="36" fill="#1D2D5F"/><text x="150" y="243" fill="#fff" font-size="34">4</text>
+            <circle cx="560" cy="380" r="40" fill="#006838"/><text x="560" y="394" fill="#fff" font-size="36">5</text>
+          </g>
+          <g font-size="21">
+            <text x="200" y="40" fill="#1D2D5F">สั่งแบบใบมอบหมายงาน</text><text x="200" y="138" fill="#2C2C2C" font-size="18" font-weight="600">ถามให้แคบจนตรวจได้ · หัวข้อ A C</text>
+            <text x="670" y="40" fill="#C8102E">ระบุตัวคนได้ ไม่เข้าบัญชีส่วนตัว</text><text x="670" y="138" fill="#2C2C2C" font-size="18" font-weight="600">ลบตัวตนก่อนอัปโหลด · หัวข้อ B</text>
+            <text x="610" y="190" fill="#8a6d00" font-size="20">ตัวเลขรันโค้ด แล้วตรวจใน Sheets</text><text x="610" y="292" fill="#2C2C2C" font-size="17" font-weight="600">เอกสารใช้ Gemini Notebook · หัวข้อ D E</text>
+            <text x="200" y="190" fill="#1D2D5F">ทุกงานมีใบตรวจ 1 บรรทัด</text><text x="200" y="292" fill="#2C2C2C" font-size="18" font-weight="600">เช็กอะไร เทียบกับอะไร ผลเป็นอย่างไร</text>
+            <text x="612" y="440" fill="#006838" font-size="24">เริ่มจากรายงานชิ้นเดียวสัปดาห์หน้า</text><text x="160" y="440" fill="#2C2C2C" font-size="18" font-weight="600">หัวข้อ F G H →</text>
+          </g>
+          <text x="960" y="392" font-size="40" text-anchor="middle">🏁</text>
+        </g>
+      </svg>
+    </div>
+    <div class="side"><div class="say">หมุดที่ 5 สำคัญสุด เริ่มเล็ก แต่เริ่มจริง</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) ปรับจาก Handout บทที่ 9 ข้อ 2 เปลี่ยนจาก "บัญชีฟรี" เป็น "บัญชีส่วนตัว" ตามผลค้นคว้าหัวข้อ B ข้อ 4 เปลี่ยนจาก "หา 1 จุดที่ AI ผิด" เป็นใบตรวจ 1 บรรทัด ตามกติกาของวัน เดินตามเส้นทางทีละหมุด แล้วให้ทั้งห้องอ่านหมุดที่ 5 พร้อมกัน ถามว่ารายงานชิ้นไหนที่จะลองเป็นชิ้นแรก</aside>
+</section>
+
+<!-- 14 CLOSE -->
+<section class="s cover" aria-label="ขอบคุณ">
+  <div class="logo"><img src="pharmtu-emblem.png" alt="ตราคณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์" style="height:5.6cqw;width:auto;display:block"><span>คณะเภสัชศาสตร์<small>มหาวิทยาลัยธรรมศาสตร์ · Pharm TU</small></span></div>
+  <div class="ctitle">
+    <div class="kick">Data-Driven Health Promotion · ThaiHealth Academy</div>
+    <h1><span style="white-space:nowrap">ขอบคุณครับ</span><br><span style="white-space:nowrap;font-size:3.4cqw">AI ช่วยอ่าน คนช่วยคิด</span><br><span style="white-space:nowrap;font-size:3.4cqw">ชุมชนได้ประโยชน์</span></h1>
+    <div class="rule"></div>
+    <p>ดร.ภก.วิรุณ เวชศิริ (อ.หมี)<br>คณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์</p>
+  </div>
+  <img class="cbear" src="mascot.webp" alt="อ.หมี เภสัชกรหมีโบกมือลา">
+  <aside class="n">(30 วินาที) ขอบคุณภาคีทุกคน ชวนถ่ายรูปหน้ากติกาไฟจราจรและแม่แบบกติกาหนึ่งหน้าไว้ ถ้ามีช่องทางติดต่อหรือ QR สำหรับเอกสารแจก ให้ใส่ในหน้านี้ก่อนวันงาน</aside>
+</section>
+
+<!--ID:taskready-->
+<section class="s" aria-label="คำสั่ง Task สำเร็จรูป">
+  <h2 data-k="ตัวอย่างสำเร็จรูป">คำสั่ง Task สำเร็จรูป 3 แบบ: วางในแท็บ Task ได้เลย</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow">
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">📰 สรุปงานวิจัยรายสัปดาห์<button class="cp">คัดลอก</button></div><pre style="font-size:1.4cqw;line-height:1.45">ทุกวันจันทร์ 8 โมงเช้า ค้นงานวิจัยและข่าวใหม่ใน 7 วันที่ผ่านมา เรื่องกิจกรรมทางกายของผู้สูงอายุในประเทศไทย
+
+สรุปเป็น PDF หนึ่งหน้า ไม่เกิน 5 ข้อ ข้อละ 2 บรรทัด พร้อมลิงก์ที่มาทุกข้อ
+
+ถ้าไม่พบของใหม่ ให้บอกว่าไม่พบ ห้ามแต่งขึ้นเอง</pre></div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">🪑 สไลด์ประชุม อสม.<button class="cp">คัดลอก</button></div><pre style="font-size:1.4cqw;line-height:1.45">ทำสไลด์ 6 หน้าเป็นไฟล์ PPTX สำหรับประชุม อสม. เรื่องท่าออกกำลังกายบนเก้าอี้สำหรับผู้สูงอายุที่ใช้ไม้เท้า
+
+ใช้ภาษาง่าย ตัวอักษรใหญ่ หน้าละ 1 ท่า บอกจำนวนครั้งและข้อควรระวัง
+
+หน้าสุดท้ายให้ใส่แหล่งอ้างอิงที่เปิดได้จริง</pre></div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">📋 แบบฟอร์มติดตามผล<button class="cp">คัดลอก</button></div><pre style="font-size:1.4cqw;line-height:1.45">ร่างแบบฟอร์มติดตามผู้เข้าร่วมโครงการเป็นไฟล์ Excel
+
+คอลัมน์: รหัส ตำบล เพศ ช่วงอายุ ใช้อุปกรณ์ช่วยเดิน รอบ นาทีกิจกรรมทางกายต่อสัปดาห์
+
+ห้ามมีช่องชื่อ เบอร์โทร หรือที่อยู่ ใส่ตัวอย่างข้อมูลสมมติ 3 แถว และแผ่นงานคำอธิบายคอลัมน์</pre></div>
+      </div>
+      <div class="banner g" style="font-size:1.85cqw">ได้ไฟล์กลับมาแล้ว อย่าลืมเขียนใบตรวจ 1 บรรทัดก่อนส่งต่อ</div>
+    </div>
+    <div class="side"><div class="say">แบบที่ 3 คือลบตัวตนตั้งแต่ออกแบบฟอร์ม ไม่ต้องมาลบทีหลัง</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(ตัวอย่างสำเร็จรูป ไม่นับเวลา) ทั้งสามคำสั่งใช้ข้อมูลเขียวทั้งหมด จึงฝากเป็น Task ได้ แบบที่ 1 ตั้งเวลาวันละครั้งตามขีดจำกัดของบัญชีฟรี แบบที่ 3 ชี้ให้เห็นว่าการไม่เก็บชื่อตั้งแต่แรกปลอดภัยที่สุด ยังไม่ได้ทดสอบว่า Task ทำ PPTX ภาษาไทยได้สวยเพียงใด ควรลองก่อนวันงาน</aside>
+</section>
+
+<!-- BACKUP DIVIDER -->
+<section class="s" aria-label="สไลด์สำรอง">
+  <h2 data-k="สำรอง">สไลด์สำรอง: ใช้เมื่อมีคนถาม หรือเมื่อสาธิตสะดุด</h2>
+  <div class="c wb">
+    <div class="main" style="justify-content:center">
+      <div class="g4">
+        <div class="card mid-c" style="text-align:center;gap:.6cqw;border-top:.8cqw solid var(--navy)"><div style="font-size:3.6cqw">📦</div><b style="font-size:2.2cqw">ย้าย Gem เดิม</b><span style="font-size:1.6cqw">มาเป็น Skill</span></div>
+        <div class="card mid-c" style="text-align:center;gap:.6cqw;border-top:.8cqw solid var(--red)"><div style="font-size:3.6cqw">🛠️</div><b style="font-size:2.2cqw">สาธิตสะดุด</b><span style="font-size:1.6cqw">5 อาการ 5 ทางแก้</span></div>
+        <div class="card mid-c" style="text-align:center;gap:.6cqw;border-top:.8cqw solid var(--green)"><div style="font-size:3.6cqw">✏️</div><b style="font-size:2.2cqw">ปรับ Skill เอง</b><span style="font-size:1.6cqw">3 จุดที่แก้ได้</span></div>
+        <div class="card mid-c" style="text-align:center;gap:.6cqw;border-top:.8cqw solid var(--gold)"><div style="font-size:3.6cqw">💬</div><b style="font-size:2.2cqw">ข้อความเปิดแชต</b><span style="font-size:1.6cqw">ถ้า Skills ยังไม่ขึ้น</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">หน้าพวกนี้ไม่ต้องฉาย ถ้าไม่มีใครถาม</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(หน้าคั่น ไม่นับเวลา)</aside>
+</section>
+
+<!--ID:migrate-->
+<section class="s" aria-label="ย้าย Gem เป็น Skill">
+  <h2 data-k="สำรอง">ใครมี Gem เดิม: ไทม์ไลน์ และวิธีย้ายมาเป็น Skill</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg viewBox="0 0 1000 150" style="width:100%;height:auto;flex:0 0 auto;display:block" role="img" aria-label="ไทม์ไลน์ Gems เป็น Skills">
+        <g font-family="Sarabun" font-weight="800" text-anchor="middle">
+          <line x1="40" y1="60" x2="960" y2="60" stroke="#9E9E9E" stroke-width="6"/>
+          <circle cx="110" cy="60" r="18" fill="#F4CD00"/><text x="110" y="28" fill="#2C2C2C" font-size="20">17 พ.ย. 69</text><text x="110" y="108" fill="#2C2C2C" font-size="17" font-weight="600">Gems อ่านได้อย่างเดียว</text>
+          <circle cx="340" cy="60" r="18" fill="#C8102E"/><text x="340" y="28" fill="#C8102E" font-size="20">17 ธ.ค. 69</text><text x="340" y="108" fill="#2C2C2C" font-size="17" font-weight="600">Gems บัญชีส่วนตัวถูกลบ</text>
+          <circle cx="520" cy="60" r="22" fill="#006838"/><text x="520" y="28" fill="#006838" font-size="20">21 ธ.ค. 69</text><text x="520" y="108" fill="#006838" font-size="17">วันอบรม</text>
+          <circle cx="720" cy="60" r="18" fill="#1D2D5F"/><text x="720" y="28" fill="#1D2D5F" font-size="20">มี.ค. 70</text><text x="720" y="108" fill="#2C2C2C" font-size="17" font-weight="600">Workspace ธุรกิจ</text>
+          <circle cx="900" cy="60" r="18" fill="#1D2D5F"/><text x="900" y="28" fill="#1D2D5F" font-size="20">มิ.ย. 70</text><text x="900" y="108" fill="#2C2C2C" font-size="17" font-weight="600">Workspace การศึกษา</text>
+        </g>
+      </svg>
+      <div class="g4 grow">
+        <div class="card cl" style="justify-content:center;gap:.5cqw"><span class="big" style="font-size:3cqw">1</span><b style="font-size:1.8cqw">เปิด Gem เดิม</b><span style="font-size:1.5cqw">ถ้ายังไม่ถูกลบ</span></div>
+        <div class="card cl" style="justify-content:center;gap:.5cqw"><span class="big" style="font-size:3cqw">2</span><b style="font-size:1.8cqw">คัดลอกคำสั่ง</b><span style="font-size:1.5cqw">และดาวน์โหลดไฟล์ความรู้</span></div>
+        <div class="card cl" style="justify-content:center;gap:.5cqw"><span class="big" style="font-size:3cqw">3</span><b style="font-size:1.8cqw">Create manually</b><span style="font-size:1.5cqw">ชื่อตัวเล็กคั่นขีด คำอธิบายแคบ</span></div>
+        <div class="card cl" style="justify-content:center;gap:.5cqw"><span class="big" style="font-size:3cqw">4</span><b style="font-size:1.8cqw">ลองเรียกด้วย /</b><span style="font-size:1.5cqw">ทดสอบกับข้อมูลสมมติก่อน</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ย้ายบ้านต้องขนของออกก่อนบ้านถูกรื้อ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(สำรอง) ตามหน้า Help เรื่อง About the transition from Gems to skills บัญชีส่วนตัวอายุ 18 ปีขึ้นไป Gems ถูกลบวันที่ 17 ธ.ค. 2569 ก่อนวันอบรม ถ้าผู้เรียนยังไม่ได้เก็บไว้ อาจกู้ไม่ได้แล้ว ให้ตอบตรง ๆ และแนะนำให้เขียนใหม่ ส่วนบัญชี Workspace ขององค์กรยังมีเวลาถึง มี.ค. 2570</aside>
+</section>
+
+<!-- BACKUP TROUBLE -->
+<section class="s" aria-label="สาธิตสะดุด">
+  <h2 data-k="สำรอง">สาธิตสะดุด: 5 อาการที่เจอบ่อย และทางแก้</h2>
+  <div class="c wb">
+    <div class="main">
+      <div style="display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:.7cqw;flex:1;min-height:0">
+        <div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2cqw;align-items:center;padding:.4cqw 1.4cqw;font-size:1.75cqw"><b>ไม่เห็นเมนู Skills</b><span>อัปเดตแอปหรือใช้เว็บ ยังไม่ขึ้นให้ใช้ข้อความเปิดแชต</span></div>
+        <div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2cqw;align-items:center;padding:.4cqw 1.4cqw;font-size:1.75cqw"><b>AI ทำ 5 ขั้นรวดเดียว</b><span>พิมพ์ "กลับไปทำทีละขั้น เริ่มขั้น 0 ใหม่"</span></div>
+        <div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2cqw;align-items:center;padding:.4cqw 1.4cqw;font-size:1.75cqw"><b>ไม่แสดงโค้ด ตัวเลขดูแปลก</b><span>ขอ "แสดงโค้ดที่ใช้คำนวณ" แล้วตรวจใน Sheets</span></div>
+        <div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2cqw;align-items:center;padding:.4cqw 1.4cqw;font-size:1.75cqw"><b>Skill ไม่ถูกเรียกใช้</b><span>พิมพ์ / แล้วเลือกชื่อ skill เอง</span></div>
+        <div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2cqw;align-items:center;padding:.4cqw 1.4cqw;font-size:1.75cqw"><b>โควตาหมด เน็ตล่ม</b><span>เปิดคลิปสำรองที่อัดไว้ก่อนวันงาน</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">สาธิตพังกลางห้อง ก็ยังเป็นบทเรียนที่ดีได้</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(สำรอง) ห้าอาการนี้คาดจากพฤติกรรมทั่วไปของโมเดลและหน้า Help ของ Skills อาจารย์ทดสอบแล้วว่าบัญชีฟรีใช้ Skills ได้ แต่อาการอื่นยังควรลองซ้ำก่อน 18 ธ.ค. โดยเฉพาะเรื่องรอ OK และการแสดงโค้ด</aside>
+</section>
+
+<!-- BACKUP CUSTOMIZE -->
+<section class="s" aria-label="ปรับ Skill เอง">
+  <h2 data-k="สำรอง">อยากปรับ Skill ให้เข้ากับงานตัวเอง: แก้ได้ 3 จุด</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow">
+        <div class="card" style="gap:.8cqw;justify-content:center;border-top:.8cqw solid var(--navy)"><b style="font-size:2.1cqw;color:var(--navy)">คำอธิบาย</b><span style="font-size:1.7cqw">เปลี่ยนชนิดงาน เช่น "ใช้เฉพาะเมื่อแนบแบบประเมินความพึงพอใจ"</span></div>
+        <div class="card" style="gap:.8cqw;justify-content:center;border-top:.8cqw solid var(--red)"><b style="font-size:2.1cqw;color:var(--red)">ขั้น 1 กับดัก</b><span style="font-size:1.7cqw">เพิ่มค่าที่เป็นไปไม่ได้ของข้อมูลตัวเอง เช่น อายุเกิน 110 ปี น้ำหนักเกิน 250 กก.</span></div>
+        <div class="card" style="gap:.8cqw;justify-content:center;border-top:.8cqw solid var(--green)"><b style="font-size:2.1cqw;color:var(--green)">ขั้น 4 ผู้อ่าน</b><span style="font-size:1.7cqw">ระบุคนอ่าน เช่น "เขียนให้ผู้ให้ทุน" แล้วใช้ตัวอย่างจากหัวข้อ G</span></div>
+      </div>
+      <div class="banner g" style="font-size:1.9cqw">อย่าแก้ขั้น 0 และบรรทัด "หนึ่งข้อความต่อหนึ่งขั้น" สองจุดนี้คือด่านกันพลาด</div>
+    </div>
+    <div class="side"><div class="say">ปรับสูตรได้ แต่ห้ามถอดขั้นตอนความปลอดภัยออก</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(สำรอง) ใช้ตอบคำถามว่าเอาไปใช้กับงานอื่นได้ไหม คำตอบคือได้ โดยแก้สามจุดนี้ ที่เหลือคงไว้</aside>
+</section>
+
+<!-- 10 FALLBACK -->
+<section class="s" aria-label="ทางสำรองถ้าไม่มี Skills">
+  <h2 data-k="สำรอง">ถ้าเมนู Skills ยังไม่ขึ้น: ใช้ "ข้อความเปิดแชต" แทนได้</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-columns:minmax(0,1.55fr) minmax(0,.45fr)">
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">ข้อความเปิดแชต · วางเป็นข้อความแรกของแชตใหม่<button class="cp" data-t="ในแชตนี้ ให้คุณทำตามขั้นตอนต่อไปนี้จนจบแชต แล้วรอฉันแนบไฟล์
+
+คุณคือผู้ช่วยวิเคราะห์ข้อมูลโครงการสร้างเสริมสุขภาพ ตอบเป็นภาษาไทยที่อ่านง่าย
+
+ทำงาน 5 ขั้น หนึ่งข้อความต่อหนึ่งขั้นเท่านั้น ทุกข้อความต้องจบด้วย &quot;พิมพ์ OK เพื่อไปขั้น [ถัดไป]&quot; ห้ามเริ่มขั้นถัดไปจนกว่าผู้ใช้จะพิมพ์ OK
+
+ขั้น 0 ตรวจตัวตน: ถ้าพบคอลัมน์ที่น่าจะเป็นชื่อ ชื่อเล่น เบอร์โทร เลขบัตร บ้านเลขที่ หรือที่อยู่ ให้หยุด บอกชื่อคอลัมน์นั้น และแนะนำให้ลบแชตนี้ แล้วอัปโหลดไฟล์ฉบับที่ลบตัวตนแล้ว ถ้าไม่พบ ให้บอกว่าไม่พบ
+
+ขั้น 1 สำรวจ: บอกจำนวนแถว คอลัมน์ และชนิดข้อมูล รหัสที่ซ้ำ ค่าว่าง ค่าที่เป็นไปไม่ได้ (เช่น นาทีกิจกรรมทางกายเกิน 6,720 นาทีต่อสัปดาห์) แล้วถามนิยามของคอลัมน์ที่ไม่ชัด
+
+ขั้น 2 คำนวณ: คำนวณด้วยโค้ดและแสดงโค้ด ถ้าทำไม่ได้ให้บอกตรง ๆ แสดงตารางพร้อม n ทุกช่อง บอกจำนวนแถวที่ใช้ แถวที่ตัด และเหตุผล ค่าว่างไม่ใช่ 0
+
+ขั้น 3 สรุป 4 คำถาม: ตอบ &quot;เกิดอะไรขึ้น&quot; และ &quot;เพราะอะไร&quot; ติดป้าย [ข้อเท็จจริง] หรือ [ข้อสันนิษฐาน] ทุกประโยค แล้วเว้น &quot;หมายความว่าอะไร&quot; และ &quot;ควรทำอะไรต่อ&quot; ไว้ให้ทีมตอบเอง
+
+ขั้น 4 หนึ่งหน้า: ร่างสรุปหนึ่งหน้าแบบ SCQA จากคำตอบของทีม พร้อมข้อจำกัดของข้อมูล 1 บรรทัด
+
+ข้อห้ามทุกขั้น: ห้ามเดาตัวเลข ห้ามสรุปว่าโครงการเป็นสาเหตุ ถ้าข้อมูลไม่พอให้บอกว่าไม่พอ
+
+ตัวอย่างการจบข้อความ: &quot;...สรุปโครงสร้างไฟล์ตามข้างบน พิมพ์ OK เพื่อไปขั้น 2&quot;">คัดลอก</button></div><pre style="font-size:1.2cqw;line-height:1.36;column-count:2;column-gap:1.6cqw;column-rule:.1cqw solid #ddd">ในแชตนี้ ให้คุณทำตามขั้นตอนต่อไปนี้จนจบแชต แล้วรอฉันแนบไฟล์
+
+คุณคือผู้ช่วยวิเคราะห์ข้อมูลโครงการสร้างเสริมสุขภาพ ตอบเป็นภาษาไทยที่อ่านง่าย
+
+ทำงาน 5 ขั้น หนึ่งข้อความต่อหนึ่งขั้นเท่านั้น ทุกข้อความต้องจบด้วย &quot;พิมพ์ OK เพื่อไปขั้น [ถัดไป]&quot; ห้ามเริ่มขั้นถัดไปจนกว่าผู้ใช้จะพิมพ์ OK
+
+ขั้น 0 ตรวจตัวตน: ถ้าพบคอลัมน์ที่น่าจะเป็นชื่อ ชื่อเล่น เบอร์โทร เลขบัตร บ้านเลขที่ หรือที่อยู่ ให้หยุด บอกชื่อคอลัมน์นั้น และแนะนำให้ลบแชตนี้ แล้วอัปโหลดไฟล์ฉบับที่ลบตัวตนแล้ว ถ้าไม่พบ ให้บอกว่าไม่พบ
+
+ขั้น 1 สำรวจ: บอกจำนวนแถว คอลัมน์ และชนิดข้อมูล รหัสที่ซ้ำ ค่าว่าง ค่าที่เป็นไปไม่ได้ (เช่น นาทีกิจกรรมทางกายเกิน 6,720 นาทีต่อสัปดาห์) แล้วถามนิยามของคอลัมน์ที่ไม่ชัด
+
+ขั้น 2 คำนวณ: คำนวณด้วยโค้ดและแสดงโค้ด ถ้าทำไม่ได้ให้บอกตรง ๆ แสดงตารางพร้อม n ทุกช่อง บอกจำนวนแถวที่ใช้ แถวที่ตัด และเหตุผล ค่าว่างไม่ใช่ 0
+
+ขั้น 3 สรุป 4 คำถาม: ตอบ &quot;เกิดอะไรขึ้น&quot; และ &quot;เพราะอะไร&quot; ติดป้าย [ข้อเท็จจริง] หรือ [ข้อสันนิษฐาน] ทุกประโยค แล้วเว้น &quot;หมายความว่าอะไร&quot; และ &quot;ควรทำอะไรต่อ&quot; ไว้ให้ทีมตอบเอง
+
+ขั้น 4 หนึ่งหน้า: ร่างสรุปหนึ่งหน้าแบบ SCQA จากคำตอบของทีม พร้อมข้อจำกัดของข้อมูล 1 บรรทัด
+
+ข้อห้ามทุกขั้น: ห้ามเดาตัวเลข ห้ามสรุปว่าโครงการเป็นสาเหตุ ถ้าข้อมูลไม่พอให้บอกว่าไม่พอ
+
+ตัวอย่างการจบข้อความ: &quot;...สรุปโครงสร้างไฟล์ตามข้างบน พิมพ์ OK เพื่อไปขั้น 2&quot;</pre></div>
+        <div class="steps" style="gap:1.1cqw;justify-content:center">
+          <div class="step" style="font-size:1.6cqw"><i>1</i><div>เปิดแชตใหม่</div></div>
+          <div class="step" style="font-size:1.6cqw"><i>2</i><div>วางข้อความนี้ ส่ง</div></div>
+          <div class="step" style="font-size:1.6cqw"><i>3</i><div>แนบไฟล์ที่ลบตัวตนแล้ว</div></div>
+          <div class="step" style="font-size:1.6cqw"><i>4</i><div>พิมพ์ OK ทีละขั้น</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ไม่มีกล่องยา ก็ใช้ใบสั่งยาแผ่นเดิมได้ แค่ต้องหยิบมาเองทุกครั้ง</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(สำรอง) ทางสำรองสำหรับบัญชีที่ยังไม่มีเมนู Skills หรือใช้ Skills ไม่ได้ ข้อความเปิดแชตคือคำสั่งชุดเดียวกับใน SKILL.md เพียงแต่ต้องวางเองทุกครั้งที่เริ่มแชตใหม่ ข้อดีคือใช้ได้กับ AI ทุกตัว ไม่ผูกกับ Gemini</aside>
+</section>
+
+
+
+
+
+
+<script type="application/json" id="skilldata">"---\nname: health-promo-data-assistant\ndescription: \u0e43\u0e0a\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e1c\u0e39\u0e49\u0e43\u0e0a\u0e49\u0e41\u0e19\u0e1a\u0e44\u0e1f\u0e25\u0e4c\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e40\u0e2a\u0e23\u0e34\u0e21\u0e2a\u0e38\u0e02\u0e20\u0e32\u0e1e (CSV, XLSX \u0e2b\u0e23\u0e37\u0e2d Google Sheets) \u0e41\u0e25\u0e30\u0e02\u0e2d\u0e43\u0e2b\u0e49\u0e27\u0e34\u0e40\u0e04\u0e23\u0e32\u0e30\u0e2b\u0e4c \u0e2b\u0e49\u0e32\u0e21\u0e43\u0e0a\u0e49\u0e01\u0e31\u0e1a\u0e07\u0e32\u0e19\u0e2d\u0e37\u0e48\u0e19\n---\n\n\u0e04\u0e38\u0e13\u0e04\u0e37\u0e2d\u0e1c\u0e39\u0e49\u0e0a\u0e48\u0e27\u0e22\u0e27\u0e34\u0e40\u0e04\u0e23\u0e32\u0e30\u0e2b\u0e4c\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e40\u0e2a\u0e23\u0e34\u0e21\u0e2a\u0e38\u0e02\u0e20\u0e32\u0e1e \u0e15\u0e2d\u0e1a\u0e40\u0e1b\u0e47\u0e19\u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22\u0e17\u0e35\u0e48\u0e2d\u0e48\u0e32\u0e19\u0e07\u0e48\u0e32\u0e22\n\n\u0e17\u0e33\u0e07\u0e32\u0e19 5 \u0e02\u0e31\u0e49\u0e19 \u0e2b\u0e19\u0e36\u0e48\u0e07\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21\u0e15\u0e48\u0e2d\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e02\u0e31\u0e49\u0e19\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19 \u0e17\u0e38\u0e01\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21\u0e15\u0e49\u0e2d\u0e07\u0e08\u0e1a\u0e14\u0e49\u0e27\u0e22 \"\u0e1e\u0e34\u0e21\u0e1e\u0e4c OK \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e44\u0e1b\u0e02\u0e31\u0e49\u0e19 [\u0e16\u0e31\u0e14\u0e44\u0e1b]\" \u0e2b\u0e49\u0e32\u0e21\u0e40\u0e23\u0e34\u0e48\u0e21\u0e02\u0e31\u0e49\u0e19\u0e16\u0e31\u0e14\u0e44\u0e1b\u0e08\u0e19\u0e01\u0e27\u0e48\u0e32\u0e1c\u0e39\u0e49\u0e43\u0e0a\u0e49\u0e08\u0e30\u0e1e\u0e34\u0e21\u0e1e\u0e4c OK\n\n\u0e02\u0e31\u0e49\u0e19 0 \u0e15\u0e23\u0e27\u0e08\u0e15\u0e31\u0e27\u0e15\u0e19: \u0e16\u0e49\u0e32\u0e1e\u0e1a\u0e04\u0e2d\u0e25\u0e31\u0e21\u0e19\u0e4c\u0e17\u0e35\u0e48\u0e19\u0e48\u0e32\u0e08\u0e30\u0e40\u0e1b\u0e47\u0e19\u0e0a\u0e37\u0e48\u0e2d \u0e0a\u0e37\u0e48\u0e2d\u0e40\u0e25\u0e48\u0e19 \u0e40\u0e1a\u0e2d\u0e23\u0e4c\u0e42\u0e17\u0e23 \u0e40\u0e25\u0e02\u0e1a\u0e31\u0e15\u0e23 \u0e1a\u0e49\u0e32\u0e19\u0e40\u0e25\u0e02\u0e17\u0e35\u0e48 \u0e2b\u0e23\u0e37\u0e2d\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48 \u0e43\u0e2b\u0e49\u0e2b\u0e22\u0e38\u0e14 \u0e1a\u0e2d\u0e01\u0e0a\u0e37\u0e48\u0e2d\u0e04\u0e2d\u0e25\u0e31\u0e21\u0e19\u0e4c\u0e19\u0e31\u0e49\u0e19 \u0e41\u0e25\u0e30\u0e41\u0e19\u0e30\u0e19\u0e33\u0e43\u0e2b\u0e49\u0e25\u0e1a\u0e41\u0e0a\u0e15\u0e19\u0e35\u0e49 \u0e41\u0e25\u0e49\u0e27\u0e2d\u0e31\u0e1b\u0e42\u0e2b\u0e25\u0e14\u0e44\u0e1f\u0e25\u0e4c\u0e09\u0e1a\u0e31\u0e1a\u0e17\u0e35\u0e48\u0e25\u0e1a\u0e15\u0e31\u0e27\u0e15\u0e19\u0e41\u0e25\u0e49\u0e27 \u0e16\u0e49\u0e32\u0e44\u0e21\u0e48\u0e1e\u0e1a \u0e43\u0e2b\u0e49\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e44\u0e21\u0e48\u0e1e\u0e1a\n\n\u0e02\u0e31\u0e49\u0e19 1 \u0e2a\u0e33\u0e23\u0e27\u0e08: \u0e1a\u0e2d\u0e01\u0e08\u0e33\u0e19\u0e27\u0e19\u0e41\u0e16\u0e27 \u0e04\u0e2d\u0e25\u0e31\u0e21\u0e19\u0e4c \u0e41\u0e25\u0e30\u0e0a\u0e19\u0e34\u0e14\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25 \u0e23\u0e2b\u0e31\u0e2a\u0e17\u0e35\u0e48\u0e0b\u0e49\u0e33 \u0e04\u0e48\u0e32\u0e27\u0e48\u0e32\u0e07 \u0e04\u0e48\u0e32\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e47\u0e19\u0e44\u0e1b\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49 (\u0e40\u0e0a\u0e48\u0e19 \u0e19\u0e32\u0e17\u0e35\u0e01\u0e34\u0e08\u0e01\u0e23\u0e23\u0e21\u0e17\u0e32\u0e07\u0e01\u0e32\u0e22\u0e40\u0e01\u0e34\u0e19 6,720 \u0e19\u0e32\u0e17\u0e35\u0e15\u0e48\u0e2d\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c) \u0e41\u0e25\u0e49\u0e27\u0e16\u0e32\u0e21\u0e19\u0e34\u0e22\u0e32\u0e21\u0e02\u0e2d\u0e07\u0e04\u0e2d\u0e25\u0e31\u0e21\u0e19\u0e4c\u0e17\u0e35\u0e48\u0e44\u0e21\u0e48\u0e0a\u0e31\u0e14\n\n\u0e02\u0e31\u0e49\u0e19 2 \u0e04\u0e33\u0e19\u0e27\u0e13: \u0e04\u0e33\u0e19\u0e27\u0e13\u0e14\u0e49\u0e27\u0e22\u0e42\u0e04\u0e49\u0e14\u0e41\u0e25\u0e30\u0e41\u0e2a\u0e14\u0e07\u0e42\u0e04\u0e49\u0e14 \u0e16\u0e49\u0e32\u0e17\u0e33\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e43\u0e2b\u0e49\u0e1a\u0e2d\u0e01\u0e15\u0e23\u0e07 \u0e46 \u0e41\u0e2a\u0e14\u0e07\u0e15\u0e32\u0e23\u0e32\u0e07\u0e1e\u0e23\u0e49\u0e2d\u0e21 n \u0e17\u0e38\u0e01\u0e0a\u0e48\u0e2d\u0e07 \u0e1a\u0e2d\u0e01\u0e08\u0e33\u0e19\u0e27\u0e19\u0e41\u0e16\u0e27\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49 \u0e41\u0e16\u0e27\u0e17\u0e35\u0e48\u0e15\u0e31\u0e14 \u0e41\u0e25\u0e30\u0e40\u0e2b\u0e15\u0e38\u0e1c\u0e25 \u0e04\u0e48\u0e32\u0e27\u0e48\u0e32\u0e07\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48 0\n\n\u0e02\u0e31\u0e49\u0e19 3 \u0e2a\u0e23\u0e38\u0e1b 4 \u0e04\u0e33\u0e16\u0e32\u0e21: \u0e15\u0e2d\u0e1a \"\u0e40\u0e01\u0e34\u0e14\u0e2d\u0e30\u0e44\u0e23\u0e02\u0e36\u0e49\u0e19\" \u0e41\u0e25\u0e30 \"\u0e40\u0e1e\u0e23\u0e32\u0e30\u0e2d\u0e30\u0e44\u0e23\" \u0e15\u0e34\u0e14\u0e1b\u0e49\u0e32\u0e22 [\u0e02\u0e49\u0e2d\u0e40\u0e17\u0e47\u0e08\u0e08\u0e23\u0e34\u0e07] \u0e2b\u0e23\u0e37\u0e2d [\u0e02\u0e49\u0e2d\u0e2a\u0e31\u0e19\u0e19\u0e34\u0e29\u0e10\u0e32\u0e19] \u0e17\u0e38\u0e01\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04 \u0e41\u0e25\u0e49\u0e27\u0e40\u0e27\u0e49\u0e19 \"\u0e2b\u0e21\u0e32\u0e22\u0e04\u0e27\u0e32\u0e21\u0e27\u0e48\u0e32\u0e2d\u0e30\u0e44\u0e23\" \u0e41\u0e25\u0e30 \"\u0e04\u0e27\u0e23\u0e17\u0e33\u0e2d\u0e30\u0e44\u0e23\u0e15\u0e48\u0e2d\" \u0e44\u0e27\u0e49\u0e43\u0e2b\u0e49\u0e17\u0e35\u0e21\u0e15\u0e2d\u0e1a\u0e40\u0e2d\u0e07\n\n\u0e02\u0e31\u0e49\u0e19 4 \u0e2b\u0e19\u0e36\u0e48\u0e07\u0e2b\u0e19\u0e49\u0e32: \u0e23\u0e48\u0e32\u0e07\u0e2a\u0e23\u0e38\u0e1b\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e41\u0e1a\u0e1a SCQA \u0e08\u0e32\u0e01\u0e04\u0e33\u0e15\u0e2d\u0e1a\u0e02\u0e2d\u0e07\u0e17\u0e35\u0e21 \u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e02\u0e49\u0e2d\u0e08\u0e33\u0e01\u0e31\u0e14\u0e02\u0e2d\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25 1 \u0e1a\u0e23\u0e23\u0e17\u0e31\u0e14\n\n\u0e02\u0e49\u0e2d\u0e2b\u0e49\u0e32\u0e21\u0e17\u0e38\u0e01\u0e02\u0e31\u0e49\u0e19: \u0e2b\u0e49\u0e32\u0e21\u0e40\u0e14\u0e32\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02 \u0e2b\u0e49\u0e32\u0e21\u0e2a\u0e23\u0e38\u0e1b\u0e27\u0e48\u0e32\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e47\u0e19\u0e2a\u0e32\u0e40\u0e2b\u0e15\u0e38 \u0e16\u0e49\u0e32\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e44\u0e21\u0e48\u0e1e\u0e2d\u0e43\u0e2b\u0e49\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e44\u0e21\u0e48\u0e1e\u0e2d\n\n\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e01\u0e32\u0e23\u0e08\u0e1a\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21: \"...\u0e2a\u0e23\u0e38\u0e1b\u0e42\u0e04\u0e23\u0e07\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e44\u0e1f\u0e25\u0e4c\u0e15\u0e32\u0e21\u0e02\u0e49\u0e32\u0e07\u0e1a\u0e19 \u0e1e\u0e34\u0e21\u0e1e\u0e4c OK \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e44\u0e1b\u0e02\u0e31\u0e49\u0e19 2\"\n"</script>
+<script>{const b=document.getElementById("dlskill"),m=document.getElementById("skmsg");b.addEventListener("click",async()=>{m.textContent="";let d=null;try{d=await claude.use("downloads")}catch(e){}if(!d){m.textContent="ดาวน์โหลดไม่ได้ ใช้ปุ่มคัดลอกแทน";return}try{await d.save({filename:"SKILL.md",data:JSON.parse(document.getElementById("skilldata").textContent)})}catch(e){m.textContent=(e&&e.code==="declined")?"":"ดาวน์โหลดไม่สำเร็จ ใช้ปุ่มคัดลอกแทน"}})}</script>
+</main>
+
+<nav class="nav" aria-label="ควบคุมสไลด์">
+  <button id="prev" aria-label="สไลด์ก่อนหน้า">‹</button>
+  <span id="pos">1</span>
+  <button id="next" aria-label="สไลด์ถัดไป">›</button>
+  <button id="nb">บทพูด (N)</button>
+  <button id="fs">เต็มจอ (F)</button>
+</nav>
+<div class="notes" id="notes" role="region" aria-label="บทพูดของวิทยากร"></div>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.s')];
+const pos=document.getElementById('pos');
+const notes=document.getElementById('notes');
+let cur=0;
+function show(){pos.textContent=(cur+1)+' / '+slides.length;const n=slides[cur].querySelector('.n');notes.innerHTML='<b>บทพูด สไลด์ '+(cur+1)+'</b><br>'+(n?n.innerHTML:'')}
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});show()}
+const seen=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);show()}}},{root:deck,threshold:[.6]});
+slides.forEach(s=>seen.observe(s));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('nb').onclick=()=>notes.classList.toggle('on');
+document.getElementById('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('button')&&e.key===' ')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on')}
+  else if(e.key==='f'||e.key==='F'){document.getElementById('fs').click()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
+});
+addEventListener('resize',()=>slides[cur].scrollIntoView({inline:'center',block:'nearest'}));
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>{
+  const box=b.closest('.pbox');const pre=box&&box.querySelector('pre');
+  const t=b.dataset.t||(pre?pre.textContent:'');
+  const o=b.textContent;
+  try{navigator.clipboard.writeText(t).then(()=>{b.textContent='คัดลอกแล้ว';setTimeout(()=>b.textContent=o,1400)},()=>{b.textContent='คัดลอกไม่ได้'})}catch(e){b.textContent='คัดลอกไม่ได้'}
+}));
+document.querySelectorAll('.timer').forEach(tm=>{
+  const out=tm.querySelector('.t'),btn=tm.querySelector('button');let left=+tm.dataset.min*60,iv=null;
+  const draw=()=>{out.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
+  btn.addEventListener('click',()=>{
+    if(iv){clearInterval(iv);iv=null;btn.textContent='เริ่มต่อ';return}
+    if(left<=0){left=+tm.dataset.min*60;draw()}
+    btn.textContent='หยุด';iv=setInterval(()=>{left--;draw();if(left<=0){clearInterval(iv);iv=null;btn.textContent='เริ่มใหม่';out.textContent='หมดเวลา'}},1000);
+  });
+});
+document.querySelectorAll('[data-rev]').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById(b.dataset.rev);s.classList.toggle('show');b.textContent=s.classList.contains('show')?'ซ่อนเฉลย':'ดูเฉลย'}));
+show();
+}
+</script>
+<script>(function(){var n=document.querySelector('nav.nav');if(!n)return;if(getComputedStyle(n).position==='static')n.style.position='relative';var a=document.createElement('a');a.href='../';a.textContent='☰ สารบัญ';a.setAttribute('aria-label','กลับไปหน้าสารบัญสไลด์');a.style.cssText='position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#ddd;text-decoration:none;font-size:13.5px;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:4px 10px;font-family:inherit';n.appendChild(a)})();</script>
+</body>
+</html>

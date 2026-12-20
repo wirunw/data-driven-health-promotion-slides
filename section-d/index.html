@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section D · ฝึกที่ 1 ข้อมูลเชิงปริมาณ</title>
+<meta name="claude:search" content="ชุดสไลด์ HTML หัวข้อ D ฝึกวิเคราะห์ข้อมูลเชิงปริมาณ กรณีศึกษาโครงการขยับกายผู้สูงอายุ 4 ตำบล ไฟล์ CSV ให้ดาวน์โหลด ห้องลองทำ 4 สถานี สำรวจ วิเคราะห์ ตรวจใน Google Sheets ทำกราฟ ค่าเฉลี่ยกับมัธยฐาน กับดักข้อมูล หมีเภสัชกรเล่าเรื่อง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching for non-technical health workers, warm and funny, a bear pharmacist narrates
+   IDEA a clinic-poster deck: one concept per board, drawn as a flowchart, an infographic or a mock screen, then a lab to try it
+   PICTURE every slide is mostly picture; mascot and bubble live in a fixed right column so the board is always full
+   COLOUR Pharm TU red header, gold rule, parchment ground; navy and pharmacy green for working parts; green boards = labs
+   TYPE Sarabun 800 titles + Sarabun 400 body, all sizes in container units so a slide scales as one picture
+   LAYOUT 16:9 boards in a horizontal snap scroller; content grid fills header-to-footer; phones shrink the board whole */
+:root{--red:#C8102E;--crim:#8B0000;--gold:#F4CD00;--green:#006838;--sage:#4CAF50;--navy:#1D2D5F;--parch:#FDF8EE;--ink:#2C2C2C;--grey:#9E9E9E;--pearl:#E8E8E8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#1a1a1a;color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23C8102E%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2236%22%20width%3D%229%22%20height%3D%2216%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2227.5%22%20y%3D%2227%22%20width%3D%229%22%20height%3D%2225%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2216%22%20width%3D%229%22%20height%3D%2236%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M12%2026%20L30%2017%20L40%2021%20L53%209%22%20fill%3D%22none%22%20stroke%3D%22%23F4CD00%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%229%22%20r%3D%224%22%20fill%3D%22%23F4CD00%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../dl-shim.js"></script>
+<script src="../gate.js"></script>
+</head>
+<body>
+<style>
+.deck{height:calc(100% - 52px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;counter-reset:pg;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{--sw:min(calc(100vw - 24px),calc((100dvh - 76px)*16/9));flex:0 0 var(--sw);width:var(--sw);aspect-ratio:16/9;align-self:center;margin-inline:calc((100vw - var(--sw))/2);scroll-snap-align:center;background:var(--parch);position:relative;overflow:hidden;container-type:size;counter-increment:pg;border-radius:6px}
+.s::before{content:"";position:absolute;left:0;top:6.2cqw;bottom:2.8cqw;width:.6cqw;background:var(--red)}
+.s::after{content:"คณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์   |   pharm.tu.ac.th   |   " counter(pg);position:absolute;left:0;right:0;bottom:0;height:2.8cqw;background:var(--red);color:#fff;font-size:1.15cqw;display:flex;align-items:center;justify-content:center;white-space:pre}
+.s h2{position:absolute;left:0;right:0;top:0;height:6.2cqw;margin:0;padding:0 17cqw 0 8.4cqw;background:var(--red);color:#fff;font-size:2.75cqw;font-weight:800;line-height:1.1;display:flex;align-items:center;border-bottom:.35cqw solid var(--gold)}
+.s h2::before{content:"";position:absolute;left:1.6cqw;top:50%;transform:translateY(-50%);width:5.2cqw;height:5.2cqw;background:#fff url(pharmtu-emblem.png) center/86% no-repeat;border-radius:.6cqw;border:.15cqw solid var(--gold)}
+.s h2::after{content:attr(data-k);position:absolute;right:1.6cqw;top:50%;transform:translateY(-50%);font-size:1.25cqw;font-weight:600;color:var(--gold);border:.12cqw solid var(--gold);border-radius:99px;padding:.25cqw 1cqw;white-space:nowrap}
+.c{position:absolute;left:3.2cqw;right:2cqw;top:7.6cqw;bottom:3.8cqw;font-size:2cqw;line-height:1.45;display:grid;grid-template-columns:minmax(0,1fr);gap:2cqw}
+.c.wb{grid-template-columns:minmax(0,1fr) 15.5cqw}
+.main{display:flex;flex-direction:column;gap:1.4cqw;height:100%;min-height:0}
+.grow{flex:1;min-height:0}
+.side{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.8cqw;height:100%}
+.bear{width:14.5cqw;height:auto;display:block}
+.say{width:100%;background:#fff;border:.22cqw solid var(--navy);border-radius:1.4cqw;padding:.9cqw 1.1cqw;font-size:1.6cqw;line-height:1.35;color:var(--navy);font-weight:700;position:relative}
+.say::after{content:"";position:absolute;left:50%;bottom:-1.5cqw;border:.8cqw solid transparent;border-top:.8cqw solid var(--navy);transform:translateX(-50%)}
+.c p{margin:0}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.8cqw}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4cqw}
+.fillg{height:100%;align-items:stretch}
+.card{background:#fff;border:.15cqw solid var(--pearl);border-radius:1.2cqw;padding:1.3cqw 1.6cqw;display:flex;flex-direction:column;gap:.6cqw}
+.card.mid-c{justify-content:center}
+.card h3{margin:0;font-size:2.3cqw;line-height:1.2;color:var(--red)}
+.cl{border-left:.6cqw solid var(--red)}
+.big{font-size:6cqw;font-weight:800;line-height:1;color:var(--red);white-space:nowrap}
+.mid{font-size:2.6cqw;font-weight:700;line-height:1.25;color:var(--navy)}
+.sm{font-size:1.45cqw;color:#5b5b5b;line-height:1.4}
+.tag{display:inline-block;font-size:1.4cqw;font-weight:700;padding:.25cqw 1cqw;border-radius:99px;background:var(--navy);color:#fff;white-space:nowrap;align-self:flex-start}
+.tag.g{background:var(--green)}.tag.r{background:var(--red)}.tag.y{background:var(--gold);color:var(--ink)}
+.hl{background:linear-gradient(transparent 55%,rgba(244,205,0,.65) 55%);font-weight:700}
+.banner{background:var(--navy);color:#fff;border-radius:1.2cqw;padding:1.1cqw 1.8cqw;font-size:2.4cqw;font-weight:800;text-align:center;line-height:1.3}
+.banner.r{background:var(--red)}.banner.g{background:var(--green)}
+svg.fl{width:100%;height:100%;display:block;font-family:Sarabun,sans-serif}
+/* labs */
+.lab{background:var(--green)}
+.lab h2{background:var(--green)}
+.lab::before,.lab::after{background:#004d29}
+.lab .c{color:#fff;grid-template-columns:minmax(0,1fr) 15.5cqw}
+.steps{display:flex;flex-direction:column;gap:.9cqw}
+.step{display:flex;gap:1.1cqw;align-items:center;font-size:1.9cqw;line-height:1.35}
+.step>i{flex:none;font-style:normal;width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:1.9cqw;font-weight:800}
+.pbox{background:#fff;color:var(--ink);border-radius:1.1cqw;padding:1cqw 1.3cqw;display:flex;flex-direction:column;gap:.6cqw;min-height:0}
+.pbox .ph{display:flex;justify-content:space-between;align-items:center;gap:1cqw;font-weight:800;color:var(--green);font-size:1.7cqw}
+.pbox pre{margin:0;flex:1;font:1.6cqw/1.45 Sarabun,sans-serif;white-space:pre-wrap;background:#f5f8f6;border-left:.4cqw solid var(--green);padding:.7cqw 1cqw;border-radius:.5cqw;overflow:hidden}
+button{font:inherit;cursor:pointer}
+.cp{flex:none;font-size:1.35cqw;font-weight:800;border:0;border-radius:99px;padding:.5cqw 1.4cqw;background:var(--gold);color:var(--ink);min-height:2.8cqw}
+.rv{border:0;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:800;font-size:1.5cqw;padding:.6cqw 1.6cqw;min-height:3cqw;align-self:flex-start}
+.timer{background:#fff;color:var(--green);border-radius:1.4cqw;padding:1cqw;text-align:center;font-weight:800;width:100%}
+.timer .t{font-size:5cqw;line-height:1;font-variant-numeric:tabular-nums}
+.timer .lb{font-size:1.3cqw;color:#555;font-weight:600}
+.timer button{margin-top:.6cqw;border:0;border-radius:99px;background:var(--green);color:#fff;font-size:1.35cqw;font-weight:700;padding:.45cqw 1.4cqw;min-height:2.8cqw}
+.ans{display:none}.show .ans{display:flex}.show .q{display:none}
+/* mock UI */
+.win{background:#fff;border-radius:1.2cqw;border:.15cqw solid #d6d6d6;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.1);height:100%}
+.win .tb{background:#eef0f2;padding:.6cqw 1.2cqw;font-size:1.3cqw;color:#555;display:flex;gap:.6cqw;align-items:center}
+.win .tb b{width:1cqw;height:1cqw;border-radius:50%;background:#e06c5f;display:inline-block}
+.win .tb b+b{background:#e6c14f}.win .tb b+b+b{background:#69b56a}
+.win .tb span{margin-left:auto}
+.chat{padding:1.2cqw 1.4cqw;display:flex;flex-direction:column;gap:1cqw;flex:1;font-size:1.65cqw;line-height:1.4}
+.u{align-self:flex-end;background:#e3ecfd;border-radius:1.4cqw 1.4cqw .3cqw 1.4cqw;padding:.7cqw 1.2cqw;max-width:86%}
+.a{align-self:flex-start;background:#f3f3f3;border-radius:1.4cqw 1.4cqw 1.4cqw .3cqw;padding:.7cqw 1.2cqw;max-width:92%}
+.a.bad{background:#fde2e4}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:1.25cqw;background:#1d2d5f;color:#e8eef9;border-radius:.6cqw;padding:.7cqw 1cqw;white-space:pre}
+.inp{margin:0 1.2cqw 1.2cqw;border:.15cqw solid #ccc;border-radius:99px;padding:.7cqw 1.2cqw;display:flex;gap:1cqw;align-items:center;font-size:1.5cqw;color:#777}
+.inp .plus{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#eef0f2;display:grid;place-items:center;font-weight:800;color:#333}
+.inp .send{margin-left:auto;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:1.4cqw}
+.mk{position:absolute;width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:1.7cqw;display:grid;place-items:center;box-shadow:0 0 0 .4cqw rgba(200,16,46,.25)}
+.bar{display:grid;grid-template-columns:20cqw minmax(0,1fr) 7cqw;align-items:center;gap:1cqw}
+.bar i{display:block;height:3cqw;border-radius:.4cqw;background:var(--navy);transition:width .6s,background .3s}
+.bar span{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tok{display:inline-block;margin:.25cqw .15cqw;padding:.35cqw .8cqw;border-radius:.5cqw;font-weight:700}
+.k1{background:#fde2e4}.k2{background:#e2ecff}.k3{background:#fff2b3}.k4{background:#dff3e4}
+.tl{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:1.2cqw;height:100%}
+.tl .card{display:grid;grid-template-columns:9cqw minmax(0,1fr);gap:1.4cqw;align-items:center}
+.tl .yr{font-size:3.2cqw;font-weight:800;color:var(--red)}
+/* cover */
+.cover{background:linear-gradient(135deg,var(--red),var(--crim))}
+.cover::before{display:none}
+.cover::after{background:var(--crim)}
+.logo{position:absolute;left:2.4cqw;top:2.2cqw;background:#fff;border:.18cqw solid var(--gold);border-radius:.5cqw;padding:.7cqw 1.2cqw;display:flex;gap:.8cqw;align-items:center;color:var(--red);font-weight:800;font-size:1.6cqw;line-height:1.15}
+.logo .rx{font-size:3cqw;color:var(--green);font-family:Georgia,serif}
+.logo small{display:block;font-weight:500;color:var(--navy);font-size:1.15cqw}
+.ctitle{position:absolute;left:5cqw;top:12cqw;width:62cqw;color:#fff}
+.ctitle .kick{font-size:1.9cqw;color:var(--gold);font-weight:700}
+.ctitle h1{font-size:4.6cqw;line-height:1.12;margin:1.2cqw 0 1.8cqw;font-weight:800;letter-spacing:-.02em}
+.ctitle .rule{height:.4cqw;width:24cqw;background:var(--gold);margin-bottom:1.8cqw}
+.ctitle p{font-size:2cqw;margin:0;line-height:1.5}
+.cbear{position:absolute;right:4cqw;bottom:2.8cqw;height:48cqw;width:auto}
+.agenda{position:absolute;left:5cqw;bottom:5cqw;display:flex;gap:.8cqw;flex-wrap:wrap;width:60cqw}
+.agenda span{background:rgba(255,255,255,.14);border:.12cqw solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:.3cqw 1.1cqw;font-size:1.35cqw;white-space:nowrap}
+/* nav */
+.nav{height:52px;display:flex;align-items:center;justify-content:center;gap:10px;color:#ddd;font-size:14px;padding:0 12px}
+.nav button{min-width:44px;min-height:40px;border:1px solid #555;background:#2a2a2a;color:#fff;border-radius:8px;padding:0 12px}
+.nav button:focus-visible,.cp:focus-visible,.rv:focus-visible,.timer button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#pos{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.notes{position:fixed;left:50%;transform:translateX(-50%);bottom:60px;width:min(780px,calc(100vw - 24px));max-height:40vh;overflow:auto;background:#fffdf3;color:var(--ink);border:2px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+.notes.on{display:block}.notes b{color:var(--red)}
+.n{display:none}
+.big1 .pbox pre{font-size:2.1cqw;line-height:1.4}
+#lab3 .pbox pre{font-size:1.3cqw;line-height:1.26}
+.jobs .card{justify-content:space-between}.jobs .ill{flex:1;display:flex;align-items:center;justify-content:center;transform:scale(1.3)}.jobs .card{overflow:hidden}
+.eqc .card{justify-content:space-between;padding:1.6cqw 1.2cqw}.eqc .mid{font-size:3.2cqw}.eqc .sm{font-size:1.6cqw}
+</style>
+
+<style>
+.sg{border-collapse:collapse;width:100%;font-size:1.3cqw;background:#fff}
+.sg th{background:#f1f3f4;color:#555;font-weight:600;border:.1cqw solid #dadce0;padding:.3cqw .5cqw;text-align:left}
+.sg td{border:.1cqw solid #e3e3e3;padding:.35cqw .5cqw;white-space:nowrap}
+.sg td.x{background:#fde2e4;text-decoration:line-through;color:#a33}
+.sg td.ok{background:#dff3e4;font-weight:700;color:#0b5a32}
+.sg td.w{background:#fff2b3;font-weight:700}
+.sg .rn{background:#f1f3f4;color:#777;text-align:center;width:2.4cqw}
+.tgl{display:inline-block;width:4.6cqw;height:2.4cqw;border-radius:99px;background:#1a73e8;position:relative;flex:none}
+.tgl::after{content:"";position:absolute;top:.3cqw;right:.3cqw;width:1.8cqw;height:1.8cqw;border-radius:50%;background:#fff}
+.tgl.off{background:#bdc1c6}.tgl.off::after{right:auto;left:.3cqw}
+.srt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1cqw;flex:1;min-height:0}
+.srt .it{background:#fff;color:var(--ink);border-radius:1cqw;padding:1cqw 1.2cqw;font-size:2cqw;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between;gap:.4cqw;border-top:.6cqw solid #cfd8d3}
+.srt .it .ans{font-size:1.6cqw;font-weight:800;gap:.5cqw;align-items:center}
+.show .srt .it.G{border-top-color:var(--sage)}.show .srt .it.Y{border-top-color:var(--gold)}.show .srt .it.R{border-top-color:var(--red)}
+.dot{display:inline-block;width:1.4cqw;height:1.4cqw;border-radius:50%;flex:none}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 3cqw minmax(0,1fr);gap:.8cqw;align-items:center}
+.pair .b{background:#fff;color:var(--ink);border-radius:.9cqw;padding:1cqw 1.2cqw;font-size:1.85cqw;line-height:1.4}
+.pair .b.after{background:#e9f7ee;border-left:.5cqw solid var(--sage)}
+.pair i{font-style:normal;text-align:center;color:var(--gold);font-weight:800;font-size:2.4cqw}
+mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padding:0 .2cqw}
+.show mark.t{background:#ffd8dc}
+</style>
+<style>
+.mg td.m{background:#e8eefc;text-align:center;font-weight:700;color:var(--navy)}
+.mg td.c1{background:#ffe9a8}.mg td.c2{background:#ffd0d6}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.1cqw;flex:1;min-height:0}
+.fx .card{padding:.9cqw 1.2cqw;gap:.35cqw}
+.fx .card b{font-size:2.05cqw;color:var(--red);line-height:1.25}
+.fx .ef{font-size:1.65cqw;color:#5b5b5b;line-height:1.35}
+.fx code{display:block;font:1.42cqw/1.4 ui-monospace,Menlo,monospace;background:#f5f8f6;border-left:.35cqw solid var(--green);padding:.45cqw .7cqw;border-radius:.4cqw;overflow-wrap:anywhere}
+.fx .row{display:flex;flex-direction:column;gap:.5cqw;align-items:flex-end;margin-top:auto}
+.fx .row code{align-self:stretch}
+.fx .cp{font-size:1.15cqw;padding:.35cqw 1cqw;min-height:2.4cqw}
+.box6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.2cqw;flex:1;min-height:0}
+.box6 .card{gap:.4cqw;justify-content:center}
+.box6 .n6{width:3.6cqw;height:3.6cqw;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:2cqw;display:grid;place-items:center;flex:none}
+.box6 .hd{display:flex;gap:.9cqw;align-items:center;font-size:2.2cqw;font-weight:800;color:var(--navy);line-height:1.2}
+.box6 .ex{font-size:1.85cqw;color:#444;line-height:1.4}
+.chip{display:inline-block;background:#fff;border:.15cqw solid var(--pearl);border-radius:99px;padding:.45cqw 1.2cqw;font-size:1.9cqw;margin:.3cqw .2cqw;white-space:nowrap}
+.chip b{color:var(--red)}
+</style>
+<style>
+#mm .s2{display:none}#mm.show .s2{display:inline}#mm.show .s1{display:none}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2cqw}
+.st .card{gap:.4cqw;text-align:center;align-items:center}
+.st .min{font-size:3.4cqw;font-weight:800;color:var(--red);line-height:1}
+.dl{display:inline-flex;align-items:center;gap:.8cqw;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:1.9cqw;border-radius:99px;padding:.8cqw 2cqw;min-height:3.4cqw}
+.dl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<main class="deck" id="deck">
+
+<section class="s cover" aria-label="ปก">
+  <div class="logo"><img src="pharmtu-emblem.png" alt="ตราคณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์" style="height:5.6cqw;width:auto;display:block"><span>คณะเภสัชศาสตร์<small>มหาวิทยาลัยธรรมศาสตร์ · Pharm TU</small></span></div>
+  <div class="ctitle">
+    <div class="kick">หลักสูตร Data-Driven Health Promotion · หัวข้อ D · ฝึกที่ 1</div>
+    <h1><span style="white-space:nowrap">วิเคราะห์ข้อมูลเชิงปริมาณ</span><br><span style="white-space:nowrap">โครงการขยับกาย 4 ตำบล</span></h1>
+    <div class="rule"></div>
+    <p>ดร.ภก.วิรุณ เวชศิริ (อ.หมี)<br>ThaiHealth Academy · 21 ธันวาคม 2569 · 50 นาที</p>
+  </div>
+  <div class="agenda"><span>อุ่นเครื่อง 4 เรื่อง</span><span>สถานี 1 สำรวจ</span><span>สถานี 2 วิเคราะห์</span><span>สถานี 3 ตรวจใน Sheets</span><span>สถานี 4 กราฟ</span><span>เฉลยกับดัก</span></div>
+  <img class="cbear" src="mascot.webp" alt="อ.หมี เภสัชกรหมีโบกมือทักทาย">
+  <aside class="n">(30 วินาที) ช่วงบ่ายเริ่มลงมือจริง 50 นาทีนี้ใช้เวลาทำเองราว 33 นาที แบ่งเป็น 4 สถานี ก่อนเริ่มมีอุ่นเครื่อง 4 เรื่องสั้น ๆ ที่ต้องรู้ก่อนเห็นตัวเลข ข้อมูลทั้งหมดเป็นข้อมูลสมมติ จึงเป็นระดับเขียว ใส่ Gemini ได้</aside>
+</section>
+
+<section class="s" aria-label="กรณีศึกษา">
+  <h2 data-k="กรณีศึกษา">กรณีศึกษา: โครงการขยับกายผู้สูงอายุ 4 ตำบล</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="st">
+        <div class="card cl"><b style="font-size:2.4cqw;color:var(--navy)">ตำบล ก</b><span class="min">22</span><span class="sm">คน</span></div>
+        <div class="card cl"><b style="font-size:2.4cqw;color:var(--navy)">ตำบล ข</b><span class="min">22</span><span class="sm">คน</span></div>
+        <div class="card cl"><b style="font-size:2.4cqw;color:var(--navy)">ตำบล ค</b><span class="min">22</span><span class="sm">คน</span></div>
+        <div class="card cl"><b style="font-size:2.4cqw;color:var(--navy)">ตำบล ง</b><span class="min">22</span><span class="sm">คน</span></div>
+      </div>
+      <svg class="fl grow" viewBox="0 0 1000 250" role="img" aria-label="ไทม์ไลน์เก็บข้อมูลก่อนและหลังโครงการ">
+        <defs><marker id="d2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-size="25" text-anchor="middle" font-weight="800">
+          <rect x="10" y="60" width="230" height="110" rx="18" fill="#1D2D5F"/><text x="125" y="105" fill="#F4CD00">รอบก่อน</text><text x="125" y="145" fill="#fff" font-size="22">ถามนาทีต่อสัปดาห์</text>
+          <path d="M242 115 H340" stroke="#1D2D5F" stroke-width="5" marker-end="url(#d2)"/>
+          <rect x="345" y="40" width="310" height="150" rx="18" fill="#006838"/><text x="500" y="100" fill="#fff">กิจกรรมขยับกาย</text><text x="500" y="140" fill="#F4CD00" font-size="22">ที่ศาลาหมู่บ้าน</text>
+          <path d="M657 115 H755" stroke="#1D2D5F" stroke-width="5" marker-end="url(#d2)"/>
+          <rect x="760" y="60" width="230" height="110" rx="18" fill="#1D2D5F"/><text x="875" y="105" fill="#F4CD00">รอบหลัง</text><text x="875" y="145" fill="#fff" font-size="22">ถามคำถามเดิม</text>
+          <text x="500" y="235" fill="#C8102E" font-size="24">คำถามของผู้ให้ทุน: "ผู้สูงอายุขยับกายถึงเกณฑ์มากขึ้นไหม"</text>
+        </g>
+      </svg>
+      <div class="card" style="flex-direction:row;gap:1.2cqw;align-items:center;padding:.8cqw 1.4cqw"><span class="tag g" style="font-size:1.6cqw">ข้อมูลสมมติ · เขียว</span><span style="font-size:1.65cqw">ค่าตั้งต้นออกแบบให้ใกล้ความจริง: ผู้สูงอายุในพื้นที่ถึงเกณฑ์ราวร้อยละ 30–40</span></div>
+    </div>
+    <div class="side"><div class="say">88 คน ข้อมูลไม่เยอะ แต่กับดักเยอะนะครับ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) เล่าเรื่องสั้น ๆ ภาคีทำกิจกรรมขยับกายในสี่ตำบล ตำบลละ 22 คน ถามนาทีกิจกรรมทางกายต่อสัปดาห์ทั้งก่อนและหลัง ค่าตั้งต้นราวร้อยละ 30–40 ออกแบบตามข้อมูลจริง เช่น โครงการของกองทุนสุขภาพตำบลแห่งหนึ่งปีงบ 2567 รายงานว่าผู้สูงอายุในพื้นที่ถึงเกณฑ์เพียงร้อยละ 34 ในกรอบประเมินผลของ CDC (2024) ช่วงนี้อยู่ขั้นที่ 4 คือรวบรวมหลักฐานที่น่าเชื่อถือ ส่วนการสรุปและนำไปใช้อยู่ในหัวข้อ F</aside>
+</section>
+
+<section class="s" aria-label="ไฟล์และคำอธิบายคอลัมน์">
+  <h2 data-k="กรณีศึกษา">ไฟล์ของเรา: 173 แถว 7 คอลัมน์ แบบยาว</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="card grow" style="padding:1.1cqw 1.5cqw;justify-content:center">
+        <table class="sg" style="font-size:1.8cqw;line-height:1.7">
+          <tr><th>คอลัมน์</th><th>ความหมาย</th><th>ค่าที่เป็นไปได้</th></tr>
+          <tr><td><b>A</b> resp_id</td><td>รหัสผู้เข้าร่วม</td><td>A01–D22</td></tr>
+          <tr><td><b>B</b> tambon</td><td>ตำบล</td><td>ก ข ค ง</td></tr>
+          <tr><td><b>C</b> sex</td><td>เพศ</td><td>F หญิง · M ชาย</td></tr>
+          <tr><td><b>D</b> age_group</td><td>ช่วงอายุ</td><td>60-69 · 70-79 · 80+</td></tr>
+          <tr><td><b>E</b> walking_aid</td><td>ใช้อุปกรณ์ช่วยเดิน</td><td>1 ใช้ · 0 ไม่ใช้</td></tr>
+          <tr><td><b>F</b> round</td><td>รอบเก็บข้อมูล</td><td>pre ก่อน · post หลัง</td></tr>
+          <tr><td><b>G</b> pa_min_week</td><td>นาทีกิจกรรมทางกายต่อสัปดาห์ (ตอบเอง)</td><td>0 ขึ้นไป</td></tr>
+        </table>
+      </div>
+      <div style="display:flex;gap:1.4cqw;align-items:center"><button class="dl" id="dlcsv" style="border:0;cursor:pointer;font-family:inherit">⬇ ดาวน์โหลดไฟล์ CSV</button><span id="dlmsg" style="font-size:1.5cqw;color:var(--red)"></span><span style="font-size:1.6cqw">หนึ่งแถว = หนึ่งคน ในหนึ่งรอบ · เปิดด้วย Google Sheets ภาษาไทยไม่เพี้ยน</span></div>
+    </div>
+    <div class="side"><div class="say">ตารางนี้แบบยาว คนหนึ่งมี 2 แถว ก่อนกับหลัง</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ให้ทุกกลุ่มดาวน์โหลดไฟล์ไว้ก่อน ถ้าเน็ตช้า ทีมงานควรมีไฟล์ในแฟลชไดรฟ์หรือแชร์ผ่าน Drive ไว้แล้ว ไฟล์นี้เป็นแบบยาว ซึ่งเหมาะกับ pivot table ในสถานี 3 ต่างจากแบบกว้างที่แนะนำในหัวข้อ C ตัวอักษร A–G คือคอลัมน์ใน Sheets ที่สูตรจะอ้างถึง แท็บนี้คือ data dictionary ที่พูดถึงในหัวข้อ C</aside>
+</section>
+
+<section class="s" aria-label="แผน 4 สถานี">
+  <h2 data-k="กรณีศึกษา">แผน 34 นาที: 4 สถานี แต่ละสถานีมี สาธิต → ลองทำ → เฉลย</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 330" role="img" aria-label="สี่สถานีของการฝึก">
+        <defs><marker id="d4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-size="25" text-anchor="middle" font-weight="800">
+          <rect x="5" y="20" width="220" height="190" rx="20" fill="#1D2D5F"/><text x="115" y="75" fill="#F4CD00">สถานี 1</text><text x="115" y="120" fill="#fff">สำรวจ</text><text x="115" y="175" fill="#fff" font-size="40">7′</text>
+          <path d="M227 115 H252" stroke="#1D2D5F" stroke-width="4" marker-end="url(#d4)"/>
+          <rect x="257" y="20" width="220" height="190" rx="20" fill="#C8102E"/><text x="367" y="75" fill="#F4CD00">สถานี 2</text><text x="367" y="120" fill="#fff">วิเคราะห์</text><text x="367" y="175" fill="#fff" font-size="40">9′</text>
+          <path d="M479 115 H504" stroke="#1D2D5F" stroke-width="4" marker-end="url(#d4)"/>
+          <rect x="509" y="20" width="220" height="190" rx="20" fill="#006838"/><text x="619" y="75" fill="#F4CD00">สถานี 3</text><text x="619" y="120" fill="#fff">ตรวจใน Sheets</text><text x="619" y="175" fill="#fff" font-size="40">10′</text>
+          <path d="M731 115 H756" stroke="#1D2D5F" stroke-width="4" marker-end="url(#d4)"/>
+          <rect x="761" y="20" width="230" height="190" rx="20" fill="#8a6d00"/><text x="876" y="75" fill="#F4CD00">สถานี 4</text><text x="876" y="120" fill="#fff">กราฟ</text><text x="876" y="175" fill="#fff" font-size="40">8′</text>
+          <text x="115" y="255" fill="#1D2D5F" font-size="21">นับแถว หากับดัก</text>
+          <text x="367" y="255" fill="#1D2D5F" font-size="21">ตารางแยกตำบล</text>
+          <text x="619" y="255" fill="#1D2D5F" font-size="21">เทียบ 2 ตัวเลข</text>
+          <text x="876" y="255" fill="#1D2D5F" font-size="21">กราฟ 1 ภาพ</text>
+          <text x="500" y="315" fill="#C8102E" font-size="23">สาธิตบนจอ 1 นาที → ลงมือทำ → เฉลย 1 นาที → ใบตรวจ 1 บรรทัด</text>
+        </g>
+      </svg>
+      <div class="g3">
+        <div class="card" style="padding:.8cqw 1.1cqw"><b style="color:var(--navy);font-size:1.8cqw">👤 สมาชิกคนที่ 1</b><span style="font-size:1.6cqw">ใช้บัญชีตัวเองในช่วง D</span></div>
+        <div class="card" style="padding:.8cqw 1.1cqw"><b style="color:var(--navy);font-size:1.8cqw">👤 คนที่ 2 · คนที่ 3</b><span style="font-size:1.6cqw">เก็บโควตาไว้ใช้ช่วง E และ G</span></div>
+        <div class="card" style="padding:.8cqw 1.1cqw"><b style="color:var(--red);font-size:1.8cqw">⏳ ติดโควตา</b><span style="font-size:1.6cqw">สลับบัญชี หรือข้ามไปตรวจใน Sheets</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">บัญชีฟรีมีโควตา ใช้ทีละคน เหมือนแบ่งกันกินขนม</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) บัญชีฟรีของแอป Gemini คิดโควตาตามปริมาณการประมวลผล รีเฟรชทุก 5 ชั่วโมงและมีเพดานรายสัปดาห์ ถ้าใช้บัญชีเดียวทั้งบ่ายเสี่ยงชนเพดาน จึงให้สลับบัญชีตามช่วง ทีมงานควรมีบัญชีสำรอง 3 บัญชี บัญชีฟรีใช้ปุ่ม Auto ซึ่งเลือกรุ่น 4 Hydrogen ให้ อาจช้าเมื่อทั้งห้องใช้พร้อมกัน ถ้าช้ามาก ให้ขยายสถานี 1 และย่อสถานี 4</aside>
+</section>
+
+<section class="s" aria-label="เปลี่ยนไม่ใช่เพราะเรา">
+  <h2 data-k="อุ่นเครื่อง 1/4">ก่อน–หลังบอกว่า "เปลี่ยน" ไม่ได้บอกว่า "เปลี่ยนเพราะเรา"</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow" style="grid-template-rows:repeat(2,minmax(0,1fr))">
+        <div class="card mid-c" style="background:var(--navy);border:0;text-align:center;color:#fff"><div style="font-size:2.3cqw;font-weight:800;line-height:1.35">นาทีเพิ่มขึ้น<br><span style="color:var(--gold)">อาจเพราะ...</span></div></div>
+        <div class="card cl"><b style="font-size:2.4cqw">🌦️ ฤดูกาล</b><span style="font-size:2cqw">รอบก่อนหน้าฝน รอบหลังหน้าแล้ง</span></div>
+        <div class="card cl"><b style="font-size:2.4cqw">📉 ถดถอยสู่ค่าเฉลี่ย</b><span style="font-size:2cqw">คนที่เริ่มต่ำมาก ขยับขึ้นเองได้</span></div>
+        <div class="card cl"><b style="font-size:2.4cqw">🚪 คนหลุดออก</b><span style="font-size:2cqw">คนที่ขยับน้อยเลิกกลางคัน รอบหลังเลยดูดีเอง</span></div>
+        <div class="card cl"><b style="font-size:2.4cqw">🙂 ตอบให้ดูดี</b><span style="font-size:2cqw">รายงานเอง และอยากให้โครงการดูดี</span></div>
+        <div class="card cl"><b style="font-size:2.4cqw">🔢 กลุ่มเล็ก</b><span style="font-size:2cqw">ตำบลละ 22 คน คนไม่กี่คนทำร้อยละแกว่งมาก</span></div>
+      </div>
+      <div class="banner">ตัวเลขที่เปลี่ยน = ข้อเท็จจริง · "เพราะโครงการ" = ข้อสันนิษฐาน</div>
+    </div>
+    <div class="side"><div class="say">จำการ์ด "คนหลุดออก" ไว้ เดี๋ยวจะเจอในไฟล์จริง</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) ไล่ห้าการ์ดเร็ว ๆ แล้วแอบบอกว่าในไฟล์มีหนึ่งในห้าข้อนี้ซ่อนอยู่ ให้คอยสังเกต (คือคนหลุดออกในตำบล ง) ประโยคแถบน้ำเงินเชื่อมกับ Lecture Note ข้อ 50 ตัวเลขที่เปลี่ยนเป็นข้อเท็จจริง ส่วนคำว่าเพราะโครงการเป็นข้อสันนิษฐานที่ต้องมีหลักฐานเพิ่ม</aside>
+</section>
+
+<section class="s" aria-label="มัธยฐานคืออะไร">
+  <h2 data-k="อุ่นเครื่อง 2/4">มัธยฐาน = เรียงคนจากน้อยไปมาก แล้วดูคนตรงกลาง</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 430" role="img" aria-label="ผู้สูงอายุ 7 คนเรียงตามนาที คนตรงกลางคือมัธยฐาน">
+        <g font-family="Sarabun" text-anchor="middle" font-weight="800">
+          <text x="500" y="38" font-size="26" fill="#1D2D5F">ผู้สูงอายุ 7 คน เรียงตามนาทีออกกำลังกายต่อสัปดาห์</text>
+          <g font-size="44">
+            <text x="80" y="160">👵</text><text x="215" y="160">👴</text><text x="350" y="160">👵</text>
+            <text x="500" y="165" font-size="60">👵</text>
+            <text x="650" y="160">👴</text><text x="785" y="160">👵</text><text x="920" y="160">👵</text>
+          </g>
+          <rect x="430" y="70" width="140" height="210" rx="18" fill="none" stroke="#006838" stroke-width="5"/>
+          <g font-size="30" fill="#1D2D5F"><text x="80" y="225">0</text><text x="215" y="225">30</text><text x="350" y="225">60</text><text x="785" y="225">150</text><text x="920" y="225" fill="#C8102E">2,000</text><text x="650" y="225">120</text></g>
+          <text x="500" y="232" font-size="38" fill="#006838">90</text>
+          <text x="500" y="268" font-size="20" fill="#006838">คนที่ 4 จาก 7</text>
+          <rect x="60" y="310" width="420" height="105" rx="18" fill="#006838"/>
+          <text x="270" y="355" fill="#fff" font-size="27">มัธยฐาน = 90 นาที</text><text x="270" y="393" fill="#F4CD00" font-size="21">คนกลางคิดเหมือนคนส่วนใหญ่</text>
+          <rect x="520" y="310" width="420" height="105" rx="18" fill="#C8102E"/>
+          <text x="730" y="355" fill="#fff" font-size="27">ค่าเฉลี่ย = 350 นาที</text><text x="730" y="393" fill="#F4CD00" font-size="21">คุณยาย 2,000 นาทีคนเดียวดึงขึ้น</text>
+        </g>
+      </svg>
+      <div class="card" style="flex-direction:row;align-items:center;gap:1.2cqw;padding:.7cqw 1.4cqw"><span style="font-size:2.4cqw">👥</span><span style="font-size:1.75cqw">ถ้าจำนวนคนเป็นเลขคู่ เอาสองคนตรงกลางมาเฉลี่ยกัน · <b>n</b> ในสไลด์ต่อไป = จำนวนคน</span></div>
+    </div>
+    <div class="side"><div class="say">ค่าเฉลี่ยเหมือนรวมเงินทั้งหมู่บ้านแล้วหารเท่า มีเศรษฐีคนเดียวทุกคนก็ดูรวย</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ก่อนเห็นตัวเลขจริง ให้เห็นภาพมัธยฐานก่อน เรียงเจ็ดคนจากน้อยไปมาก คนที่สี่คือคนกลาง ได้ 90 นาที ค่าเฉลี่ยคือรวม 0+30+60+90+120+150+2,000 = 2,450 หาร 7 = 350 นาที ซึ่งไม่ใกล้ใครในกลุ่มเลย นอกจากคุณยายคนสุดท้าย สไลด์ถัดไปเป็นข้อมูลจริงจากไฟล์ที่เราจะใช้</aside>
+</section>
+
+<section class="s" aria-label="ค่าเฉลี่ยกับมัธยฐาน" id="mm">
+  <h2 data-k="อุ่นเครื่อง 3/4">ค่าเฉลี่ยโดนค่าเดียวลากได้ มัธยฐานไม่โดน</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="card grow" style="padding:.8cqw 1cqw">
+        <svg class="fl" viewBox="0 0 1100 400" role="img" aria-label="จุดนาทีของผู้สูงอายุ 21 คนในตำบล ข รอบหลัง พร้อมค่าเฉลี่ยและมัธยฐาน">
+          <text x="20" y="40" font-size="24" font-weight="800" fill="#1D2D5F">ตำบล ข รอบหลัง · 21 คน · นาทีต่อสัปดาห์</text>
+          <line x1="60" y1="300" x2="1000" y2="300" stroke="#9E9E9E" stroke-width="3"/>
+          <g font-size="20" fill="#5b5b5b" text-anchor="middle"><text x="60" y="330">0</text><text x="205" y="330">100</text><text x="350" y="330">200</text><text x="495" y="330">300</text><text x="640" y="330">400</text><text x="785" y="330">500</text><text x="930" y="330">600</text></g>
+          <g><circle cx="60" cy="202" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="96" cy="230" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="125" cy="258" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="154" cy="202" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="169" cy="230" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="198" cy="258" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="212" cy="202" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="241" cy="230" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="256" cy="258" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="270" cy="202" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="285" cy="230" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="292" cy="258" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="299" cy="202" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="328" cy="230" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="357" cy="258" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="372" cy="202" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="415" cy="230" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="502" cy="258" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="546" cy="202" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="676" cy="230" r="13" fill="#1D2D5F" opacity=".85"/>
+<circle cx="763" cy="258" r="13" fill="#1D2D5F" opacity=".85"/></g>
+          <g class="s1">
+            <line x1="285" y1="90" x2="285" y2="290" stroke="#006838" stroke-width="5"/><text x="275" y="80" fill="#006838" font-size="25" font-weight="800" text-anchor="end">มัธยฐาน 155</text>
+            <line x1="315" y1="120" x2="315" y2="290" stroke="#C8102E" stroke-width="5" stroke-dasharray="10 6"/><text x="325" y="115" fill="#C8102E" font-size="25" font-weight="800">ค่าเฉลี่ย 176</text>
+          </g>
+          <g class="s2">
+            <circle cx="1060" cy="230" r="15" fill="#C8102E"/><text x="1060" y="200" fill="#C8102E" font-size="24" font-weight="800" text-anchor="middle">9,999</text>
+            <path d="M1005 290 l10 -20 l10 40 l10 -20" stroke="#9E9E9E" stroke-width="3" fill="none"/>
+            <line x1="288" y1="90" x2="288" y2="290" stroke="#006838" stroke-width="5"/><text x="278" y="80" fill="#006838" font-size="25" font-weight="800" text-anchor="end">มัธยฐาน 157.5</text>
+            <line x1="963" y1="120" x2="963" y2="290" stroke="#C8102E" stroke-width="5" stroke-dasharray="10 6"/><text x="953" y="115" fill="#C8102E" font-size="25" font-weight="800" text-anchor="end">ค่าเฉลี่ย 622.5 😱</text>
+          </g>
+          <text x="20" y="385" font-size="21" fill="#5b5b5b">ข้อมูลจากไฟล์กรณีศึกษา หลังตัดค่าผิดปกติ</text>
+        </svg>
+      </div>
+      <div style="display:flex;gap:1.2cqw;align-items:center"><button class="rv" id="add9">เพิ่มคุณยาย 9,999 นาที</button><span style="font-size:1.75cqw">ใส่ค่าเดียว ค่าเฉลี่ยกระโดด <b style="color:var(--red)">+446 นาที</b> มัธยฐานขยับแค่ <b style="color:var(--green)">2.5 นาที</b></span></div>
+    </div>
+    <div class="side"><div class="say">9,999 คือรหัส "ไม่ทราบ" ไม่ใช่คุณยายซุปเปอร์ฮีโร่</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) กดปุ่มให้ห้องเห็นเส้นค่าเฉลี่ยวิ่งไปขวาสุด นี่คือข้อมูลจริงจากไฟล์ที่กำลังจะใช้ คือตำบล ข รอบหลัง มีค่า 9,999 อยู่หนึ่งแถว ข้อมูลนาทีกิจกรรมทางกายเบ้ขวาเสมอ มีคนที่ได้ 0 และมีไม่กี่คนที่ได้สูงมาก จึงควรรายงานมัธยฐานคู่กับค่าเฉลี่ย กดปุ่มอีกครั้งเพื่อเอาออก</aside>
+</section>
+
+<section class="s" aria-label="เกณฑ์ WHO">
+  <h2 data-k="อุ่นเครื่อง 4/4">2 ตัวเลขจาก WHO ที่ต้องบอก AI: 150 และ 6,720</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow">
+        <div class="card mid-c" style="border-top:.8cqw solid var(--green);text-align:center;gap:.8cqw">
+          <div class="big" style="color:var(--green);font-size:7cqw">150</div>
+          <div class="mid">นาทีต่อสัปดาห์ = ถึงเกณฑ์</div>
+          <div class="sm" style="font-size:1.7cqw">กิจกรรมระดับปานกลาง 150–300 นาที · ผู้สูงอายุเพิ่มการฝึกทรงตัวและกล้ามเนื้อ ≥3 วัน/สัปดาห์ · WHO 2020</div>
+        </div>
+        <div class="card mid-c" style="border-top:.8cqw solid var(--red);text-align:center;gap:.8cqw">
+          <div class="big" style="font-size:7cqw">6,720</div>
+          <div class="mid">นาทีต่อสัปดาห์ = เพดานที่เป็นไปได้</div>
+          <div style="font-size:2cqw;font-weight:700;color:var(--navy)">16 ชม. × 60 × 7 วัน</div>
+          <div class="sm" style="font-size:1.7cqw">เกินนี้ตัดออกจากการวิเคราะห์ · WHO GPAQ Analysis Guide</div>
+        </div>
+      </div>
+      <div class="card" style="flex-direction:row;gap:1.2cqw;align-items:center;padding:.8cqw 1.4cqw"><span style="font-size:2.4cqw">🌾</span><span style="font-size:1.7cqw"><b>2,520 นาที</b> (วันละ 6 ชั่วโมง) ฟังดูเยอะ แต่เป็นไปได้สำหรับผู้สูงอายุที่ยังทำนา <b>อย่าตัดเพราะ "ดูเยอะ"</b></span></div>
+    </div>
+    <div class="side"><div class="say">ตัดค่าผิดปกติด้วยเกณฑ์ ไม่ใช่ด้วยความรู้สึก</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) WHO GPAQ Analysis Guide กำหนดว่าถ้าโดเมนใดเกิน 16 ชั่วโมงต่อวัน ให้ตัดรายนั้นออกจากการวิเคราะห์ทั้งหมด คิดเป็น 6,720 นาทีต่อสัปดาห์ ส่วนตัวเลข 2,520 นาทีเคยอยู่ในร่างเดิมว่าเป็นค่าเป็นไปไม่ได้ แต่ผู้สูงอายุที่ทำนาอยู่ทำได้จริง เราจึงใช้ 9,999 เป็นกับดักแทน ทั้งสองตัวเลขนี้ต้องเขียนลงในคำสั่งให้ AI ตรง ๆ</aside>
+</section>
+
+<section class="s" aria-label="วิธีแนบไฟล์ใน Gemini">
+  <h2 data-k="สถานี 1 · ก่อนเริ่ม">แนบไฟล์ใน Gemini: 4 คลิก</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g4 grow">
+        <div class="card" style="gap:.7cqw"><span class="tag r" style="font-size:1.6cqw">1</span><div class="win" style="height:auto;flex:1"><div style="padding:.8cqw;display:flex;flex-direction:column;justify-content:flex-end;flex:1;gap:.5cqw"><div class="inp" style="margin:0;font-size:1.6cqw"><span class="plus" style="background:var(--gold)">+</span>ถาม...</div></div></div><b style="font-size:1.95cqw">กดปุ่ม + ในช่องพิมพ์</b></div>
+        <div class="card" style="gap:.7cqw"><span class="tag r" style="font-size:1.6cqw">2</span><div class="win" style="height:auto;flex:1"><div style="padding:.8cqw;display:flex;flex-direction:column;gap:.4cqw;font-size:1.65cqw;flex:1;justify-content:center"><div style="background:#fff2b3;border-radius:.4cqw;padding:.4cqw .6cqw;font-weight:800">📎 อัปโหลดไฟล์</div><div style="padding:.4cqw .6cqw">🗂️ เพิ่มจากไดรฟ์</div><div style="padding:.4cqw .6cqw">🖼️ รูปภาพ</div></div></div><b style="font-size:1.95cqw">เลือก "อัปโหลดไฟล์"</b></div>
+        <div class="card" style="gap:.7cqw"><span class="tag r" style="font-size:1.6cqw">3</span><div class="win" style="height:auto;flex:1"><div style="padding:.8cqw;display:flex;flex-direction:column;gap:.4cqw;font-size:1.6cqw;flex:1;justify-content:center"><div>📁 ดาวน์โหลด</div><div style="background:#e3ecfd;border-radius:.4cqw;padding:.3cqw .5cqw;font-weight:800">📄 case_khayab<br>_kai.csv</div><div>📄 รายงาน.docx</div></div></div><b style="font-size:1.95cqw">เลือกไฟล์ CSV</b></div>
+        <div class="card" style="gap:.7cqw"><span class="tag g" style="font-size:1.6cqw">4</span><div class="win" style="height:auto;flex:1"><div style="padding:.8cqw;display:flex;flex-direction:column;justify-content:flex-end;gap:.5cqw;flex:1"><span class="tag" style="background:#fff;color:var(--green);border:.15cqw solid var(--green);font-size:1.35cqw">✓ ไฟล์ CSV</span><div class="inp" style="margin:0;font-size:1.6cqw"><span class="plus">+</span>วาง<span class="send">➤</span></div></div></div><b style="font-size:1.95cqw">เห็นชื่อไฟล์ แล้ววางคำสั่ง กด ➤</b></div>
+      </div>
+      <div class="card" style="flex-direction:row;gap:1.2cqw;align-items:center;padding:.7cqw 1.4cqw"><span style="font-size:2.2cqw">👤</span><span style="font-size:1.7cqw"><b>ใช้บัญชีของสมาชิกคนที่ 1</b> ในช่วงนี้ · คนที่ 2 เก็บไว้ช่วง E · เปิด <b>แชตใหม่</b> ทุกครั้งที่เริ่มงานใหม่</span></div>
+    </div>
+    <div class="side"><div class="say">ไม่เห็นชื่อไฟล์ขึ้น = ยังไม่ได้แนบ AI จะตอบมั่ว ๆ ไปเลย</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) เดินสาธิตบนจอจริงไปพร้อมกัน ชื่อเมนูภาษาไทยอาจต่างจากภาพเล็กน้อย จุดที่คนพลาดบ่อยคือกดส่งก่อนไฟล์อัปโหลดเสร็จ ให้รอจนเห็นชื่อไฟล์มีเครื่องหมายถูกก่อน ถ้าใช้มือถือ ปุ่ม + อยู่ตำแหน่งเดียวกัน</aside>
+</section>
+
+<section class="s lab" aria-label="สถานี 1 สำรวจ" id="l1">
+  <h2 data-k="สถานี 1 · 5 นาที">สถานี 1: แนบไฟล์ แล้วให้ AI สำรวจก่อน ห้ามสรุป</h2>
+  <div class="c">
+    <div class="main">
+      <div class="steps" style="gap:.7cqw">
+        <div class="step"><i>1</i><div>เปิด <b>gemini.google.com</b> แชตใหม่ กด <b>+</b> แนบ <b>case_khayab_kai.csv</b></div></div>
+        <div class="step"><i>2</i><div>วางคำสั่งด้านล่าง แล้วจดตัวเลขที่ได้ลงกระดาษ</div></div>
+      </div>
+      <div class="pbox" style="flex:1"><div class="ph">คำสั่งสถานี 1<button class="cp">คัดลอก</button></div><pre style="font-size:1.8cqw;line-height:1.5">ไฟล์แนบเป็นข้อมูลนาทีกิจกรรมทางกายต่อสัปดาห์ของผู้สูงอายุ แบบยาว หนึ่งแถวคือหนึ่งคนในหนึ่งรอบ (round = pre หรือ post)
+ยังไม่ต้องวิเคราะห์หรือสรุปผล ให้สำรวจข้อมูลก่อน โดยรันโค้ดและแสดงโค้ด แล้วรายงาน:
+1) จำนวนแถวทั้งหมด และจำนวนแถวแยกตามตำบลและรอบ
+2) resp_id ที่ซ้ำกันในรอบเดียวกัน
+3) แถวที่ pa_min_week ว่าง หรือไม่ใช่ตัวเลข
+4) แถวที่ pa_min_week เกิน 6,720 นาที
+5) คนที่มีข้อมูลรอบ pre แต่ไม่มีรอบ post แยกตามตำบล</pre></div>
+      <div style="font-size:1.75cqw;font-weight:700;color:var(--gold)">ใบตรวจ: AI บอกว่ามีกี่แถว · เฉลยหน้าถัดไป</div>
+    </div>
+    <div class="side" style="justify-content:space-between">
+      <div class="timer" data-min="5"><div class="lb">เวลาสถานี 1</div><div class="t">5:00</div><button>เริ่มจับเวลา</button></div>
+      <img class="bear" src="mascot.webp" alt="">
+    </div>
+  </div>
+  <aside class="n">(5 นาที) เฉลย: ไฟล์มี 173 แถว รอบ pre 88 แถว รอบ post 85 แถว (84 คน บวกแถวซ้ำ 1) A17 รอบ post ซ้ำ C12 รอบ pre ว่าง B08 รอบ post เป็น 9,999 ตำบล ง มีข้อมูลรอบหลังแค่ 18 คน ขาด D04 D09 D15 D21 ซึ่งทั้งสี่คนใช้อุปกรณ์ช่วยเดิน ถ้ากลุ่มไหนเห็นข้อสุดท้ายเอง ให้คะแนนพิเศษ เพราะนี่คือกับดักที่ใหญ่ที่สุดของวันนี้ ถ้า Gemini ไม่แสดงโค้ด ให้จดไว้ แล้วไปตรวจจำนวนแถวใน Sheets ในสถานี 3</aside>
+</section>
+
+<section class="s" aria-label="เฉลยสถานี 1">
+  <h2 data-k="เฉลยสถานี 1">เฉลยสถานี 1: AI ควรบอกเราได้ 5 อย่างนี้</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow" style="grid-template-rows:repeat(2,minmax(0,1fr))">
+        <div class="card mid-c" style="text-align:center;background:var(--navy);border:0;color:#fff"><div class="big" style="color:var(--gold);font-size:5.4cqw">173</div><div style="font-size:2cqw;font-weight:700">แถวทั้งหมด</div><div style="font-size:1.5cqw">ก่อน 88 · หลัง 85</div></div>
+        <div class="card mid-c cl" style="text-align:center"><div class="mid" style="color:var(--red)">A17</div><div style="font-size:1.9cqw">รหัสซ้ำในรอบหลัง</div></div>
+        <div class="card mid-c cl" style="text-align:center"><div class="mid" style="color:var(--red)">C12</div><div style="font-size:1.9cqw">รอบก่อน ช่องว่าง</div></div>
+        <div class="card mid-c cl" style="text-align:center"><div class="mid" style="color:var(--red)">B08 = 9,999</div><div style="font-size:1.9cqw">เกิน 6,720 นาที</div></div>
+        <div class="card mid-c" style="text-align:center;grid-column:span 2;background:#FFF6CC;border:.3cqw solid var(--gold)"><div class="mid">ตำบล ง รอบหลังมีแค่ 18 คน</div><div style="font-size:1.9cqw">หายไป 4 คน: D04 D09 D15 D21</div></div>
+      </div>
+      <div class="banner" style="font-size:2cqw">ใบตรวจ: AI บอกว่ากี่แถว · ตรงกับ 173 ไหม · เจอครบ 4 เรื่องไหม</div>
+    </div>
+    <div class="side"><div class="say">กล่องเหลือง จดไว้ เดี๋ยวมันจะกลับมาหลอกเรา</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ถามห้องว่ากลุ่มไหน AI บอกครบทั้ง 5 ข้อ ยังไม่ต้องอธิบายว่าแต่ละข้อทำให้ผิดอย่างไร เก็บไว้เฉลยกับดักตอนท้าย กล่องเหลืองสำคัญที่สุด ถ้า AI ไม่ได้บอกเอง แปลว่ามันไม่ได้มองว่าเรื่องนี้สำคัญ แต่เรามอง</aside>
+</section>
+
+<section class="s" aria-label="หน้าจอคำตอบที่ดี">
+  <h2 data-k="สถานี 1 → 2">คำตอบที่ดีหน้าตาแบบนี้: 4 จุดที่ต้องมองก่อนเชื่อ</h2>
+  <div class="c">
+    <div class="g2 fillg" style="grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr)">
+      <div style="position:relative;height:100%">
+        <div class="win">
+          <div class="tb"><b></b><b></b><b></b><span>gemini.google.com · ภาพจำลอง</span></div>
+          <div class="chat" style="font-size:1.6cqw">
+            <div class="u"><span class="tag" style="background:#fff;color:var(--green);border:.15cqw solid var(--green)">case_khayab_kai.csv</span> สำรวจข้อมูลก่อน ยังไม่ต้องสรุป...</div>
+            <div style="align-self:flex-start;border:.25cqw solid var(--red);border-radius:99px;padding:.3cqw 1.1cqw;font-size:1.35cqw;font-weight:800;color:var(--red)">‹/› แสดงโค้ด</div>
+            <div class="code">df = pd.read_csv("case_khayab_kai.csv")
+len(df)                                   # 173
+df[df.duplicated(["resp_id","round"])]    # A17 post
+df[df.pa_min_week &gt; 6720]                # B08 post</div>
+            <div class="a">ไฟล์มี <b>173 แถว</b> · pre 88 · post 85 · พบรหัสซ้ำ 1 แถว ค่าว่าง 1 แถว ค่าเกิน 6,720 นาที 1 แถว · ตำบล ง มีรอบหลัง <b>18 คน</b> จาก 22</div>
+          </div>
+          <div class="inp"><span class="plus">+</span>ถามอะไรก็ได้<span class="send">➤</span></div>
+        </div>
+        <span class="mk" style="left:2cqw;top:4.6cqw">1</span>
+        <span class="mk" style="left:13.4cqw;top:9.2cqw">2</span>
+        <span class="mk" style="left:.2cqw;top:22.6cqw">3</span>
+        <span class="mk" style="right:2cqw;top:24.6cqw">4</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1cqw;justify-content:center;font-size:1.75cqw">
+        <div class="card" style="padding:1cqw 1.2cqw"><b style="color:var(--red)">1 ไฟล์ถูกตัว</b>ชื่อไฟล์ขึ้นในแชต</div>
+        <div class="card" style="padding:1cqw 1.2cqw"><b style="color:var(--red)">2 มีโค้ด</b>ไม่มี = ตรวจใน Sheets</div>
+        <div class="card" style="padding:1cqw 1.2cqw"><b style="color:var(--red)">3 นับแถว</b>173 ตรงกับไฟล์ไหม</div>
+        <div class="card" style="padding:1cqw 1.2cqw"><b style="color:var(--red)">4 n แต่ละกลุ่ม</b>ใครหายไปบ้าง</div>
+      </div>
+    </div>
+  </div>
+  <aside class="n">(1 นาที) เป็นหน้าจอจำลองของคำตอบที่ดี ไม่ได้รับประกันว่า Gemini จะตอบแบบนี้ ยังไม่มีเอกสารทางการยืนยันว่าบัญชีฟรีแสดงโค้ดทุกครั้ง วิทยากรต้องทดสอบกับบัญชีฟรีภายใน 18 ธ.ค. ถ้าไม่แสดงโค้ด แผนสำรองคือสถานี 3 ตรวจใน Sheets ทุกกลุ่ม</aside>
+</section>
+
+<section class="s" aria-label="อ่านคำสั่งสถานี 2 ทีละส่วน">
+  <h2 data-k="สถานี 2 · ก่อนเริ่ม">คำสั่งสถานี 2 ยาว แต่มีแค่ 6 ส่วน อ่านทีละส่วน</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="box6">
+        <div class="card"><div class="hd"><span class="n6">R</span>บทบาท</div><div class="ex">"นักวิเคราะห์ … เขียนให้คณะกรรมการชุมชนอ่าน"</div><span class="tag" style="font-size:1.3cqw">ใครอ่าน → ภาษาง่าย</span></div>
+        <div class="card"><div class="hd"><span class="n6">T</span>งาน</div><div class="ex">"เทียบนาที และสัดส่วนที่ถึง 150 ก่อน–หลัง แยกตำบล"</div><span class="tag" style="font-size:1.3cqw">ทำอะไร</span></div>
+        <div class="card"><div class="hd"><span class="n6">F</span>รูปแบบ</div><div class="ex">"ตาราง n ค่าเฉลี่ย มัธยฐาน ร้อยละ + ข้อสังเกต 3 ข้อ"</div><span class="tag" style="font-size:1.3cqw">หน้าตาคำตอบ</span></div>
+        <div class="card"><div class="hd"><span class="n6" style="background:var(--navy)">1</span>ล้างก่อนนับ</div><div class="ex">"ตัดแถวซ้ำ ค่าว่าง ค่าเกิน 6,720 แล้วบอกรหัส"</div><span class="tag" style="font-size:1.3cqw">กันกับดัก</span></div>
+        <div class="card"><div class="hd"><span class="n6" style="background:var(--navy)">2</span>นับให้ตรวจได้</div><div class="ex">"ค่าว่างไม่ใช่ 0 · บอกคนที่มีครบ 2 รอบ · แสดงโค้ด"</div><span class="tag" style="font-size:1.3cqw">เราตรวจตามได้</span></div>
+        <div class="card"><div class="hd"><span class="n6" style="background:var(--green)">!</span>ห้ามเกินข้อมูล</div><div class="ex">"ห้ามสรุปว่าโครงการเป็นสาเหตุ"</div><span class="tag g" style="font-size:1.3cqw">กัน AI โม้</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ไม่ต้องพิมพ์เอง กดคัดลอกหน้าถัดไปได้เลย แค่รู้ว่าแต่ละท่อนมีไว้ทำไม</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ชี้ว่านี่คือใบมอบหมายงาน 6 ช่องจากหัวข้อ C ที่ใช้จริง สามช่องบนคือ R–T–F สามช่องล่างคือข้อกำหนดที่กันกับดักที่เพิ่งเจอในสถานี 1 ผู้เรียนไม่ต้องจำ แค่รู้ว่าถ้าลบท่อนไหนออก AI จะเดาแทนเรื่องนั้น</aside>
+</section>
+
+<section class="s lab" aria-label="สถานี 2 วิเคราะห์" id="l2">
+  <h2 data-k="สถานี 2 · 7 นาที">สถานี 2: ใบมอบหมายงานฉบับเต็ม ตารางแยกตำบล</h2>
+  <div class="c">
+    <div class="main">
+      <div class="pbox" style="flex:1"><div class="ph">คำสั่งสถานี 2 · วางในแชตเดิมต่อจากสถานี 1<button class="cp">คัดลอก</button></div><pre style="font-size:1.62cqw;line-height:1.5">บทบาท: นักวิเคราะห์ข้อมูลโครงการสร้างเสริมสุขภาพ เขียนให้คณะกรรมการชุมชนอ่าน
+งาน: เปรียบเทียบนาทีกิจกรรมทางกายต่อสัปดาห์ และสัดส่วนผู้ที่ได้ตั้งแต่ 150 นาที ก่อนและหลังโครงการ แยกตามตำบล
+รูปแบบ: ตารางแยกตำบล แสดง n ค่าเฉลี่ย มัธยฐาน และร้อยละที่ได้ตั้งแต่ 150 นาที ทั้งก่อนและหลัง ตามด้วยข้อสังเกต 3 ข้อที่มีตัวเลขกำกับ
+ข้อกำหนด:
+1) ก่อนคำนวณ ตัดแถวที่รหัสซ้ำ แถวที่ค่าว่าง และแถวที่เกิน 6,720 นาที (เกิน 16 ชม./วัน ตาม WHO GPAQ) แล้วบอกว่าตัดรหัสใด
+2) ค่าว่างไม่ใช่ 0
+3) บอกจำนวนคนที่มีข้อมูลครบทั้งสองรอบในแต่ละตำบล
+4) คำนวณด้วยโค้ดและแสดงโค้ด ถ้าทำไม่ได้ให้บอก
+5) ห้ามสรุปว่าโครงการเป็นสาเหตุ</pre></div>
+      <div style="font-size:1.75cqw;font-weight:700;color:var(--gold)">ใบตรวจ: เลือกตัวเลข 1 ตัว ไปเทียบใน Sheets ที่สถานี 3 · เฉลยหน้าถัดไป</div>
+    </div>
+    <div class="side" style="justify-content:space-between">
+      <div class="timer" data-min="7"><div class="lb">เวลาสถานี 2</div><div class="t">7:00</div><button>เริ่มจับเวลา</button></div>
+      <img class="bear" src="mascot.webp" alt="">
+    </div>
+  </div>
+  <aside class="n">(7 นาที) เฉลยหลังตัด 3 แถว (ใช้ 170 แถว) แยกตำบล ก่อน → หลัง: ก n 22 → 22 มัธยฐาน 85 → 152.5 ร้อยละถึงเกณฑ์ 31.8 → 54.5 · ข n 22 → 21 มัธยฐาน 90 → 155 ร้อยละ 31.8 → 52.4 ค่าเฉลี่ยหลัง 176.0 · ค n 21 → 22 มัธยฐาน 85 → 147.5 ร้อยละ 28.6 → 50.0 · ง n 22 → 18 มัธยฐาน 85 → 115 ร้อยละ 31.8 → 38.9 รวมทุกตำบล ร้อยละถึงเกณฑ์ 31.0 → 49.4 คนที่มีข้อมูลครบสองรอบ 82 คน ถ้าใครเห็นว่าตำบล ง ดีขึ้น 30 นาที อย่าเพิ่งเฉลย ให้เก็บไว้เปิดตอนเฉลยกับดัก</aside>
+</section>
+
+<section class="s" aria-label="เฉลยสถานี 2">
+  <h2 data-k="เฉลยสถานี 2">เฉลยสถานี 2: ตารางแยกตำบล หลังตัด 3 แถว (ใช้ 170 แถว)</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="card grow" style="padding:1cqw 1.4cqw;justify-content:center">
+        <table class="sg" style="font-size:2cqw;line-height:1.9">
+          <tr><th>ตำบล</th><th>n ก่อน → หลัง</th><th>มัธยฐาน (นาที)</th><th>ถึงเกณฑ์ 150</th></tr>
+          <tr><td>ก</td><td>22 → 22</td><td>85 → <b>152.5</b></td><td>32% → <b>55%</b></td></tr>
+          <tr><td>ข</td><td>22 → 21</td><td>90 → <b>155</b></td><td>32% → <b>52%</b></td></tr>
+          <tr><td>ค</td><td>21 → 22</td><td>85 → <b>147.5</b></td><td>29% → <b>50%</b></td></tr>
+          <tr><td class="w">ง</td><td class="w">22 → <b>18</b></td><td class="w">85 → 115</td><td class="w">32% → 39%</td></tr>
+          <tr><td><b>รวม</b></td><td>87 → 83</td><td>85 → 145</td><td>31% → <b>49%</b></td></tr>
+        </table>
+      </div>
+      <div class="banner" style="font-size:2cqw">ตัวเลขต่างจากนี้ได้เล็กน้อย ถ้า AI ใช้ 170 แถวเหมือนกัน · ต่างมาก = ไปดูว่าใช้กี่แถว</div>
+    </div>
+    <div class="side"><div class="say">แถว ง สีเหลือง ดูเหมือนดีขึ้นนิดหน่อย อย่าเพิ่งเชื่อนะครับ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) ร้อยละปัดเป็นจำนวนเต็มให้อ่านง่าย ตัวเลขละเอียด: ก 31.8 → 54.5, ข 31.8 → 52.4, ค 28.6 → 50.0, ง 31.8 → 38.9, รวม 31.0 → 49.4 ค่าเฉลี่ยหลังตำบล ข 176.0 ถ้ากลุ่มไหนได้ค่าเฉลี่ยตำบล ข เป็น 600 กว่า แปลว่า AI ไม่ได้ตัด 9,999 ออก ให้เก็บไว้คุยในสถานี 3 แถว ง เก็บไว้เฉลยตอนท้าย</aside>
+</section>
+
+<section class="s" aria-label="เปิดไฟล์ใน Sheets และวางสูตร">
+  <h2 data-k="สถานี 3 · ก่อนเริ่ม">เปิดไฟล์ใน Google Sheets แล้ววางสูตร: 5 ขั้น</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 300" role="img" aria-label="ห้าขั้นเปิดไฟล์ CSV ใน Google Sheets แล้ววางสูตร">
+        <defs><marker id="d18" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+        <g font-family="Sarabun" text-anchor="middle" font-weight="800">
+          <rect x="0" y="20" width="180" height="170" rx="16" fill="#1D2D5F"/><text x="90" y="65" fill="#F4CD00" font-size="26">1</text><text x="90" y="105" fill="#fff" font-size="22">พิมพ์</text><text x="90" y="140" fill="#fff" font-size="22">sheets.new</text>
+          <path d="M182 105 H198" stroke="#1D2D5F" stroke-width="4" marker-end="url(#d18)"/>
+          <rect x="203" y="20" width="180" height="170" rx="16" fill="#1D2D5F"/><text x="293" y="65" fill="#F4CD00" font-size="26">2</text><text x="293" y="105" fill="#fff" font-size="22">ไฟล์ →</text><text x="293" y="140" fill="#fff" font-size="22">นำเข้า</text>
+          <path d="M385 105 H401" stroke="#1D2D5F" stroke-width="4" marker-end="url(#d18)"/>
+          <rect x="406" y="20" width="180" height="170" rx="16" fill="#1D2D5F"/><text x="496" y="65" fill="#F4CD00" font-size="26">3</text><text x="496" y="105" fill="#fff" font-size="22">อัปโหลด →</text><text x="496" y="140" fill="#fff" font-size="22">ลากไฟล์ CSV</text>
+          <path d="M588 105 H604" stroke="#1D2D5F" stroke-width="4" marker-end="url(#d18)"/>
+          <rect x="609" y="20" width="180" height="170" rx="16" fill="#1D2D5F"/><text x="699" y="65" fill="#F4CD00" font-size="26">4</text><text x="699" y="105" fill="#fff" font-size="22">แทนที่</text><text x="699" y="140" fill="#fff" font-size="22">สเปรดชีต</text>
+          <path d="M791 105 H807" stroke="#1D2D5F" stroke-width="4" marker-end="url(#d18)"/>
+          <rect x="812" y="20" width="185" height="170" rx="16" fill="#006838"/><text x="904" y="65" fill="#F4CD00" font-size="26">5</text><text x="904" y="105" fill="#fff" font-size="22">คลิกช่องว่าง J2</text><text x="904" y="140" fill="#fff" font-size="22">วางสูตร Enter</text>
+          <text x="500" y="250" fill="#1D2D5F" font-size="22">คอลัมน์ A ถึง G ต้องเป็น resp_id … pa_min_week เหมือนในตารางคำอธิบาย</text>
+          <text x="500" y="285" fill="#C8102E" font-size="21">ขึ้น #ERROR! ลองเปลี่ยนเครื่องหมาย , เป็น ; ในสูตร</text>
+        </g>
+      </svg>
+      <div class="win" style="height:auto">
+        <div class="tb"><b></b><b></b><b></b><span>ขั้นที่ 5 · ภาพจำลอง</span></div>
+        <table class="sg" style="font-size:1.6cqw;margin:.6cqw"><tr><th class="rn"></th><th>F round</th><th>G pa_min_week</th><th>H</th><th>I</th><th>J</th></tr>
+          <tr><td class="rn">1</td><td>round</td><td>pa_min_week</td><td></td><td></td><td></td></tr>
+          <tr><td class="rn">2</td><td>pre</td><td>300</td><td></td><td></td><td style="background:#fff2b3;font-weight:800">=AVERAGEIFS(G:G, … ) → 622.5</td></tr></table>
+      </div>
+    </div>
+    <div class="side"><div class="say">วางสูตรในช่องว่างนอกตาราง อย่าวางทับข้อมูลนะครับ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) สาธิตบนจอจริง ถ้า Drive ขึ้นตัวเลือกว่าจะนำเข้าแบบไหน ให้เลือกแทนที่สเปรดชีต และตัวคั่นตรวจหาอัตโนมัติ วางสูตรในคอลัมน์ J ที่ว่างอยู่ เพื่อไม่ทับข้อมูล เรื่องจุลภาคกับอัฒภาคขึ้นกับการตั้งค่าภาษาของไฟล์ ต้องทดสอบก่อนวันงาน</aside>
+</section>
+
+<section class="s" aria-label="หน้าจอ Pivot table">
+  <h2 data-k="สถานี 3 · ตรวจใน Sheets">ไม่ถนัดสูตร? ใช้ตารางสรุปอัตโนมัติ (Pivot table)</h2>
+  <div class="c">
+    <div class="g2 fillg" style="grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)">
+      <div style="position:relative;height:100%">
+        <div class="win">
+          <div class="tb"><b></b><b></b><b></b><span>Google Sheets · ภาพจำลอง</span></div>
+          <div style="display:flex;gap:.6cqw;padding:.6cqw 1cqw;font-size:1.4cqw;border-bottom:.15cqw solid #eee;color:#444"><span>ไฟล์</span><span>แก้ไข</span><span>ดู</span><span style="background:#fff2b3;border-radius:.4cqw;padding:0 .5cqw;font-weight:800">แทรก</span><span style="background:#e3ecfd;border-radius:.4cqw;padding:0 .5cqw;font-weight:800">ข้อมูล</span></div>
+          <div style="padding:1cqw;flex:1;display:flex;flex-direction:column;justify-content:center">
+            <table class="sg" style="font-size:1.85cqw;line-height:1.8">
+              <tr><th>MEDIAN ของ pa_min_week</th><th>pre</th><th>post</th></tr>
+              <tr><td>ก</td><td>85</td><td>152.5</td></tr>
+              <tr><td>ข</td><td>90</td><td>155</td></tr>
+              <tr><td>ค</td><td>85</td><td>147.5</td></tr>
+              <tr><td class="w">ง</td><td class="w">85</td><td class="w">115</td></tr>
+            </table>
+          </div>
+        </div>
+              </div>
+      <div class="card" style="gap:.7cqw;font-size:1.65cqw;justify-content:center">
+        <h3 style="color:var(--navy);font-size:2cqw">ตัวแก้ไข Pivot table</h3>
+        <div style="background:#e3ecfd;border-radius:.6cqw;padding:.5cqw .9cqw"><b>⓪ ล้างก่อน:</b> ข้อมูล → การล้างข้อมูล → นำรายการที่ซ้ำออก</div>
+        <div style="background:#fff2b3;border-radius:.6cqw;padding:.5cqw .9cqw"><b>① แทรก → ตาราง Pivot</b></div>
+        <div style="border:.15cqw solid var(--pearl);border-radius:.6cqw;padding:.5cqw .9cqw"><b>แถว:</b> tambon</div>
+        <div style="border:.15cqw solid var(--pearl);border-radius:.6cqw;padding:.5cqw .9cqw"><b>คอลัมน์:</b> round</div>
+        <div style="border:.15cqw solid var(--pearl);border-radius:.6cqw;padding:.5cqw .9cqw"><b>ค่า:</b> pa_min_week · สรุปตาม <b>MEDIAN</b></div>
+        <div style="border:.15cqw solid var(--pearl);border-radius:.6cqw;padding:.5cqw .9cqw"><b>ตัวกรอง:</b> pa_min_week · น้อยกว่าหรือเท่ากับ 6720</div>
+      </div>
+    </div>
+  </div>
+  <aside class="n">(1 นาที) Pivot table คือทางลัดสำหรับคนไม่ถนัดสูตร ต้องลบแถวซ้ำก่อน เพราะ pivot ไม่รู้ว่า A17 ซ้ำ ตัวกรองค่าใช้ "กรองตามเงื่อนไข" ไม่เกิน 6,720 และช่องว่างจะไม่ถูกนับในมัธยฐานเอง ตัวเลขในภาพคือผลจริงหลังล้างข้อมูลแล้ว ช่องสีเหลืองของตำบล ง เก็บไว้ก่อน เดี๋ยวเฉลยว่าทำไมดูดีเกินจริง เมนูภาษาไทยอาจใช้ชื่อต่างจากนี้เล็กน้อย</aside>
+</section>
+
+<section class="s lab" aria-label="สถานี 3 ตรวจใน Sheets" id="l3">
+  <h2 data-k="สถานี 3 · 7 นาที">สถานี 3: เปิดไฟล์ใน Sheets แล้วเทียบตัวเลขกับ AI 2 ตัว</h2>
+  <div class="c">
+    <div class="main">
+      <div class="g2" style="flex:1;min-height:0">
+        <div class="pbox"><div class="ph">ค่าเฉลี่ยตำบล ข รอบหลัง แบบดิบ<button class="cp">คัดลอก</button></div><pre style="font-size:1.75cqw;word-break:break-all;line-height:1.45">=AVERAGEIFS(G:G,B:B,"ข",F:F,"post")</pre>
+          <div class="ph">หลังตัดเกิน 6,720<button class="cp">คัดลอก</button></div><pre style="font-size:1.75cqw;word-break:break-all;line-height:1.45">=AVERAGEIFS(G:G,B:B,"ข",F:F,"post",G:G,"&lt;=6720")</pre>
+          <div class="ph">หาแถวซ้ำ (วางที่ H2 แล้วลากลง)<button class="cp">คัดลอก</button></div><pre style="font-size:1.75cqw;word-break:break-all;line-height:1.45">=COUNTIFS(A:A,A2,F:F,F2)&gt;1</pre></div>
+        <div class="pbox"><div class="ph">มัธยฐานตำบล ข รอบหลัง<button class="cp">คัดลอก</button></div><pre style="font-size:1.75cqw;word-break:break-all;line-height:1.45">=MEDIAN(FILTER(G2:G174,B2:B174="ข",F2:F174="post",ISNUMBER(G2:G174),G2:G174&lt;=6720))</pre>
+          <div class="ph">ร้อยละที่ถึง 150 นาที<button class="cp">คัดลอก</button></div><pre style="font-size:1.75cqw;word-break:break-all;line-height:1.45">=COUNTIFS(B:B,"ข",F:F,"post",G:G,"&gt;=150",G:G,"&lt;=6720")/COUNTIFS(B:B,"ข",F:F,"post",G:G,"&lt;=6720")</pre></div>
+      </div>
+      <div style="font-size:1.75cqw;font-weight:700;color:var(--gold)">เปลี่ยน "ข" เป็นตำบลอื่นได้ · ไม่ถนัดสูตร ใช้ Pivot แทน · เฉลยหน้าถัดไป</div>
+    </div>
+    <div class="side" style="justify-content:space-between">
+      <div class="timer" data-min="7"><div class="lb">เวลาสถานี 3</div><div class="t">7:00</div><button>เริ่มจับเวลา</button></div>
+      <img class="bear" src="mascot.webp" alt="">
+    </div>
+  </div>
+  <aside class="n">(7 นาที) เปิดไฟล์ CSV ใน Google Sheets (ไฟล์ → นำเข้า หรือลากไฟล์ลง Drive แล้วเปิดด้วย Sheets) คอลัมน์ A ถึง G ตรงกับ codebook ให้แต่ละกลุ่มเลือกตัวเลข 2 ตัวจากคำตอบของ AI ในสถานี 2 มาเทียบ แล้วเขียนใบตรวจ ค่าเฉลี่ยดิบ 622.5 ทำให้เห็นทันทีว่า 9,999 ทำอะไรกับตัวเลข ถ้าสูตรขึ้น error ให้ลองเปลี่ยนเครื่องหมายจุลภาคเป็นอัฒภาค ซึ่งขึ้นกับการตั้งค่าภาษาของไฟล์ ทุกสูตรควรทดสอบกับบัญชีฟรีก่อนวันงาน</aside>
+</section>
+
+<section class="s" aria-label="เฉลยสถานี 3">
+  <h2 data-k="เฉลยสถานี 3">เฉลยสถานี 3: ตำบล ข รอบหลัง ตัวเลขจาก Sheets</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g4 grow">
+        <div class="card mid-c" style="text-align:center;border-top:.8cqw solid var(--red);gap:.6cqw"><div style="font-size:2.1cqw;font-weight:700">ค่าเฉลี่ยดิบ</div><div class="big" style="font-size:5.4cqw">622.5</div><div class="sm" style="font-size:1.8cqw">รวม 9,999 ไปด้วย</div></div>
+        <div class="card mid-c" style="text-align:center;border-top:.8cqw solid var(--green);gap:.6cqw"><div style="font-size:2.1cqw;font-weight:700">ค่าเฉลี่ยหลังตัด</div><div class="big" style="font-size:5.4cqw;color:var(--green)">176.0</div><div class="sm" style="font-size:1.8cqw">21 คน</div></div>
+        <div class="card mid-c" style="text-align:center;border-top:.8cqw solid var(--green);gap:.6cqw"><div style="font-size:2.1cqw;font-weight:700">มัธยฐาน</div><div class="big" style="font-size:5.4cqw;color:var(--green)">155</div><div class="sm" style="font-size:1.8cqw">ไม่สนใจ 9,999</div></div>
+        <div class="card mid-c" style="text-align:center;border-top:.8cqw solid var(--green);gap:.6cqw"><div style="font-size:2.1cqw;font-weight:700">ถึงเกณฑ์ 150</div><div class="big" style="font-size:5.4cqw;color:var(--green)">52.4%</div><div class="sm" style="font-size:1.8cqw">11 จาก 21 คน</div></div>
+      </div>
+      <div class="card" style="flex-direction:row;gap:1.2cqw;align-items:center;padding:.8cqw 1.4cqw"><span style="font-size:2.4cqw">📝</span><span style="font-size:1.8cqw"><b>ตัวอย่างใบตรวจ:</b> เช็กค่าเฉลี่ยตำบล ข หลัง เทียบกับ Sheets → <b style="color:var(--green)">ตรง 176.0</b> · แถวซ้ำ: A17 รอบหลัง</span></div>
+    </div>
+    <div class="side"><div class="say">ตัวเลข AI กับ Sheets ตรงกัน ค่อยกล้าเอาไปพูดต่อ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ถามว่ากี่กลุ่มที่ตัวเลข AI ตรงกับ Sheets กลุ่มที่ไม่ตรง ส่วนใหญ่เป็นเพราะ AI ไม่ได้ตัด 9,999 หรือนับแถวซ้ำ ให้อ่านใบตรวจของกลุ่มนั้นให้ห้องฟัง นี่คือหัวใจของ Human in the loop ที่พูดไว้ตอนเช้า</aside>
+</section>
+
+<section class="s" aria-label="กราฟที่อ่านง่าย">
+  <h2 data-k="สถานี 4 · กราฟ">กราฟที่ดี: ชื่อกราฟคือข้อสรุป และตำบลที่ไม่ขยับต้องเห็นทันที</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="card grow" style="padding:.8cqw 1.2cqw">
+        <svg class="fl" viewBox="0 0 1000 400" role="img" aria-label="กราฟดัมเบลมัธยฐานก่อนและหลังรายตำบล">
+          <text x="20" y="40" font-size="27" font-weight="800" fill="#1D2D5F">ตำบล ก ข ค มัธยฐานขึ้นจาก 85 เป็น 150–155 นาที · ตำบล ง แทบไม่ขยับ</text>
+          <text x="20" y="72" font-size="19" fill="#5b5b5b">มัธยฐานนาทีต่อสัปดาห์ เฉพาะคนที่มีข้อมูลครบสองรอบ</text>
+          <line x1="762" y1="95" x2="762" y2="350" stroke="#006838" stroke-width="2" stroke-dasharray="6 6"/><text x="762" y="380" font-size="19" fill="#006838" text-anchor="middle">เกณฑ์ 150</text>
+          <g font-size="24" font-weight="800">
+            <text x="20" y="135" fill="#2C2C2C">ตำบล ก (22)</text><line x1="519" y1="127" x2="772" y2="127" stroke="#9E9E9E" stroke-width="6"/><circle cx="519" cy="127" r="14" fill="#9E9E9E"/><circle cx="772" cy="127" r="14" fill="#006838"/><text x="795" y="135" fill="#006838">152.5</text>
+            <text x="20" y="200" fill="#2C2C2C">ตำบล ข (21)</text><line x1="519" y1="192" x2="781" y2="192" stroke="#9E9E9E" stroke-width="6"/><circle cx="519" cy="192" r="14" fill="#9E9E9E"/><circle cx="781" cy="192" r="14" fill="#006838"/><text x="804" y="200" fill="#006838">155</text>
+            <text x="20" y="265" fill="#2C2C2C">ตำบล ค (21)</text><line x1="519" y1="257" x2="762" y2="257" stroke="#9E9E9E" stroke-width="6"/><circle cx="519" cy="257" r="14" fill="#9E9E9E"/><circle cx="762" cy="257" r="14" fill="#006838"/><text x="785" y="265" fill="#006838">150</text>
+            <text x="20" y="330" fill="#C8102E">ตำบล ง (18)</text><line x1="612" y1="322" x2="631" y2="322" stroke="#C8102E" stroke-width="6"/><circle cx="612" cy="322" r="14" fill="#9E9E9E"/><circle cx="631" cy="322" r="14" fill="#C8102E"/><text x="655" y="330" fill="#C8102E">110 → 115</text>
+            <text x="480" y="105" fill="#9E9E9E" font-size="19">● ก่อน 85</text><text x="760" y="105" fill="#006838" font-size="19" text-anchor="end">หลัง ●</text>
+          </g>
+        </svg>
+      </div>
+      <div class="card" style="flex-direction:row;gap:1.2cqw;align-items:center;padding:.7cqw 1.4cqw;font-size:1.6cqw"><b style="color:var(--red);white-space:nowrap">3 กติกา</b><span>ใช้ตำแหน่งบนแกนเดียวกัน · ตัดสีและเส้นที่ไม่จำเป็น · เน้นจุดเดียวด้วยสี</span></div>
+    </div>
+    <div class="side"><div class="say">กราฟที่ดีไม่ต้องให้คนอ่านเดาว่าจะสื่ออะไร</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) กราฟนี้เรียกว่า dumbbell หรือ slope chart วาดจากข้อมูลจริงของไฟล์ เฉพาะคนที่มีข้อมูลครบสองรอบ ตำบล ง ที่ไม่ขยับเห็นทันทีเป็นเส้นสั้นสีแดง หลักการมาจาก Cleveland &amp; McGill (1984) ที่พบว่าคนอ่านตำแหน่งบนแกนร่วมได้แม่นที่สุด และจาก Storytelling with Data ของ Knaflic ที่ให้ตัดสิ่งรก เน้นจุดเดียว และตั้งชื่อกราฟเป็นข้อสรุป</aside>
+</section>
+
+<section class="s lab" aria-label="สถานี 4 กราฟ" id="l4">
+  <h2 data-k="สถานี 4 · 6 นาที">สถานี 4: กราฟ 1 ภาพ ที่ผู้ให้ทุนอ่านแล้วเข้าใจใน 5 วินาที</h2>
+  <div class="c">
+    <div class="main">
+      <div class="pbox" style="flex:1"><div class="ph">คำสั่งสถานี 4<button class="cp">คัดลอก</button></div><pre style="font-size:1.85cqw;line-height:1.55">ทำกราฟแท่งจัดกลุ่ม 1 ภาพ
+แกน X เป็นตำบล แท่งสีเทาคือก่อน แท่งสีเขียวคือหลัง แกน Y เป็นร้อยละของผู้ที่ได้ตั้งแต่ 150 นาทีต่อสัปดาห์
+ใช้ข้อมูลหลังตัดแถวซ้ำ ค่าว่าง และค่าเกิน 6,720 และใช้เฉพาะคนที่มีข้อมูลครบทั้งสองรอบ
+ใส่ตัวเลขบนแท่ง ใส่ n ของแต่ละตำบลใต้ชื่อตำบล และตั้งชื่อกราฟเป็นข้อสรุปหนึ่งประโยค
+ถ้าแสดงอักษรไทยในกราฟไม่ได้ ให้ใช้ป้ายภาษาอังกฤษแทน</pre></div>
+      <div style="font-size:1.75cqw;font-weight:700;color:var(--gold)">ภาษาไทยเป็นกล่องสี่เหลี่ยม? ดูสไลด์สำรอง "ติดปัญหาตรงไหน" · เฉลยหน้าถัดไป</div>
+    </div>
+    <div class="side" style="justify-content:space-between">
+      <div class="timer" data-min="6"><div class="lb">เวลาสถานี 4</div><div class="t">6:00</div><button>เริ่มจับเวลา</button></div>
+      <img class="bear" src="mascot.webp" alt="">
+    </div>
+  </div>
+  <aside class="n">(6 นาที) Help ของ Google ยืนยันว่าแอป Gemini สร้างกราฟจากสเปรดชีตได้และกด Edit เปลี่ยนชนิดกราฟได้ แต่ยังไม่พบข้อมูลว่าแสดงอักษรไทยในกราฟได้ไหม ต้องทดสอบก่อนวันงาน ถ้าเป็นภาพจาก matplotlib อักษรไทยอาจกลายเป็นกล่องสี่เหลี่ยม แผนสำรองคือใช้ป้ายอังกฤษหรือทำกราฟใน Sheets เฉลยเป็นร้อยละเฉพาะคนที่มีข้อมูลครบ ตำบล ง เท่าเดิม 38.9 ชวนห้องดูว่าชื่อกราฟของแต่ละกลุ่มเขียนว่าอะไร กลุ่มไหนเขียนว่า "โครงการได้ผล" ให้ช่วยกันแก้</aside>
+</section>
+
+<section class="s" aria-label="เฉลยสถานี 4">
+  <h2 data-k="เฉลยสถานี 4">เฉลยสถานี 4: กราฟที่ชื่อกราฟบอกข้อสรุป</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="card grow" style="padding:.8cqw 1.2cqw">
+        <svg class="fl" viewBox="0 0 1000 420" role="img" aria-label="กราฟแท่งร้อยละผู้ถึงเกณฑ์ก่อนและหลังรายตำบล">
+          <g font-family="Sarabun">
+            <text x="20" y="38" font-size="26" font-weight="800" fill="#1D2D5F">3 ตำบลถึงเกณฑ์เพิ่มราว 23 จุด · ตำบล ง ไม่เปลี่ยน</text>
+            <text x="20" y="68" font-size="18" fill="#5b5b5b">ร้อยละผู้ที่ได้ตั้งแต่ 150 นาทีต่อสัปดาห์ เฉพาะคนที่มีข้อมูลครบสองรอบ</text>
+            <line x1="60" y1="360" x2="980" y2="360" stroke="#9E9E9E" stroke-width="2"/>
+            <g font-weight="800" text-anchor="middle" font-size="20">
+              <rect x="100" y="236" width="80" height="124" fill="#BDBDBD"/><text x="140" y="228" fill="#555">32</text>
+              <rect x="185" y="148" width="80" height="212" fill="#006838"/><text x="225" y="140" fill="#006838">55</text>
+              <rect x="330" y="249" width="80" height="111" fill="#BDBDBD"/><text x="370" y="241" fill="#555">29</text>
+              <rect x="415" y="156" width="80" height="204" fill="#006838"/><text x="455" y="148" fill="#006838">52</text>
+              <rect x="560" y="249" width="80" height="111" fill="#BDBDBD"/><text x="600" y="241" fill="#555">29</text>
+              <rect x="645" y="156" width="80" height="204" fill="#006838"/><text x="685" y="148" fill="#006838">52</text>
+              <rect x="790" y="208" width="80" height="152" fill="#BDBDBD"/><text x="830" y="200" fill="#555">39</text>
+              <rect x="875" y="208" width="80" height="152" fill="#C8102E"/><text x="915" y="200" fill="#C8102E">39</text>
+              <g font-size="22" fill="#2C2C2C"><text x="183" y="392">ตำบล ก (22)</text><text x="413" y="392">ตำบล ข (21)</text><text x="643" y="392">ตำบล ค (21)</text><text x="873" y="392" fill="#C8102E">ตำบล ง (18)</text></g>
+            </g>
+            <g font-size="19"><rect x="760" y="85" width="18" height="18" fill="#BDBDBD"/><text x="785" y="100" fill="#555">ก่อน</text><rect x="850" y="85" width="18" height="18" fill="#006838"/><text x="875" y="100" fill="#555">หลัง</text></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="side"><div class="say">ชื่อกราฟคือประโยคที่อยากให้ผู้ให้ทุนจำ ไม่ใช่ "กราฟแสดงข้อมูล"</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) กราฟเฉลยใช้เฉพาะคนที่มีข้อมูลครบสองรอบ ตัวเลขละเอียด ก 31.8 → 54.5, ข 28.6 → 52.4, ค 28.6 → 52.4, ง 38.9 → 38.9 ตำบล ง ใช้สีแดงเพื่อเน้นจุดเดียว ให้ห้องโหวตกราฟของกลุ่มที่ชื่อกราฟดีที่สุด ถ้ากราฟของ AI เป็นอักษรไทยกล่องสี่เหลี่ยม ใช้เป็นบทเรียนว่าต้องตรวจทุกครั้ง</aside>
+</section>
+
+<section class="s" aria-label="เฉลยกับดัก">
+  <h2 data-k="เฉลยกับดัก">เฉลยกับดักของ อ.หมี: 4 จุด ใน 173 แถว</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-rows:repeat(2,minmax(0,1fr))">
+        <div class="card cl"><b style="font-size:2.2cqw">① A17 ซ้ำในรอบหลัง</b><span style="font-size:2cqw">ตำบล ก รอบหลังกลายเป็น 23 คน มัธยฐาน 150 แทน 152.5</span><span class="tag y" style="font-size:1.5cqw">แก้: ลบแถวซ้ำ</span></div>
+        <div class="card cl"><b style="font-size:2.2cqw">② B08 = 9,999 นาที</b><span style="font-size:2cqw">ค่าเฉลี่ยตำบล ข หลังพุ่งเป็น 622.5 จากจริง 176.0</span><span class="tag y" style="font-size:1.5cqw">แก้: ตัดเกิน 6,720 · ดูมัธยฐานคู่</span></div>
+        <div class="card cl"><b style="font-size:2.2cqw">③ C12 ว่างในรอบก่อน</b><span style="font-size:2cqw">ถ้านับเป็น 0 ค่าเฉลี่ยตำบล ค ก่อนลดเป็น 107.7 จากจริง 112.9</span><span class="tag y" style="font-size:1.5cqw">แก้: ค่าว่างไม่ใช่ 0</span></div>
+        <div class="card cl" style="border-left-color:var(--navy);background:#FFF6CC"><b style="font-size:2.2cqw;color:var(--navy)">④ ตำบล ง หาย 4 คน</b><span style="font-size:2cqw">ทั้ง 4 คนใช้อุปกรณ์ช่วยเดิน และรอบก่อนแทบไม่ได้ขยับ</span><span class="tag" style="font-size:1.5cqw">ใหญ่ที่สุด ดูหน้าถัดไป</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">3 ข้อแรก AI มักเจอ ข้อที่ 4 คนต้องเป็นคนเจอ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) ถามห้องทีละข้อว่ากลุ่มไหนเจอเอง กลุ่มไหน AI เจอ สามข้อแรกเป็นความผิดเชิงเทคนิคที่สั่งให้ AI ตรวจได้ถ้าเราเขียนกติกาไว้ ข้อสี่ไม่ใช่ความผิดของไฟล์ แต่เป็นความจริงของโครงการที่ตัวเลขซ่อนไว้ AI ตอบได้ว่ามีคนหายไป แต่คนที่รู้จักพื้นที่ต้องเป็นคนถามว่าทำไม</aside>
+</section>
+
+<section class="s" aria-label="ตำบล ง และคนที่หายไป">
+  <h2 data-k="เฉลยกับดัก">ตำบล ง "ดีขึ้น 30 นาที" ... หรือแค่คนที่ขยับน้อยหายไป</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow">
+        <div class="card" style="border-top:.8cqw solid var(--red);gap:.8cqw;text-align:center;justify-content:center">
+          <h3>ดูทุกคนที่มีข้อมูล</h3>
+          <div style="font-size:1.8cqw">รอบก่อน 22 คน → รอบหลัง 18 คน</div>
+          <div class="big" style="font-size:5.4cqw">85 → 115</div>
+          <div class="mid" style="color:var(--red)">ดูเหมือนดีขึ้น 30 นาที</div>
+        </div>
+        <div class="card" style="border-top:.8cqw solid var(--green);gap:.8cqw;text-align:center;justify-content:center">
+          <h3 style="color:var(--green)">ดูเฉพาะคนเดิม 18 คน</h3>
+          <div style="font-size:1.8cqw">จับคู่ก่อน–หลังด้วย resp_id</div>
+          <div class="big" style="font-size:5.4cqw;color:var(--green)">110 → 115</div>
+          <div class="mid" style="color:var(--green)">ส่วนต่างรายคน มัธยฐาน 0</div>
+        </div>
+      </div>
+      <div class="card" style="flex-direction:row;gap:1.2cqw;align-items:center;padding:.8cqw 1.4cqw"><span style="font-size:2.6cqw">🦯</span><span style="font-size:1.75cqw">4 คนที่หาย (D04 D09 D15 D21) ใช้อุปกรณ์ช่วยเดินทั้งหมด รอบก่อนได้ 0, 0, 0, 20 นาที · <b>คำถามที่ต้องไปถามในพื้นที่: กิจกรรมของเราเหมาะกับคนใช้ไม้เท้าไหม</b></span></div>
+    </div>
+    <div class="side"><div class="say">ตัวเลขดีขึ้นเพราะคนที่ลำบากที่สุดหายไป นี่ไม่ใช่ข่าวดีนะครับ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) สไลด์สำคัญที่สุดของหัวข้อ D ถ้าดูทุกคนที่มีข้อมูล ตำบล ง ดูดีขึ้น 30 นาที แต่ถ้าดูเฉพาะคนเดิมที่มีข้อมูลครบ มัธยฐานขยับแค่ 110 เป็น 115 และส่วนต่างรายคนมีมัธยฐานเป็น 0 สิ่งที่เปลี่ยนคือองค์ประกอบของกลุ่ม ไม่ใช่พฤติกรรม นี่คือ "คนหลุดออก" จากอุ่นเครื่องข้อ 1 ข้อค้นพบนี้จะเป็นวัตถุดิบของหัวข้อ E (ฟังเสียงจากรายงานภาคสนามว่าทำไมหายไป) และหัวข้อ F (ข้อเสนอ เช่น กิจกรรมนั่งเก้าอี้)</aside>
+</section>
+
+<section class="s" aria-label="เขียนข้อสังเกต">
+  <h2 data-k="ส่งต่อหัวข้อ F">ข้อสังเกตที่ดี: มีตัวเลข มี n และไม่อ้างสาเหตุ</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);flex:none">
+        <div class="card" style="border-top:.8cqw solid var(--red);gap:.6cqw"><h3>❌ แบบที่เจอบ่อย</h3><div style="font-size:1.9cqw;font-style:italic;color:var(--navy)">"โครงการได้ผลดีมาก ผู้สูงอายุออกกำลังกายมากขึ้นทุกตำบล"</div><span class="sm" style="font-size:1.55cqw">ไม่มีตัวเลข · ไม่จริงสำหรับตำบล ง · อ้างสาเหตุ</span></div>
+        <div class="card" style="border-top:.8cqw solid var(--green);gap:.6cqw"><h3 style="color:var(--green)">✅ แบบที่ตรวจได้</h3><div style="font-size:1.75cqw;color:var(--navy);line-height:1.5">"ตำบล ก ข ค มัธยฐานเพิ่มจาก 85 เป็น 150–155 นาที (n = 21–22) ผู้ถึงเกณฑ์เพิ่มราว 23 จุด ตำบล ง ไม่เปลี่ยน (n = 18) และผู้ใช้อุปกรณ์ช่วยเดิน 4 คนของตำบล ง ไม่มีข้อมูลรอบหลัง"</div></div>
+      </div>
+      <div class="pbox grow" style="border:.15cqw solid var(--pearl)"><div class="ph">ให้ AI ร่างข้อสังเกต แล้วคนตรวจ<button class="cp">คัดลอก</button></div><pre style="font-size:1.7cqw;line-height:1.5">จากตารางที่คำนวณแล้ว เขียนข้อสังเกต 3 ข้อ ข้อละไม่เกิน 2 บรรทัด ทุกข้อต้องมีตัวเลขและ n กำกับ ห้ามใช้คำว่า "เพราะโครงการ" หรือ "ส่งผลให้" ปิดท้ายด้วยข้อจำกัด 1 ประโยคว่าเป็นข้อมูลก่อน–หลังที่ไม่มีกลุ่มเปรียบเทียบ</pre></div>
+    </div>
+    <div class="side"><div class="say">ข้อสังเกต 3 ข้อนี้ คือวัตถุดิบของบ่ายนี้ทั้งหมด</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) อ่านสองกล่องเทียบกัน ข้อสังเกตที่ดีคือประโยคที่คนอื่นตรวจได้จากตาราง ให้แต่ละกลุ่มใช้คำสั่งนี้ในแชตเดิม แล้วนำข้อสังเกตทั้ง 3 ข้อติดตัวไปหัวข้อ E และ F ห้ามลืมเขียนใบตรวจของข้อสังเกตอย่างน้อย 1 ข้อ ตัวเลข "เพิ่มราว 23 จุด" คิดจากคนที่มีข้อมูลครบของตำบล ก ข ค ซึ่งเพิ่ม 22.7, 23.8 และ 23.8 จุด</aside>
+</section>
+
+<section class="s" aria-label="สรุปหัวข้อ D">
+  <h2 data-k="สรุปหัวข้อ D">จำแค่ 2 ประโยค แล้วไปฟังเสียงจากรายงานภาคสนาม</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow">
+        <div class="card mid-c cl" style="gap:1cqw"><div class="big" style="font-size:5cqw">1</div><div class="mid" style="font-size:3cqw">ถามทุกครั้ง: ใช้กี่แถว ตัดกี่แถว ตัดแถวไหน</div><div class="sm" style="font-size:1.9cqw">แล้วตรวจตัวเลข 2 ตัวใน Sheets</div></div>
+        <div class="card mid-c" style="gap:1cqw;border-left:.6cqw solid var(--green)"><div class="big" style="font-size:5cqw;color:var(--green)">2</div><div class="mid" style="font-size:3cqw">ก่อน–หลังบอกว่าเปลี่ยน ไม่ได้บอกว่าเปลี่ยนเพราะเรา</div><div class="sm" style="font-size:1.9cqw">ดูมัธยฐาน ดู n และดูว่าใครหายไป</div></div>
+      </div>
+      <div class="banner r">ต่อไป หัวข้อ E: ทำไมคนใช้ไม้เท้าในตำบล ง หายไป · ข้อมูลเชิงคุณภาพ</div>
+    </div>
+    <div class="side"><div class="say">ตัวเลขบอกว่าใครหายไป รายงานภาคสนามจะบอกว่าทำไม</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(30 วินาที) ให้ทั้งห้องพูดสองประโยคนี้พร้อมกัน แล้วเชื่อมไปหัวข้อ E ซึ่งจะใช้ Gemini Notebook อ่านรายงานภาคสนามเพื่อตอบคำถามที่ตัวเลขตอบไม่ได้ ว่าทำไมผู้ใช้อุปกรณ์ช่วยเดินในตำบล ง หายไป ถ้ารายงานภาคสนามในกรณีศึกษายังไม่มีเรื่องนี้ ต้องเพิ่มให้สอดคล้องกัน</aside>
+</section>
+
+<section class="s" aria-label="สไลด์สำรอง">
+  <h2 data-k="สำรอง">สไลด์สำรอง: ใช้เมื่อมีเวลาเหลือ หรือมีกลุ่มติดปัญหา</h2>
+  <div class="c wb">
+    <div class="main" style="justify-content:center">
+      <div class="g3">
+        <div class="card mid-c" style="text-align:center;gap:.6cqw"><div style="font-size:3.4cqw">🛠️</div><b style="font-size:2.1cqw">ติดปัญหาตรงไหน</b><span class="sm" style="font-size:1.6cqw">แก้ปัญหาที่เจอบ่อย 6 แบบ</span></div>
+        <div class="card mid-c" style="text-align:center;gap:.6cqw"><div style="font-size:3.4cqw">📐</div><b style="font-size:2.1cqw">สถิติแค่ไหนพอ</b><span class="sm" style="font-size:1.6cqw">ถ้ามีคนถามเรื่อง p-value</span></div>
+        <div class="card mid-c" style="text-align:center;gap:.6cqw"><div style="font-size:3.4cqw">🤖</div><b style="font-size:2.1cqw">AI ผิดตรงไหนบ่อย</b><span class="sm" style="font-size:1.6cqw">หลักฐานจากงานวิจัย</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ไม่ต้องใช้ทุกหน้า หยิบเฉพาะที่ห้องต้องการ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">หน้าคั่น ไม่นับเวลา สไลด์หลังจากนี้ใช้เมื่อมีเวลาเหลือ หรือเมื่อห้องติดปัญหา</aside>
+</section>
+
+<section class="s" aria-label="แก้ปัญหาที่เจอบ่อย">
+  <h2 data-k="สำรอง">ติดปัญหาตรงไหน: 6 อาการที่เจอบ่อย และทางแก้</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow" style="grid-template-rows:repeat(2,minmax(0,1fr))">
+        <div class="card cl"><b style="font-size:2.3cqw">⏳ ขึ้นว่าใช้ครบโควตา</b><span style="font-size:2cqw">สลับไปบัญชีสมาชิกคนถัดไป หรือข้ามไปตรวจใน Sheets</span></div>
+        <div class="card cl"><b style="font-size:2.3cqw">‹/› ไม่มีปุ่มแสดงโค้ด</b><span style="font-size:2cqw">พิมพ์ต่อว่า "แสดงโค้ดที่ใช้คำนวณ" ถ้ายังไม่มี ให้ตรวจทุกตัวเลขใน Sheets</span></div>
+        <div class="card cl"><b style="font-size:2.3cqw">🐢 ตอบช้ามาก</b><span style="font-size:2cqw">รอ 1 นาที อย่ากดส่งซ้ำ ถ้าค้าง เปิดแชตใหม่แล้วแนบไฟล์ใหม่</span></div>
+        <div class="card cl"><b style="font-size:2.3cqw">▯▯ ภาษาไทยในกราฟเป็นกล่อง</b><span style="font-size:2cqw">สั่ง "ใช้ป้ายภาษาอังกฤษ" หรือทำกราฟใน Sheets: แทรก → แผนภูมิ</span></div>
+        <div class="card cl"><b style="font-size:2.3cqw">#ERROR! ในสูตร</b><span style="font-size:2cqw">เปลี่ยน , เป็น ; · ตรวจว่าคอลัมน์ G คือ pa_min_week</span></div>
+        <div class="card cl"><b style="font-size:2.3cqw">📄 อ่านไฟล์ไม่ออก</b><span style="font-size:2cqw">เปิดไฟล์ใน Sheets ก่อน แล้วแนบจากไดรฟ์แทน</span></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ติดปัญหาไม่ใช่เรื่องน่าอาย คือบทเรียนว่าเครื่องมือฟรีมีข้อจำกัด</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">ใช้เมื่อมีกลุ่มติดปัญหา ทีมงานผู้ช่วยควรถ่ายรูปหน้านี้ไว้ในมือถือ ข้อที่ต้องทดสอบก่อนวันงาน: ปุ่มแสดงโค้ด ภาษาไทยในกราฟ และเครื่องหมายคั่นในสูตร</aside>
+</section>
+
+<section class="s" aria-label="ระดับสถิติ">
+  <h2 data-k="สำรอง">สถิติแค่ไหนพอสำหรับรายงานโครงการ</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)">
+        <div class="card" style="border-top:.8cqw solid var(--green);gap:1cqw">
+          <h3 style="color:var(--green)">✅ ใช้ได้เลย อธิบายผู้ให้ทุนได้</h3>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:1cqw 1.2cqw;font-size:2cqw;align-items:center">
+            <span>➖</span><span><b>ส่วนต่างรายคน</b> หลัง ลบ ก่อน</span>
+            <span>📈</span><span><b>ร้อยละคนที่ดีขึ้น</b></span>
+            <span>⚖️</span><span><b>มัธยฐาน</b> คู่กับค่าเฉลี่ย</span>
+            <span>🎯</span><span><b>ร้อยละที่ถึง 150 นาที</b></span>
+            <span>👥</span><span><b>n</b> ทุกช่อง</span>
+          </div>
+        </div>
+        <div class="card" style="border-top:.8cqw solid var(--navy);gap:.9cqw">
+          <h3 style="color:var(--navy)">📛 รู้แค่ชื่อ</h3>
+          <div style="font-size:2.1cqw;line-height:1.5"><b>Wilcoxon</b><br><span class="sm" style="font-size:1.75cqw">นาทีจับคู่ ข้อมูลเบ้</span></div>
+          <div style="font-size:2.1cqw;line-height:1.5"><b>McNemar</b><br><span class="sm" style="font-size:1.75cqw">ผ่าน/ไม่ผ่าน จับคู่</span></div>
+          <div style="font-size:2.1cqw;line-height:1.5"><b>Paired t-test</b><br><span class="sm" style="font-size:1.75cqw">ข้อมูลไม่เบ้</span></div>
+        </div>
+      </div>
+      <div class="banner r" style="font-size:2.05cqw">จะใช้ p-value ปรึกษานักสถิติ · p-value ไม่ได้พิสูจน์ว่าเป็นผลของโครงการ</div>
+    </div>
+    <div class="side"><div class="say">AI ให้ p-value ได้ใน 3 วินาที แต่อธิบายผู้ให้ทุนไม่ได้ ก็ยังไม่ควรใช้</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(สำรอง · 1 นาที) ฝั่งซ้ายคือสิ่งที่ภาคีทุกคนอธิบายได้เอง ฝั่งขวาให้รู้ชื่อไว้ เผื่อ AI เสนอขึ้นมาเอง ซึ่งมันชอบเสนอ ถ้า AI ทำ Wilcoxon ให้ ไม่ใช่เรื่องผิด แต่ต้องมีคนที่อธิบายได้ว่ามันแปลว่าอะไร และระวังว่าการทดสอบเหล่านี้ตอบคำถามว่า "เปลี่ยนจริงไหม" ไม่ได้ตอบว่า "เปลี่ยนเพราะโครงการ"</aside>
+</section>
+
+<section class="s" aria-label="AI ผิดตรงไหนบ่อย">
+  <h2 data-k="สำรอง">ทำไมต้องไปตรวจใน Sheets: AI ผิดที่การคำนวณบ่อยที่สุด</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow">
+        <div class="card mid-c" style="text-align:center;gap:.8cqw;border-top:.8cqw solid var(--red)"><div class="big" style="font-size:5.4cqw">59%</div><div style="font-size:1.9cqw;font-weight:700;color:var(--navy)">ของความผิดในงานวิเคราะห์ข้อมูล เป็นความผิดตอนรันและคำนวณ</div><div class="sm">DAComp, ธ.ค. 2025</div></div>
+        <div class="card mid-c" style="text-align:center;gap:.8cqw;border-top:.8cqw solid var(--gold)"><div style="font-size:3cqw;font-weight:800;color:var(--navy);line-height:1.2">9,073<br><span style="font-size:2cqw;color:#5b5b5b">จากจริง</span><br><span style="color:var(--red)">11,838</span></div><div style="font-size:1.9cqw;font-weight:700;color:var(--navy)">AI วิเคราะห์ไม่ครบแถว แต่ตอบมั่นใจ</div><div class="sm">ตัวอย่างใน DAComp</div></div>
+        <div class="card mid-c" style="text-align:center;gap:.8cqw;border-top:.8cqw solid var(--navy)"><div class="big" style="font-size:5.4cqw;color:var(--navy)">67%</div><div style="font-size:1.9cqw;font-weight:700;color:var(--navy)">AI เป็นผู้ตรวจ ตัดสินตรงกับผู้เชี่ยวชาญ</div><div class="sm">InfiAgent-DABench, ICML 2024</div></div>
+      </div>
+      <div class="banner r">ถามทุกครั้ง: ใช้กี่แถว ตัดกี่แถว ตัดแถวไหน · และอย่าให้ AI ตรวจงาน AI</div>
+    </div>
+    <div class="side"><div class="say">ให้ลูกเขียนการบ้านเอง ตรวจเอง ได้เต็มทุกข้อแน่นอนครับ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(สำรอง · 1 นาที) DAComp (ธ.ค. 2025) พบว่าร้อยละ 59 ของความผิดในงานวิเคราะห์ข้อมูลเป็นความผิดตอนรันโค้ดและคำนวณ มีกรณีหนึ่งที่ใช้ 9,073 แถวจาก 11,838 แถว จึงต้องถามจำนวนแถวทุกครั้ง ส่วน InfiAgent-DABench (Hu et al., ICML 2024) ให้ GPT-4 เป็นผู้ตรวจ ได้ผลตรงกับผู้เชี่ยวชาญเฉลี่ยราวร้อยละ 67 ผู้วิจัยเองบอกว่ายังไม่น่าพอใจ ทางที่ดีกว่าคือคนตรวจด้วยเครื่องมืออื่น ซึ่งก็คือ Sheets ในสถานีถัดไป</aside>
+</section>
+
+<script type="application/json" id="csvdata">"resp_id,tambon,sex,age_group,walking_aid,round,pa_min_week\nA01,\u0e01,M,60-69,0,pre,300\nA02,\u0e01,F,70-79,0,pre,100\nA03,\u0e01,F,70-79,0,pre,420\nA04,\u0e01,M,60-69,0,pre,80\nA05,\u0e01,F,70-79,0,pre,120\nA06,\u0e01,F,60-69,0,pre,210\nA07,\u0e01,F,80+,0,pre,30\nA08,\u0e01,F,80+,0,pre,60\nA09,\u0e01,F,80+,0,pre,90\nA10,\u0e01,M,60-69,1,pre,0\nA11,\u0e01,F,70-79,0,pre,20\nA12,\u0e01,F,70-79,0,pre,180\nA13,\u0e01,M,60-69,0,pre,40\nA14,\u0e01,M,70-79,0,pre,45\nA15,\u0e01,M,70-79,0,pre,160\nA16,\u0e01,F,60-69,0,pre,240\nA17,\u0e01,M,60-69,1,pre,0\nA18,\u0e01,M,60-69,0,pre,0\nA19,\u0e01,F,70-79,0,pre,150\nA20,\u0e01,F,60-69,0,pre,140\nA21,\u0e01,F,60-69,0,pre,75\nA22,\u0e01,M,70-79,0,pre,60\nB01,\u0e02,M,60-69,0,pre,45\nB02,\u0e02,M,70-79,0,pre,80\nB03,\u0e02,M,80+,0,pre,85\nB04,\u0e02,F,60-69,0,pre,0\nB05,\u0e02,M,70-79,0,pre,155\nB06,\u0e02,F,70-79,0,pre,95\nB07,\u0e02,F,80+,0,pre,145\nB08,\u0e02,M,80+,0,pre,245\nB09,\u0e02,M,60-69,0,pre,65\nB10,\u0e02,F,70-79,1,pre,0\nB11,\u0e02,F,70-79,0,pre,50\nB12,\u0e02,F,70-79,0,pre,185\nB13,\u0e02,M,60-69,0,pre,35\nB14,\u0e02,F,80+,0,pre,125\nB15,\u0e02,M,60-69,0,pre,105\nB16,\u0e02,F,70-79,0,pre,65\nB17,\u0e02,M,60-69,0,pre,215\nB18,\u0e02,F,60-69,0,pre,305\nB19,\u0e02,F,80+,0,pre,425\nB20,\u0e02,F,60-69,1,pre,0\nB21,\u0e02,M,60-69,0,pre,25\nB22,\u0e02,M,60-69,0,pre,165\nC01,\u0e04,F,60-69,0,pre,145\nC02,\u0e04,F,60-69,1,pre,0\nC03,\u0e04,F,60-69,0,pre,40\nC04,\u0e04,F,60-69,0,pre,295\nC05,\u0e04,F,70-79,0,pre,15\nC06,\u0e04,M,70-79,0,pre,135\nC07,\u0e04,F,70-79,0,pre,155\nC08,\u0e04,F,80+,0,pre,55\nC09,\u0e04,F,60-69,0,pre,85\nC10,\u0e04,M,80+,1,pre,0\nC11,\u0e04,F,60-69,0,pre,175\nC12,\u0e04,F,70-79,0,pre,\nC13,\u0e04,F,60-69,0,pre,95\nC14,\u0e04,M,70-79,0,pre,205\nC15,\u0e04,M,70-79,0,pre,235\nC16,\u0e04,F,60-69,0,pre,0\nC17,\u0e04,M,60-69,0,pre,25\nC18,\u0e04,F,60-69,0,pre,70\nC19,\u0e04,F,60-69,0,pre,75\nC20,\u0e04,M,60-69,0,pre,35\nC21,\u0e04,M,60-69,0,pre,415\nC22,\u0e04,F,60-69,0,pre,115\nD01,\u0e07,F,70-79,0,pre,40\nD02,\u0e07,F,60-69,0,pre,150\nD03,\u0e07,M,70-79,0,pre,100\nD04,\u0e07,M,80+,1,pre,0\nD05,\u0e07,F,60-69,0,pre,60\nD06,\u0e07,F,70-79,0,pre,140\nD07,\u0e07,F,80+,0,pre,75\nD08,\u0e07,F,70-79,0,pre,180\nD09,\u0e07,F,70-79,1,pre,0\nD10,\u0e07,F,60-69,0,pre,60\nD11,\u0e07,F,70-79,0,pre,120\nD12,\u0e07,F,70-79,0,pre,420\nD13,\u0e07,F,70-79,0,pre,30\nD14,\u0e07,F,60-69,0,pre,240\nD15,\u0e07,F,70-79,1,pre,20\nD16,\u0e07,M,60-69,0,pre,160\nD17,\u0e07,F,80+,0,pre,45\nD18,\u0e07,F,60-69,0,pre,300\nD19,\u0e07,M,70-79,0,pre,80\nD20,\u0e07,F,60-69,0,pre,90\nD21,\u0e07,F,80+,1,pre,0\nD22,\u0e07,M,70-79,0,pre,210\nA01,\u0e01,M,60-69,0,post,420\nA02,\u0e01,F,70-79,0,post,130\nA03,\u0e01,F,70-79,0,post,480\nA04,\u0e01,M,60-69,0,post,120\nA05,\u0e01,F,70-79,0,post,330\nA06,\u0e01,F,60-69,0,post,300\nA07,\u0e01,F,80+,0,post,150\nA08,\u0e01,F,80+,0,post,70\nA09,\u0e01,F,80+,0,post,210\nA10,\u0e01,M,60-69,1,post,20\nA11,\u0e01,F,70-79,0,post,60\nA12,\u0e01,F,70-79,0,post,180\nA13,\u0e01,M,60-69,0,post,100\nA14,\u0e01,M,70-79,0,post,160\nA15,\u0e01,M,70-79,0,post,240\nA16,\u0e01,F,60-69,0,post,270\nA17,\u0e01,M,60-69,1,post,40\nA17,\u0e01,M,60-69,1,post,40\nA18,\u0e01,M,60-69,0,post,0\nA19,\u0e01,F,70-79,0,post,155\nA20,\u0e01,F,60-69,0,post,200\nA21,\u0e01,F,60-69,0,post,90\nA22,\u0e01,M,70-79,0,post,140\nB01,\u0e02,M,60-69,0,post,95\nB02,\u0e02,M,70-79,0,post,145\nB03,\u0e02,M,80+,0,post,155\nB04,\u0e02,F,60-69,0,post,0\nB05,\u0e02,M,70-79,0,post,305\nB06,\u0e02,F,70-79,0,post,160\nB07,\u0e02,F,80+,0,post,205\nB08,\u0e02,M,80+,0,post,9999\nB09,\u0e02,M,60-69,0,post,135\nB10,\u0e02,F,70-79,1,post,75\nB11,\u0e02,F,70-79,0,post,45\nB12,\u0e02,F,70-79,0,post,425\nB13,\u0e02,M,60-69,0,post,105\nB14,\u0e02,F,80+,0,post,185\nB15,\u0e02,M,60-69,0,post,245\nB16,\u0e02,F,70-79,0,post,125\nB17,\u0e02,M,60-69,0,post,215\nB18,\u0e02,F,60-69,0,post,335\nB19,\u0e02,F,80+,0,post,485\nB20,\u0e02,F,60-69,1,post,65\nB21,\u0e02,M,60-69,0,post,25\nB22,\u0e02,M,60-69,0,post,165\nC01,\u0e04,F,60-69,0,post,195\nC02,\u0e04,F,60-69,1,post,65\nC03,\u0e04,F,60-69,0,post,95\nC04,\u0e04,F,60-69,0,post,415\nC05,\u0e04,F,70-79,0,post,55\nC06,\u0e04,M,70-79,0,post,155\nC07,\u0e04,F,70-79,0,post,175\nC08,\u0e04,F,80+,0,post,85\nC09,\u0e04,F,60-69,0,post,150\nC10,\u0e04,M,80+,1,post,0\nC11,\u0e04,F,60-69,0,post,265\nC12,\u0e04,F,70-79,0,post,135\nC13,\u0e04,F,60-69,0,post,325\nC14,\u0e04,M,70-79,0,post,475\nC15,\u0e04,M,70-79,0,post,205\nC16,\u0e04,F,60-69,0,post,35\nC17,\u0e04,M,60-69,0,post,15\nC18,\u0e04,F,60-69,0,post,115\nC19,\u0e04,F,60-69,0,post,145\nC20,\u0e04,M,60-69,0,post,125\nC21,\u0e04,M,60-69,0,post,295\nC22,\u0e04,F,60-69,0,post,235\nD01,\u0e07,F,70-79,0,post,40\nD02,\u0e07,F,60-69,0,post,155\nD03,\u0e07,M,70-79,0,post,110\nD05,\u0e07,F,60-69,0,post,60\nD06,\u0e07,F,70-79,0,post,145\nD07,\u0e07,F,80+,0,post,70\nD08,\u0e07,F,70-79,0,post,185\nD10,\u0e07,F,60-69,0,post,55\nD11,\u0e07,F,70-79,0,post,120\nD12,\u0e07,F,70-79,0,post,430\nD13,\u0e07,F,70-79,0,post,25\nD14,\u0e07,F,60-69,0,post,240\nD16,\u0e07,M,60-69,0,post,150\nD17,\u0e07,F,80+,0,post,45\nD18,\u0e07,F,60-69,0,post,290\nD19,\u0e07,M,70-79,0,post,85\nD20,\u0e07,F,60-69,0,post,90\nD22,\u0e07,M,70-79,0,post,215\n"</script>
+<script>{const b=document.getElementById("dlcsv"),m=document.getElementById("dlmsg");b.addEventListener("click",async()=>{m.textContent="";let d=null;try{d=await claude.use("downloads")}catch(e){}if(!d){m.textContent="หน้านี้ดาวน์โหลดไม่ได้ ขอไฟล์จากทีมงาน";return}try{await d.save({filename:"case_khayab_kai.csv",data:JSON.parse(document.getElementById("csvdata").textContent)});m.textContent=""}catch(e){m.textContent=(e&&e.code==="declined")?"":"ดาวน์โหลดไม่สำเร็จ ขอไฟล์จากทีมงาน"}})}</script>
+<script>{const b=document.getElementById('add9'),s=document.getElementById('mm');b.addEventListener('click',()=>{s.classList.toggle('show');b.textContent=s.classList.contains('show')?'เอาคุณยาย 9,999 ออก':'เพิ่มคุณยาย 9,999 นาที'})}</script>
+</main>
+
+<nav class="nav" aria-label="ควบคุมสไลด์">
+  <button id="prev" aria-label="สไลด์ก่อนหน้า">‹</button>
+  <span id="pos">1</span>
+  <button id="next" aria-label="สไลด์ถัดไป">›</button>
+  <button id="nb">บทพูด (N)</button>
+  <button id="fs">เต็มจอ (F)</button>
+</nav>
+<div class="notes" id="notes" role="region" aria-label="บทพูดของวิทยากร"></div>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.s')];
+const pos=document.getElementById('pos');
+const notes=document.getElementById('notes');
+let cur=0;
+function show(){pos.textContent=(cur+1)+' / '+slides.length;const n=slides[cur].querySelector('.n');notes.innerHTML='<b>บทพูด สไลด์ '+(cur+1)+'</b><br>'+(n?n.innerHTML:'')}
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});show()}
+const seen=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);show()}}},{root:deck,threshold:[.6]});
+slides.forEach(s=>seen.observe(s));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('nb').onclick=()=>notes.classList.toggle('on');
+document.getElementById('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('button')&&e.key===' ')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on')}
+  else if(e.key==='f'||e.key==='F'){document.getElementById('fs').click()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
+});
+addEventListener('resize',()=>slides[cur].scrollIntoView({inline:'center',block:'nearest'}));
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>{
+  const box=b.closest('.pbox');const pre=box&&box.querySelector('pre');
+  const t=b.dataset.t||(pre?pre.textContent:'');
+  const o=b.textContent;
+  try{navigator.clipboard.writeText(t).then(()=>{b.textContent='คัดลอกแล้ว';setTimeout(()=>b.textContent=o,1400)},()=>{b.textContent='คัดลอกไม่ได้'})}catch(e){b.textContent='คัดลอกไม่ได้'}
+}));
+document.querySelectorAll('.timer').forEach(tm=>{
+  const out=tm.querySelector('.t'),btn=tm.querySelector('button');let left=+tm.dataset.min*60,iv=null;
+  const draw=()=>{out.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
+  btn.addEventListener('click',()=>{
+    if(iv){clearInterval(iv);iv=null;btn.textContent='เริ่มต่อ';return}
+    if(left<=0){left=+tm.dataset.min*60;draw()}
+    btn.textContent='หยุด';iv=setInterval(()=>{left--;draw();if(left<=0){clearInterval(iv);iv=null;btn.textContent='เริ่มใหม่';out.textContent='หมดเวลา'}},1000);
+  });
+});
+document.querySelectorAll('[data-rev]').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById(b.dataset.rev);s.classList.toggle('show');b.textContent=s.classList.contains('show')?'ซ่อนเฉลย':'ดูเฉลย'}));
+show();
+}
+</script>
+<script>(function(){var n=document.querySelector('nav.nav');if(!n)return;if(getComputedStyle(n).position==='static')n.style.position='relative';var a=document.createElement('a');a.href='../';a.textContent='☰ สารบัญ';a.setAttribute('aria-label','กลับไปหน้าสารบัญสไลด์');a.style.cssText='position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#ddd;text-decoration:none;font-size:13.5px;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:4px 10px;font-family:inherit';n.appendChild(a)})();</script>
+</body>
+</html>

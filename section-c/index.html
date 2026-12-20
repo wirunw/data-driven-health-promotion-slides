@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section C · เตรียมข้อมูลและสั่งงาน</title>
+<meta name="claude:search" content="ชุดสไลด์ HTML หัวข้อ C เตรียมข้อมูลให้ AI อ่านได้ และสั่งงานให้ตรงเป้า สำหรับภาคีสร้างเสริมสุขภาพ ตาราง tidy ล้างไฟล์โครงการใน Google Sheets ใบมอบหมายงาน 6 ช่อง ถามให้แคบ คำศัพท์สั่งงาน หมีเภสัชกรเล่าเรื่อง ห้องลองทำพร้อมคำสั่งให้คัดลอก">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching for non-technical health workers, warm and funny, a bear pharmacist narrates
+   IDEA a clinic-poster deck: one concept per board, drawn as a flowchart, an infographic or a mock screen, then a lab to try it
+   PICTURE every slide is mostly picture; mascot and bubble live in a fixed right column so the board is always full
+   COLOUR Pharm TU red header, gold rule, parchment ground; navy and pharmacy green for working parts; green boards = labs
+   TYPE Sarabun 800 titles + Sarabun 400 body, all sizes in container units so a slide scales as one picture
+   LAYOUT 16:9 boards in a horizontal snap scroller; content grid fills header-to-footer; phones shrink the board whole */
+:root{--red:#C8102E;--crim:#8B0000;--gold:#F4CD00;--green:#006838;--sage:#4CAF50;--navy:#1D2D5F;--parch:#FDF8EE;--ink:#2C2C2C;--grey:#9E9E9E;--pearl:#E8E8E8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#1a1a1a;color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23C8102E%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2236%22%20width%3D%229%22%20height%3D%2216%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2227.5%22%20y%3D%2227%22%20width%3D%229%22%20height%3D%2225%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2216%22%20width%3D%229%22%20height%3D%2236%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M12%2026%20L30%2017%20L40%2021%20L53%209%22%20fill%3D%22none%22%20stroke%3D%22%23F4CD00%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%229%22%20r%3D%224%22%20fill%3D%22%23F4CD00%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../dl-shim.js"></script>
+<script src="../gate.js"></script>
+</head>
+<body>
+<style>
+.deck{height:calc(100% - 52px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;counter-reset:pg;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{--sw:min(calc(100vw - 24px),calc((100dvh - 76px)*16/9));flex:0 0 var(--sw);width:var(--sw);aspect-ratio:16/9;align-self:center;margin-inline:calc((100vw - var(--sw))/2);scroll-snap-align:center;background:var(--parch);position:relative;overflow:hidden;container-type:size;counter-increment:pg;border-radius:6px}
+.s::before{content:"";position:absolute;left:0;top:6.2cqw;bottom:2.8cqw;width:.6cqw;background:var(--red)}
+.s::after{content:"คณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์   |   pharm.tu.ac.th   |   " counter(pg);position:absolute;left:0;right:0;bottom:0;height:2.8cqw;background:var(--red);color:#fff;font-size:1.15cqw;display:flex;align-items:center;justify-content:center;white-space:pre}
+.s h2{position:absolute;left:0;right:0;top:0;height:6.2cqw;margin:0;padding:0 17cqw 0 8.4cqw;background:var(--red);color:#fff;font-size:2.75cqw;font-weight:800;line-height:1.1;display:flex;align-items:center;border-bottom:.35cqw solid var(--gold)}
+.s h2::before{content:"";position:absolute;left:1.6cqw;top:50%;transform:translateY(-50%);width:5.2cqw;height:5.2cqw;background:#fff url(pharmtu-emblem.png) center/86% no-repeat;border-radius:.6cqw;border:.15cqw solid var(--gold)}
+.s h2::after{content:attr(data-k);position:absolute;right:1.6cqw;top:50%;transform:translateY(-50%);font-size:1.25cqw;font-weight:600;color:var(--gold);border:.12cqw solid var(--gold);border-radius:99px;padding:.25cqw 1cqw;white-space:nowrap}
+.c{position:absolute;left:3.2cqw;right:2cqw;top:7.6cqw;bottom:3.8cqw;font-size:2cqw;line-height:1.45;display:grid;grid-template-columns:minmax(0,1fr);gap:2cqw}
+.c.wb{grid-template-columns:minmax(0,1fr) 15.5cqw}
+.main{display:flex;flex-direction:column;gap:1.4cqw;height:100%;min-height:0}
+.grow{flex:1;min-height:0}
+.side{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.8cqw;height:100%}
+.bear{width:14.5cqw;height:auto;display:block}
+.say{width:100%;background:#fff;border:.22cqw solid var(--navy);border-radius:1.4cqw;padding:.9cqw 1.1cqw;font-size:1.6cqw;line-height:1.35;color:var(--navy);font-weight:700;position:relative}
+.say::after{content:"";position:absolute;left:50%;bottom:-1.5cqw;border:.8cqw solid transparent;border-top:.8cqw solid var(--navy);transform:translateX(-50%)}
+.c p{margin:0}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.8cqw}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4cqw}
+.fillg{height:100%;align-items:stretch}
+.card{background:#fff;border:.15cqw solid var(--pearl);border-radius:1.2cqw;padding:1.3cqw 1.6cqw;display:flex;flex-direction:column;gap:.6cqw}
+.card.mid-c{justify-content:center}
+.card h3{margin:0;font-size:2.3cqw;line-height:1.2;color:var(--red)}
+.cl{border-left:.6cqw solid var(--red)}
+.big{font-size:6cqw;font-weight:800;line-height:1;color:var(--red);white-space:nowrap}
+.mid{font-size:2.6cqw;font-weight:700;line-height:1.25;color:var(--navy)}
+.sm{font-size:1.45cqw;color:#5b5b5b;line-height:1.4}
+.tag{display:inline-block;font-size:1.4cqw;font-weight:700;padding:.25cqw 1cqw;border-radius:99px;background:var(--navy);color:#fff;white-space:nowrap;align-self:flex-start}
+.tag.g{background:var(--green)}.tag.r{background:var(--red)}.tag.y{background:var(--gold);color:var(--ink)}
+.hl{background:linear-gradient(transparent 55%,rgba(244,205,0,.65) 55%);font-weight:700}
+.banner{background:var(--navy);color:#fff;border-radius:1.2cqw;padding:1.1cqw 1.8cqw;font-size:2.4cqw;font-weight:800;text-align:center;line-height:1.3}
+.banner.r{background:var(--red)}.banner.g{background:var(--green)}
+svg.fl{width:100%;height:100%;display:block;font-family:Sarabun,sans-serif}
+/* labs */
+.lab{background:var(--green)}
+.lab h2{background:var(--green)}
+.lab::before,.lab::after{background:#004d29}
+.lab .c{color:#fff;grid-template-columns:minmax(0,1fr) 15.5cqw}
+.steps{display:flex;flex-direction:column;gap:.9cqw}
+.step{display:flex;gap:1.1cqw;align-items:center;font-size:1.9cqw;line-height:1.35}
+.step>i{flex:none;font-style:normal;width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:1.9cqw;font-weight:800}
+.pbox{background:#fff;color:var(--ink);border-radius:1.1cqw;padding:1cqw 1.3cqw;display:flex;flex-direction:column;gap:.6cqw;min-height:0}
+.pbox .ph{display:flex;justify-content:space-between;align-items:center;gap:1cqw;font-weight:800;color:var(--green);font-size:1.7cqw}
+.pbox pre{margin:0;flex:1;font:1.6cqw/1.45 Sarabun,sans-serif;white-space:pre-wrap;background:#f5f8f6;border-left:.4cqw solid var(--green);padding:.7cqw 1cqw;border-radius:.5cqw;overflow:hidden}
+button{font:inherit;cursor:pointer}
+.cp{flex:none;font-size:1.35cqw;font-weight:800;border:0;border-radius:99px;padding:.5cqw 1.4cqw;background:var(--gold);color:var(--ink);min-height:2.8cqw}
+.rv{border:0;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:800;font-size:1.5cqw;padding:.6cqw 1.6cqw;min-height:3cqw;align-self:flex-start}
+.timer{background:#fff;color:var(--green);border-radius:1.4cqw;padding:1cqw;text-align:center;font-weight:800;width:100%}
+.timer .t{font-size:5cqw;line-height:1;font-variant-numeric:tabular-nums}
+.timer .lb{font-size:1.3cqw;color:#555;font-weight:600}
+.timer button{margin-top:.6cqw;border:0;border-radius:99px;background:var(--green);color:#fff;font-size:1.35cqw;font-weight:700;padding:.45cqw 1.4cqw;min-height:2.8cqw}
+.ans{display:none}.show .ans{display:flex}.show .q{display:none}
+/* mock UI */
+.win{background:#fff;border-radius:1.2cqw;border:.15cqw solid #d6d6d6;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.1);height:100%}
+.win .tb{background:#eef0f2;padding:.6cqw 1.2cqw;font-size:1.3cqw;color:#555;display:flex;gap:.6cqw;align-items:center}
+.win .tb b{width:1cqw;height:1cqw;border-radius:50%;background:#e06c5f;display:inline-block}
+.win .tb b+b{background:#e6c14f}.win .tb b+b+b{background:#69b56a}
+.win .tb span{margin-left:auto}
+.chat{padding:1.2cqw 1.4cqw;display:flex;flex-direction:column;gap:1cqw;flex:1;font-size:1.65cqw;line-height:1.4}
+.u{align-self:flex-end;background:#e3ecfd;border-radius:1.4cqw 1.4cqw .3cqw 1.4cqw;padding:.7cqw 1.2cqw;max-width:86%}
+.a{align-self:flex-start;background:#f3f3f3;border-radius:1.4cqw 1.4cqw 1.4cqw .3cqw;padding:.7cqw 1.2cqw;max-width:92%}
+.a.bad{background:#fde2e4}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:1.25cqw;background:#1d2d5f;color:#e8eef9;border-radius:.6cqw;padding:.7cqw 1cqw;white-space:pre}
+.inp{margin:0 1.2cqw 1.2cqw;border:.15cqw solid #ccc;border-radius:99px;padding:.7cqw 1.2cqw;display:flex;gap:1cqw;align-items:center;font-size:1.5cqw;color:#777}
+.inp .plus{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#eef0f2;display:grid;place-items:center;font-weight:800;color:#333}
+.inp .send{margin-left:auto;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:1.4cqw}
+.mk{position:absolute;width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:1.7cqw;display:grid;place-items:center;box-shadow:0 0 0 .4cqw rgba(200,16,46,.25)}
+.bar{display:grid;grid-template-columns:20cqw minmax(0,1fr) 7cqw;align-items:center;gap:1cqw}
+.bar i{display:block;height:3cqw;border-radius:.4cqw;background:var(--navy);transition:width .6s,background .3s}
+.bar span{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tok{display:inline-block;margin:.25cqw .15cqw;padding:.35cqw .8cqw;border-radius:.5cqw;font-weight:700}
+.k1{background:#fde2e4}.k2{background:#e2ecff}.k3{background:#fff2b3}.k4{background:#dff3e4}
+.tl{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:1.2cqw;height:100%}
+.tl .card{display:grid;grid-template-columns:9cqw minmax(0,1fr);gap:1.4cqw;align-items:center}
+.tl .yr{font-size:3.2cqw;font-weight:800;color:var(--red)}
+/* cover */
+.cover{background:linear-gradient(135deg,var(--red),var(--crim))}
+.cover::before{display:none}
+.cover::after{background:var(--crim)}
+.logo{position:absolute;left:2.4cqw;top:2.2cqw;background:#fff;border:.18cqw solid var(--gold);border-radius:.5cqw;padding:.7cqw 1.2cqw;display:flex;gap:.8cqw;align-items:center;color:var(--red);font-weight:800;font-size:1.6cqw;line-height:1.15}
+.logo .rx{font-size:3cqw;color:var(--green);font-family:Georgia,serif}
+.logo small{display:block;font-weight:500;color:var(--navy);font-size:1.15cqw}
+.ctitle{position:absolute;left:5cqw;top:12cqw;width:62cqw;color:#fff}
+.ctitle .kick{font-size:1.9cqw;color:var(--gold);font-weight:700}
+.ctitle h1{font-size:4.6cqw;line-height:1.12;margin:1.2cqw 0 1.8cqw;font-weight:800;letter-spacing:-.02em}
+.ctitle .rule{height:.4cqw;width:24cqw;background:var(--gold);margin-bottom:1.8cqw}
+.ctitle p{font-size:2cqw;margin:0;line-height:1.5}
+.cbear{position:absolute;right:4cqw;bottom:2.8cqw;height:48cqw;width:auto}
+.agenda{position:absolute;left:5cqw;bottom:5cqw;display:flex;gap:.8cqw;flex-wrap:wrap;width:60cqw}
+.agenda span{background:rgba(255,255,255,.14);border:.12cqw solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:.3cqw 1.1cqw;font-size:1.35cqw;white-space:nowrap}
+/* nav */
+.nav{height:52px;display:flex;align-items:center;justify-content:center;gap:10px;color:#ddd;font-size:14px;padding:0 12px}
+.nav button{min-width:44px;min-height:40px;border:1px solid #555;background:#2a2a2a;color:#fff;border-radius:8px;padding:0 12px}
+.nav button:focus-visible,.cp:focus-visible,.rv:focus-visible,.timer button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#pos{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.notes{position:fixed;left:50%;transform:translateX(-50%);bottom:60px;width:min(780px,calc(100vw - 24px));max-height:40vh;overflow:auto;background:#fffdf3;color:var(--ink);border:2px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+.notes.on{display:block}.notes b{color:var(--red)}
+.n{display:none}
+.big1 .pbox pre{font-size:2.1cqw;line-height:1.4}
+#lab3 .pbox pre{font-size:1.3cqw;line-height:1.26}
+.jobs .card{justify-content:space-between}.jobs .ill{flex:1;display:flex;align-items:center;justify-content:center;transform:scale(1.3)}.jobs .card{overflow:hidden}
+.eqc .card{justify-content:space-between;padding:1.6cqw 1.2cqw}.eqc .mid{font-size:3.2cqw}.eqc .sm{font-size:1.6cqw}
+</style>
+
+<style>
+.sg{border-collapse:collapse;width:100%;font-size:1.3cqw;background:#fff}
+.sg th{background:#f1f3f4;color:#555;font-weight:600;border:.1cqw solid #dadce0;padding:.3cqw .5cqw;text-align:left}
+.sg td{border:.1cqw solid #e3e3e3;padding:.35cqw .5cqw;white-space:nowrap}
+.sg td.x{background:#fde2e4;text-decoration:line-through;color:#a33}
+.sg td.ok{background:#dff3e4;font-weight:700;color:#0b5a32}
+.sg td.w{background:#fff2b3;font-weight:700}
+.sg .rn{background:#f1f3f4;color:#777;text-align:center;width:2.4cqw}
+.tgl{display:inline-block;width:4.6cqw;height:2.4cqw;border-radius:99px;background:#1a73e8;position:relative;flex:none}
+.tgl::after{content:"";position:absolute;top:.3cqw;right:.3cqw;width:1.8cqw;height:1.8cqw;border-radius:50%;background:#fff}
+.tgl.off{background:#bdc1c6}.tgl.off::after{right:auto;left:.3cqw}
+.srt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1cqw;flex:1;min-height:0}
+.srt .it{background:#fff;color:var(--ink);border-radius:1cqw;padding:1cqw 1.2cqw;font-size:2cqw;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between;gap:.4cqw;border-top:.6cqw solid #cfd8d3}
+.srt .it .ans{font-size:1.6cqw;font-weight:800;gap:.5cqw;align-items:center}
+.show .srt .it.G{border-top-color:var(--sage)}.show .srt .it.Y{border-top-color:var(--gold)}.show .srt .it.R{border-top-color:var(--red)}
+.dot{display:inline-block;width:1.4cqw;height:1.4cqw;border-radius:50%;flex:none}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 3cqw minmax(0,1fr);gap:.8cqw;align-items:center}
+.pair .b{background:#fff;color:var(--ink);border-radius:.9cqw;padding:1cqw 1.2cqw;font-size:1.85cqw;line-height:1.4}
+.pair .b.after{background:#e9f7ee;border-left:.5cqw solid var(--sage)}
+.pair i{font-style:normal;text-align:center;color:var(--gold);font-weight:800;font-size:2.4cqw}
+mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padding:0 .2cqw}
+.show mark.t{background:#ffd8dc}
+</style><style>
+.mg td.m{background:#e8eefc;text-align:center;font-weight:700;color:var(--navy)}
+.mg td.c1{background:#ffe9a8}.mg td.c2{background:#ffd0d6}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.1cqw;flex:1;min-height:0}
+.fx .card{padding:.9cqw 1.2cqw;gap:.35cqw}
+.fx .card b{font-size:2.05cqw;color:var(--red);line-height:1.25}
+.fx .ef{font-size:1.65cqw;color:#5b5b5b;line-height:1.35}
+.fx code{display:block;font:1.42cqw/1.4 ui-monospace,Menlo,monospace;background:#f5f8f6;border-left:.35cqw solid var(--green);padding:.45cqw .7cqw;border-radius:.4cqw;overflow-wrap:anywhere}
+.fx .row{display:flex;flex-direction:column;gap:.5cqw;align-items:flex-end;margin-top:auto}
+.fx .row code{align-self:stretch}
+.fx .cp{font-size:1.15cqw;padding:.35cqw 1cqw;min-height:2.4cqw}
+.box6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.2cqw;flex:1;min-height:0}
+.box6 .card{gap:.4cqw;justify-content:center}
+.box6 .n6{width:3.6cqw;height:3.6cqw;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:2cqw;display:grid;place-items:center;flex:none}
+.box6 .hd{display:flex;gap:.9cqw;align-items:center;font-size:2.2cqw;font-weight:800;color:var(--navy);line-height:1.2}
+.box6 .ex{font-size:1.85cqw;color:#444;line-height:1.4}
+.chip{display:inline-block;background:#fff;border:.15cqw solid var(--pearl);border-radius:99px;padding:.45cqw 1.2cqw;font-size:1.9cqw;margin:.3cqw .2cqw;white-space:nowrap}
+.chip b{color:var(--red)}
+</style>
+<main class="deck" id="deck">
+
+<!-- 1 COVER -->
+<section class="s cover" aria-label="ปก">
+  <div class="logo"><img src="pharmtu-emblem.png" alt="ตราคณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์" style="height:5.6cqw;width:auto;display:block"><span>คณะเภสัชศาสตร์<small>มหาวิทยาลัยธรรมศาสตร์ · Pharm TU</small></span></div>
+  <div class="ctitle">
+    <div class="kick">หลักสูตร Data-Driven Health Promotion · หัวข้อ C</div>
+    <h1><span style="white-space:nowrap">เตรียมข้อมูลให้ AI อ่านได้</span><br><span style="white-space:nowrap">และสั่งงานให้ตรงเป้า</span></h1>
+    <div class="rule"></div>
+    <p>ดร.ภก.วิรุณ เวชศิริ (อ.หมี)<br>ThaiHealth Academy · 21 ธันวาคม 2569 · 20 นาที</p>
+  </div>
+  <div class="agenda"><span>1 ตารางที่ AI อ่านได้</span><span>2 ล้างไฟล์โครงการ</span><span>3 ใบมอบหมายงาน</span><span>4 ถามให้แคบ</span><span>5 คำศัพท์ + คุยต่อ</span></div>
+  <img class="cbear" src="mascot.webp" alt="อ.หมี เภสัชกรหมีโบกมือทักทาย">
+  <aside class="n">(30 วินาที) ข้อมูลปลอดภัยแล้ว ต่อไปทำให้มันอ่านง่ายและสั่งให้ถูก 20 นาทีนี้มี 5 ช่วง และห้องลองทำ 2 ห้อง ห้องแรกเราจะให้ AI ตรวจสุขภาพตารางก่อนวิเคราะห์ ห้องที่สองเขียนใบมอบหมายงานให้ AI</aside>
+</section>
+
+<!-- 2 HUMAN TABLE VS AI TABLE -->
+<section class="s" aria-label="ตารางคนอ่านกับตาราง AI อ่าน">
+  <h2 data-k="ช่วง 1 · ตารางที่ AI อ่านได้">ตารางสวยสำหรับคนอ่าน ≠ ตารางที่ AI อ่านได้</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <div class="win">
+          <div class="tb"><b></b><b></b><b></b><span>แบบที่เราชอบทำ · ภาพจำลอง</span></div>
+          <div style="padding:1cqw;flex:1;display:flex;flex-direction:column;gap:.8cqw">
+            <table class="sg mg" style="font-size:1.95cqw">
+              <tr><td class="m" colspan="5">สรุปผลโครงการขยับกาย ปี 2569</td></tr>
+              <tr><td class="m" rowspan="2">ชื่อ</td><td class="m" colspan="2">นาที/สัปดาห์</td><td class="m" rowspan="2">ตำบล</td><td class="m" rowspan="2">หมายเหตุ</td></tr>
+              <tr><td class="m">ก่อน</td><td class="m">หลัง</td></tr>
+              <tr><td class="c1">ยายมา</td><td>20</td><td>40</td><td class="m" rowspan="2">ก</td><td></td></tr>
+              <tr><td class="c2">ลุงชาย</td><td>90</td><td>180</td><td>ดีมาก!</td></tr>
+              <tr><td colspan="5" style="background:#f1f3f4;font-weight:700">รวมตำบล ก &nbsp; 110 &nbsp; 220</td></tr>
+            </table>
+            <div style="display:flex;flex-wrap:wrap;gap:.5cqw;margin-top:auto"><span class="tag r">หัวตาราง 3 แถว</span><span class="tag r">ผสานเซลล์</span><span class="tag r">ใช้สีแทนข้อมูล</span><span class="tag r">แถวรวมปนข้อมูล</span></div>
+          </div>
+        </div>
+        <div class="win">
+          <div class="tb"><b></b><b></b><b></b><span>แบบที่ AI อ่านได้ · ภาพจำลอง</span></div>
+          <div style="padding:1cqw;flex:1;display:flex;flex-direction:column;gap:.8cqw">
+            <table class="sg" style="font-size:1.95cqw">
+              <tr><th>id</th><th>ตำบล</th><th>ก่อน</th><th>หลัง</th><th>ใช้ไม้เท้า</th></tr>
+              <tr><td>P01</td><td>ก</td><td>20</td><td>40</td><td>1</td></tr>
+              <tr><td>P02</td><td>ก</td><td>90</td><td>180</td><td>0</td></tr>
+              <tr><td>P03</td><td>ข</td><td>30</td><td>90</td><td>0</td></tr>
+            </table>
+            <div style="display:flex;flex-wrap:wrap;gap:.5cqw;margin-top:auto"><span class="tag g">หัวแถวเดียว</span><span class="tag g">ไม่ผสาน</span><span class="tag g">1 แถว = 1 คน</span><span class="tag g">สีกลายเป็นคอลัมน์</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="banner">หัวแถวเดียว · ไม่ผสานเซลล์ · หนึ่งแถวหนึ่งคน</div>
+    </div>
+    <div class="side"><div class="say">AI ไม่เห็นสีเหลืองที่เราระบายไว้ครับ มันเห็นแค่ตัวหนังสือ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) ถามห้องว่าตารางซ้ายคุ้นไหม เกือบทุกโครงการมีตารางแบบนี้ เพราะทำไว้ให้คนอ่านในรายงาน ชี้ทีละป้ายแดง สีเหลืองที่หมายถึง "ใช้ไม้เท้า" ไม่ได้ส่งไปกับข้อมูล จึงต้องกลายเป็นคอลัมน์ 0/1 แถวรวมที่ปนอยู่ในตารางทำให้ AI นับซ้ำ งาน Sui et al. (WSDM 2024) พบว่าผลความเข้าใจตารางของ LLM เปลี่ยนไปตามรูปแบบที่ป้อนเข้าไป งานนั้นทดสอบ GPT-3.5/4 จึงพูดได้แค่ว่า "รูปแบบตารางมีผล" ไม่อ้างตัวเลข</aside>
+</section>
+
+<!-- 3 TIDY RULES -->
+<section class="s" aria-label="Tidy data 3 ข้อ">
+  <h2 data-k="ช่วง 1 · ตารางที่ AI อ่านได้">กติกา 3 ข้อของตารางเรียบร้อย (Tidy Data)</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow">
+        <div class="card" style="border-top:.8cqw solid var(--navy);justify-content:space-between">
+          <div class="big" style="color:var(--navy);font-size:4.6cqw">1</div>
+          <div class="mid">ตัวแปร 1 ตัว<br>= 1 คอลัมน์</div>
+          <svg viewBox="0 0 200 110" style="width:100%"><g fill="#E8E8E8"><rect x="0" y="0" width="60" height="110" rx="6"/><rect x="140" y="0" width="60" height="110" rx="6"/></g><rect x="70" y="0" width="60" height="110" rx="6" fill="#1D2D5F"/><text x="100" y="62" fill="#fff" font-size="18" font-weight="800" text-anchor="middle" font-family="Sarabun">อายุ</text></svg>
+          <div class="sm" style="font-size:1.6cqw">ห้าม "65 ปี ใช้ไม้เท้า" ในช่องเดียว</div>
+        </div>
+        <div class="card" style="border-top:.8cqw solid var(--red);justify-content:space-between">
+          <div class="big" style="font-size:4.6cqw">2</div>
+          <div class="mid">การสังเกต 1 ครั้ง<br>= 1 แถว</div>
+          <svg viewBox="0 0 200 110" style="width:100%"><g fill="#E8E8E8"><rect x="0" y="0" width="200" height="30" rx="6"/><rect x="0" y="80" width="200" height="30" rx="6"/></g><rect x="0" y="40" width="200" height="30" rx="6" fill="#C8102E"/><text x="100" y="62" fill="#fff" font-size="18" font-weight="800" text-anchor="middle" font-family="Sarabun">P02 คนเดียว</text></svg>
+          <div class="sm" style="font-size:1.6cqw">ห้ามมีแถว "รวม" ปนกับแถวข้อมูล</div>
+        </div>
+        <div class="card" style="border-top:.8cqw solid var(--green);justify-content:space-between">
+          <div class="big" style="color:var(--green);font-size:4.6cqw">3</div>
+          <div class="mid">หน่วยแบบเดียว<br>= 1 ตาราง</div>
+          <svg viewBox="0 0 200 110" style="width:100%"><rect x="0" y="5" width="90" height="100" rx="8" fill="#006838"/><rect x="110" y="5" width="90" height="100" rx="8" fill="#4CAF50"/><g fill="#fff" font-size="17" font-weight="800" text-anchor="middle" font-family="Sarabun"><text x="45" y="62">รายคน</text><text x="155" y="62">รายตำบล</text></g></svg>
+          <div class="sm" style="font-size:1.6cqw">ตารางรายคนกับรายตำบล แยกแท็บ</div>
+        </div>
+      </div>
+      <div class="card" style="flex-direction:row;gap:1.4cqw;align-items:center;padding:.9cqw 1.4cqw"><b style="color:var(--red);font-size:1.9cqw;white-space:nowrap">เพิ่มอีกนิด</b><span style="font-size:1.65cqw">ไม่เว้นเซลล์ว่างลอย ๆ · ไม่ใช้สีแทนข้อมูล · ชื่อคอลัมน์สั้นและสม่ำเสมอ · มีแท็บ "คำอธิบายคอลัมน์" (data dictionary)</span></div>
+    </div>
+    <div class="side"><div class="say">ตารางเรียบร้อย AI อ่านถูก คนในทีมก็อ่านถูก</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) กติกา 3 ข้อมาจาก Wickham (2014) Tidy Data ใน Journal of Statistical Software ส่วนแถบล่างมาจาก Broman &amp; Woo (2018) Data Organization in Spreadsheets ใน The American Statistician ไม่ต้องจำชื่อ จำภาพสามช่องพอ data dictionary คือแท็บที่บอกว่าแต่ละคอลัมน์หมายถึงอะไร หน่วยคืออะไร ซึ่งเราจะเอาไปใส่ในใบมอบหมายงานของ AI ในช่วงที่ 3</aside>
+</section>
+
+<!-- 4 WIDE VS LONG -->
+<section class="s" aria-label="แบบกว้างกับแบบยาว">
+  <h2 data-k="ช่วง 1 · ตารางที่ AI อ่านได้">ข้อมูลก่อน–หลัง: เก็บแบบกว้าง หรือแบบยาว</h2>
+  <div class="c wb">
+    <div class="main">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 5cqw minmax(0,1fr);gap:1cqw;align-items:stretch;flex:1;min-height:0">
+        <div class="card" style="border-top:.8cqw solid var(--green);gap:.8cqw">
+          <h3 style="color:var(--green)">แบบกว้าง · 1 แถวต่อคน</h3>
+          <table class="sg" style="font-size:2cqw"><tr><th>id</th><th>ตำบล</th><th>ก่อน</th><th>หลัง</th></tr><tr><td>P01</td><td>ก</td><td>60</td><td>180</td></tr><tr><td>P02</td><td>ก</td><td>120</td><td>150</td></tr></table>
+          <div style="font-size:2cqw;margin-top:auto">✅ เห็นคู่ก่อน–หลังของแต่ละคนชัด<br>✅ สั่ง "ผลต่างรายคน" ง่าย</div>
+          <span class="tag g" style="font-size:1.6cqw">แนะนำสำหรับมือใหม่</span>
+        </div>
+        <div style="display:grid;place-items:center;font-size:3cqw;color:var(--navy);font-weight:800">⇄</div>
+        <div class="card" style="border-top:.8cqw solid var(--navy);gap:.8cqw">
+          <h3 style="color:var(--navy)">แบบยาว · 1 แถวต่อคนต่อรอบ</h3>
+          <table class="sg" style="font-size:2cqw"><tr><th>id</th><th>ตำบล</th><th>รอบ</th><th>นาที</th></tr><tr><td>P01</td><td>ก</td><td>ก่อน</td><td>60</td></tr><tr><td>P01</td><td>ก</td><td>หลัง</td><td>180</td></tr><tr><td>P02</td><td>ก</td><td>ก่อน</td><td>120</td></tr></table>
+          <div style="font-size:2cqw;margin-top:auto">✅ ทำกราฟและ pivot ง่าย<br>✅ เพิ่มรอบที่ 3 ได้ทันที</div>
+        </div>
+      </div>
+      <div class="banner g">ถูกทั้งคู่ ขอแค่บอก AI ว่า "หนึ่งแถวคืออะไร"</div>
+    </div>
+    <div class="side"><div class="say">เหมือนสมุดยาของคนไข้ จะเรียงตามคนหรือตามวันก็ได้ แต่ต้องเลือกแบบเดียว</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ทั้งสองแบบถือว่า tidy ถ้านิยามหน่วยการสังเกตชัด สำหรับภาคีแนะนำแบบกว้าง เพราะตรงกับวิธีคิดเรื่องก่อนและหลังของคนคนเดียว และถ้ามีคนตอบรอบเดียว จะเห็นช่องว่างทันที ประโยคที่ควรใส่ในคำสั่งทุกครั้งคือ "หนึ่งแถวคือผู้เข้าร่วมหนึ่งคน"</aside>
+</section>
+
+<!-- 5 SIX PROBLEMS -->
+<section class="s" aria-label="ปัญหาเฉพาะของไฟล์โครงการ">
+  <h2 data-k="ช่วง 2 · ล้างไฟล์โครงการ">6 ปัญหาที่เจอในไฟล์โครงการไทย และสูตรแก้ใน Sheets</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="fx">
+        <div class="card cl"><b>☑️ Checkbox รวมในเซลล์เดียว</b><span class="ef">"เดิน, รำไม้พลอง" นับแยกตัวเลือกไม่ได้</span><div class="row"><code>=IF(REGEXMATCH(F2,"เดิน"),1,0)</code><button class="cp" data-t='=IF(REGEXMATCH(F2,"เดิน"),1,0)'>คัดลอก</button></div></div>
+        <div class="card cl"><b>📅 พ.ศ. ปน ค.ศ.</b><span class="ef">อายุคลาด 543 ปี หรือติดลบ</span><div class="row"><code>=IF(C2&gt;2400,C2-543,C2)</code><button class="cp" data-t='=IF(C2>2400,C2-543,C2)'>คัดลอก</button></div></div>
+        <div class="card cl"><b>๑๒๓ เลขไทย</b><span class="ef">ระบบมองเป็นข้อความ คำนวณไม่ได้</span><div class="row"><code style="font-family:Sarabun,sans-serif;font-size:1.65cqw;font-weight:600">ค้นหาและแทนที่ ๐→0 ... ๙→9</code></div></div>
+        <div class="card cl"><b>🕳️ ค่าว่างหลายแบบ</b><span class="ef">"-", "ไม่ตอบ", 0, 999 · <b style="font-size:1.65cqw">999 ดึงค่าเฉลี่ยพุ่ง</b></span><div class="row"><code style="font-family:Sarabun,sans-serif;font-size:1.65cqw;font-weight:600">เลือกแบบเดียว: ปล่อยว่าง แล้วเขียนกติกาใน data dictionary</code></div></div>
+        <div class="card cl"><b>␣ ช่องว่างเกิน</b><span class="ef">"ก" กับ "ก␣" ถูกนับเป็น 2 ตำบล</span><div class="row"><code>=TRIM(SUBSTITUTE(B2,CHAR(8203),""))</code><button class="cp" data-t='=TRIM(SUBSTITUTE(B2,CHAR(8203),""))'>คัดลอก</button></div></div>
+        <div class="card cl"><b>🔣 CSV ภาษาไทยเพี้ยน</b><span class="ef">ส่งออกจาก Excel แล้วอ่านไม่ออก</span><div class="row"><code style="font-family:Sarabun,sans-serif;font-size:1.65cqw;font-weight:600">บันทึกเป็น CSV UTF-8 หรือเปิดผ่าน Google Sheets</code></div></div>
+      </div>
+      <div class="banner r" style="font-size:2.1cqw">ล้างใน Sheets ก่อน แล้วค่อยส่งให้ AI</div>
+    </div>
+    <div class="side"><div class="say">999 คือ "ไม่ทราบ" แต่ AI คิดว่าคุณยายออกกำลังกาย 999 นาที</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) ไม่ต้องอธิบายสูตรทุกตัว ชี้ว่าทั้งหกปัญหานี้เกิดจากการเก็บข้อมูลจริงในไทย และสูตรแจกในเอกสาร ใช้คัดลอกได้ ตัวอักษรในสูตรเป็นตัวอย่าง ต้องเปลี่ยนให้ตรงกับคอลัมน์ในไฟล์จริง CHAR(8203) คือช่องว่างล่องหน (zero-width space) ที่มักติดมากับการคัดลอกจากเว็บหรือ LINE ทุกสูตรควรทดลองกับไฟล์จริงของภาคีก่อนใช้ ห้องลองทำถัดไป ตารางมีปัญหาเหล่านี้ฝังอยู่ 6 จุด</aside>
+</section>
+
+<!-- LAB 1 HEALTH CHECK -->
+<section class="s lab" aria-label="ห้องลองทำ 1 ตรวจสุขภาพตาราง" id="hc">
+  <h2 data-k="ลองทำ 1 · 3 นาที">ห้องลองทำ 1: ให้ AI ตรวจสุขภาพตาราง ก่อนให้วิเคราะห์</h2>
+  <div class="c">
+    <div class="main">
+      <div class="pbox" style="flex:1"><div class="ph">ข้อมูลสมมติ (เขียว) · วางใน Gemini ได้<button class="cp">คัดลอก</button></div><pre style="font-size:1.55cqw;line-height:1.35">ตรวจสุขภาพตารางด้านล่างก่อนวิเคราะห์ ยังไม่ต้องคำนวณอะไร
+ทำตาราง: คอลัมน์ · id ที่มีปัญหา · ปัญหา · ถ้าไม่แก้จะคำนวณผิดอย่างไร · วิธีแก้ใน Google Sheets
+&lt;ข้อมูล&gt;
+id,ตำบล,ปีเกิด,นาทีก่อน,นาทีหลัง,กิจกรรมที่ชอบ
+P01,ก,2490,60,180,เดิน
+P02,ก ,1950,๑๒๐,150,"เดิน, รำไม้พลอง"
+P03,ข,2495,30,ไม่ตอบ,ยางยืด
+P04,ข,2488,200,240,"รำไม้พลอง, ยางยืด"
+P05,ค,2500,-,60,เดิน
+P06,ค,2492,90,999,รำไม้พลอง
+P07,ง,1947,150,160,"เดิน, ยางยืด"
+P08,ง,2493,45,200,เดิน
+&lt;/ข้อมูล&gt;</pre></div>
+      <div style="display:flex;gap:1.2cqw;align-items:center;flex-wrap:wrap"><button class="rv" data-rev="hc">ดูเฉลย</button>
+        <div class="q" style="font-size:1.7cqw">กับดักของ อ.หมี 6 จุด · AI เจอกี่จุด แล้วเขียนใบตรวจ 1 บรรทัด</div>
+        <div class="ans" style="font-size:1.4cqw;gap:.5cqw;flex-wrap:wrap;align-items:center"><span class="tag y">"ก␣" P02</span><span class="tag y">ค.ศ. P02 P07</span><span class="tag y">๑๒๐ P02</span><span class="tag y">"ไม่ตอบ" "-" P03 P05</span><span class="tag y">999 P06</span><span class="tag y">checkbox รวมเซลล์</span></div>
+      </div>
+    </div>
+    <div class="side" style="justify-content:space-between">
+      <div class="timer" data-min="3"><div class="lb">เวลาลองทำ</div><div class="t">3:00</div><button>เริ่มจับเวลา</button></div>
+      <img class="bear" src="mascot.webp" alt="">
+    </div>
+  </div>
+  <aside class="n">(3 นาที) ข้อมูลชุดนี้เป็นข้อมูลสมมติ ไม่มีชื่อคน จึงเป็นระดับเขียว วางใน Gemini ได้ ชี้ให้เห็นว่านี่คือวิธีใช้ AI ที่ปลอดภัยและได้ผล คือให้ AI ตรวจโครงสร้าง แล้วคนแก้ใน Sheets เอง ข้อที่ AI มักพลาดคือช่องว่างท้าย "ก " ของ P02 เพราะมองไม่เห็น และบางครั้งมันจะแปลง ๑๒๐ เป็น 120 ให้เงียบ ๆ โดยไม่บอก ซึ่งในไฟล์จริงจะไม่เกิดขึ้นเอง ใบตรวจของห้องนี้: เช็กว่า AI เจอกี่จุดจาก 6 เทียบกับเฉลย ผลเป็นอย่างไร</aside>
+</section>
+
+<!-- 6 PRESCRIPTION VS ASSIGNMENT -->
+<section class="s" aria-label="ใบสั่งยากับใบมอบหมายงาน">
+  <h2 data-k="ช่วง 3 · ใบมอบหมายงาน">สั่ง AI แบบใบมอบหมายงานน้องใหม่ ไม่ใช่แบบใบสั่งยา</h2>
+  <div class="c wb">
+    <div class="g2 fillg" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+      <div class="card" style="border:.2cqw dashed var(--grey);background:#fffef8;gap:1cqw">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 4cqw Georgia,serif;color:var(--green)">℞</span><span class="sm">ใบสั่งยา</span></div>
+        <div style="font-size:2.4cqw;font-weight:700;font-style:italic;color:var(--navy);line-height:1.4">"สรุปข้อมูลให้หน่อย"</div>
+        <div class="sm" style="font-size:2cqw;line-height:1.5">สั้น ย่อ คนรับต้องเดาเองว่า<br>สรุปอะไร · ให้ใครอ่าน · แบบไหน · นับยังไง</div>
+        <div class="banner r" style="margin-top:auto;font-size:2cqw">เภสัชกรอ่านออก แต่ AI เดา</div>
+      </div>
+      <div class="card" style="border-top:.8cqw solid var(--green);gap:.6cqw">
+        <h3 style="color:var(--green)">📋 ใบมอบหมายงาน เจ้าหน้าที่สนามคนใหม่</h3>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:1.1cqw 1.2cqw;font-size:2.15cqw;align-items:center">
+          <span class="tag">1</span><span>คุณคือใคร ทำให้ใครอ่าน</span>
+          <span class="tag">2</span><span>งานคืออะไร</span>
+          <span class="tag">3</span><span>ข้อมูลอยู่ไหน คอลัมน์หมายถึงอะไร</span>
+          <span class="tag">4</span><span>ส่งงานหน้าตาแบบไหน</span>
+          <span class="tag">5</span><span>เกณฑ์และข้อห้าม</span>
+          <span class="tag">6</span><span>ไม่แน่ใจ ให้ถาม หรือบอกว่าไม่รู้</span>
+        </div>
+        <div class="sm" style="margin-top:auto;font-size:1.55cqw">แนวทางของ Google, OpenAI และ Anthropic แนะนำโครงคล้ายกันนี้</div>
+      </div>
+    </div>
+    <div class="side"><div class="say">น้องใหม่เก่งแค่ไหน ถ้าใบงานเขียนว่า "จัดการด้วย" ก็ทำผิดได้</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) มุกสำหรับห้องนี้: ใบสั่งยาเขียนสั้นได้เพราะเภสัชกรรู้บริบททั้งหมด แต่ AI ไม่รู้บริบทของโครงการเราเลย จึงต้องเขียนเหมือนมอบหมายงานให้น้องใหม่วันแรก หกช่องนี้คือ R–T–F ที่เห็นตอนห้องลองทำ 2 ของหัวข้อ A บวกอีกสามช่อง Gemini Prompting Guide ของ Google ใช้กรอบ Persona–Task–Context–Format ซึ่งตรงกัน</aside>
+</section>
+
+<!-- 7 SIX BOXES -->
+<section class="s" aria-label="6 ช่องของคำสั่ง">
+  <h2 data-k="ช่วง 3 · ใบมอบหมายงาน">6 ช่องของคำสั่งงานวิเคราะห์ข้อมูล</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="box6">
+        <div class="card"><div class="hd"><span class="n6">R</span>บทบาท + ผู้อ่าน</div><div class="ex">นักวิเคราะห์ของโครงการ เขียนให้กรรมการชุมชนอ่าน</div><span class="tag y" style="font-size:1.3cqw">ช่วยเรื่องน้ำเสียง ไม่ช่วยให้ตัวเลขแม่น</span></div>
+        <div class="card"><div class="hd"><span class="n6">T</span>งาน</div><div class="ex">คำนวณสัดส่วนผู้ที่ ≥150 นาที ก่อนและหลัง แยกตำบล</div></div>
+        <div class="card"><div class="hd"><span class="n6" style="background:var(--navy)">C</span>ข้อมูล + ความหมาย</div><div class="ex">หนึ่งแถว = หนึ่งคน · ก่อน/หลัง = นาทีต่อสัปดาห์</div></div>
+        <div class="card"><div class="hd"><span class="n6">F</span>รูปแบบ</div><div class="ex">ตาราง ตำบล · n · ร้อยละก่อน · ร้อยละหลัง + สรุป 3 บรรทัด</div></div>
+        <div class="card"><div class="hd"><span class="n6" style="background:var(--navy)">+</span>เกณฑ์ / ข้อห้าม</div><div class="ex">150 พอดีนับว่าถึง · ใช้เฉพาะคนที่มีครบ 2 รอบ · รันโค้ด</div></div>
+        <div class="card"><div class="hd"><span class="n6" style="background:var(--green)">?</span>ทางออกเมื่อไม่แน่ใจ</div><div class="ex">"ข้อมูลไม่พอ ให้บอกตรง ๆ" · บอกแถวที่ตัดพร้อมเหตุผล</div></div>
+      </div>
+      <div class="card" style="flex-direction:row;align-items:center;gap:1.2cqw;padding:.8cqw 1.4cqw"><span style="font-size:2.4cqw">✂️</span><span style="font-size:1.7cqw"><b>แยกคำสั่งกับข้อมูลด้วยป้าย</b> เช่น &lt;ข้อมูล&gt; ... &lt;/ข้อมูล&gt; AI จะไม่สับสนว่าอะไรคือคำสั่ง อะไรคือข้อมูล</span></div>
+    </div>
+    <div class="side"><div class="say">ช่องที่คนลืมบ่อยสุดคือช่องสุดท้าย อนุญาตให้ AI บอกว่าไม่รู้</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) เรื่องบทบาทต้องพูดให้ถูก Zheng, Pei &amp; Jurgens (Findings of EMNLP 2024) ทดสอบโมเดล 4 ตระกูลกับคำถามข้อเท็จจริง 2,410 ข้อ พบว่าการใส่บทบาทไม่ได้ทำให้ตอบแม่นขึ้น บทบาทจึงมีประโยชน์ด้านน้ำเสียง ระดับภาษา และมุมมองผู้อ่าน ส่วนความแม่นมาจากช่อง C และช่องเกณฑ์ ช่องสุดท้ายเชื่อมกับหัวข้อ A ที่ AI ชอบแต่งเมื่อไม่รู้ เราเปิดทางให้มันบอกว่าไม่รู้</aside>
+</section>
+
+<!-- 8 BEFORE / AFTER PROMPT -->
+<section class="s" aria-label="คำสั่งก่อนและหลัง" id="ba">
+  <h2 data-k="ช่วง 3 · ใบมอบหมายงาน">คำสั่งเดียวกัน ก่อนและหลังเติมให้ครบ 6 ช่อง</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)">
+        <div class="card" style="border-top:.8cqw solid var(--red);gap:1cqw">
+          <h3>ก่อน</h3>
+          <div style="font-size:2.3cqw;font-weight:700;color:var(--navy);background:#FDE2E4;border-radius:.8cqw;padding:1cqw 1.2cqw">"วิเคราะห์ไฟล์นี้ว่าโครงการได้ผลไหม"</div>
+          <div style="font-size:2.05cqw;line-height:1.65;margin-top:1cqw">AI ต้องเดา:<br>❓ ได้ผลวัดจากอะไร<br>❓ คนที่ตอบรอบเดียวนับไหม<br>❓ ให้ใครอ่าน<br>❓ แสดงผลแบบไหน</div>
+        </div>
+        <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">หลัง · คัดลอกไปเป็นแม่แบบ<button class="cp">คัดลอก</button></div><pre style="font-size:1.6cqw;line-height:1.5">บทบาท: นักวิเคราะห์ข้อมูลของโครงการสร้างเสริมสุขภาพ เขียนให้กรรมการชุมชนที่ไม่ถนัดตัวเลขอ่าน
+งาน: คำนวณสัดส่วนผู้ที่มีกิจกรรมทางกายตั้งแต่ 150 นาทีต่อสัปดาห์ ก่อนและหลังโครงการ แยกตามตำบล
+ข้อมูล: อยู่ระหว่างป้าย &lt;ข้อมูล&gt; หนึ่งแถวคือผู้เข้าร่วมหนึ่งคน คอลัมน์ ก่อน และ หลัง คือนาทีต่อสัปดาห์
+รูปแบบ: ตาราง ตำบล · n · ร้อยละก่อน · ร้อยละหลัง แล้วสรุป 3 บรรทัด
+เกณฑ์: 150 นาทีพอดีนับว่าถึงเกณฑ์ ใช้เฉพาะคนที่มีข้อมูลครบทั้งสองรอบ คำนวณโดยรันโค้ดและแสดงโค้ด อย่าสรุปว่าโครงการเป็นสาเหตุ
+ถ้าไม่แน่ใจ: บอกว่าข้อมูลไม่พอ และบอกจำนวนแถวที่ตัดออกพร้อมเหตุผล</pre></div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ยาวขึ้น 6 เท่า แต่ไม่ต้องแก้ไปมา 6 รอบ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) อ่านฝั่งซ้ายให้ห้องฟังแล้วถามว่า AI ต้องเดากี่เรื่อง จากนั้นชี้ว่าฝั่งขวาตอบทุกคำถามที่ AI ต้องเดา แม่แบบนี้ใช้ซ้ำได้ เปลี่ยนแค่บรรทัดงานกับข้อมูล ห้องลองทำถัดไปจะใช้แม่แบบนี้กับตาราง 12 แถวเดิมจากหัวข้อ A</aside>
+</section>
+
+<!-- LAB 2 TEMPLATE -->
+<section class="s lab" aria-label="ห้องลองทำ 2 ใบมอบหมายงาน" id="lab2c">
+  <h2 data-k="ลองทำ 2 · 3 นาที">ห้องลองทำ 2: ใช้ใบมอบหมายงาน 6 ช่อง กับตาราง 12 แถวเดิม</h2>
+  <div class="c">
+    <div class="main">
+      <div class="pbox" style="flex:1"><div class="ph">คัดลอกทั้งก้อน (คำสั่ง + ข้อมูล) วางในแชตใหม่<button class="cp" data-t="บทบาท: นักวิเคราะห์ข้อมูลของโครงการสร้างเสริมสุขภาพ เขียนให้กรรมการชุมชนที่ไม่ถนัดตัวเลขอ่าน
+งาน: คำนวณสัดส่วนผู้ที่มีกิจกรรมทางกายตั้งแต่ 150 นาทีต่อสัปดาห์ ก่อนและหลังโครงการ แยกตามตำบล และรวมทุกตำบล
+ข้อมูล: อยู่ระหว่างป้าย &lt;ข้อมูล&gt; หนึ่งแถวคือผู้เข้าร่วมหนึ่งคน คอลัมน์ นาทีก่อน และ นาทีหลัง คือนาทีต่อสัปดาห์
+รูปแบบ: ตาราง ตำบล · n · ร้อยละก่อน · ร้อยละหลัง แล้วสรุป 3 บรรทัด
+เกณฑ์: 150 นาทีพอดีนับว่าถึงเกณฑ์ id ซ้ำให้นับครั้งเดียว ใช้เฉพาะคนที่มีข้อมูลเป็นตัวเลขครบทั้งสองรอบ คำนวณโดยรันโค้ดและแสดงโค้ด อย่าสรุปว่าโครงการเป็นสาเหตุ
+ถ้าไม่แน่ใจ: บอกว่าข้อมูลไม่พอ และบอกจำนวนแถวที่ตัดออกพร้อมเหตุผล
+&lt;ข้อมูล&gt;
+id,ตำบล,นาทีก่อน,นาทีหลัง
+P01,ก,60,180
+P02,ก,120,150
+P03,ก,30,90
+P04,ข,200,240
+P05,ข,0,60
+P06,ข,90,
+P07,ค,150,160
+P08,ค,45,200
+P09,ค,100,ไม่ทราบ
+P10,ง,80,85
+P11,ง,20,20
+P02,ก,120,150
+&lt;/ข้อมูล&gt;">คัดลอก</button></div><div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.4fr);gap:.8cqw;flex:1;min-height:0"><pre style="font-size:1.72cqw;line-height:1.5">บทบาท: นักวิเคราะห์ข้อมูลของโครงการสร้างเสริมสุขภาพ เขียนให้กรรมการชุมชนที่ไม่ถนัดตัวเลขอ่าน
+งาน: คำนวณสัดส่วนผู้ที่มีกิจกรรมทางกายตั้งแต่ 150 นาทีต่อสัปดาห์ ก่อนและหลังโครงการ แยกตามตำบล และรวมทุกตำบล
+ข้อมูล: อยู่ระหว่างป้าย &lt;ข้อมูล&gt; หนึ่งแถวคือผู้เข้าร่วมหนึ่งคน คอลัมน์ นาทีก่อน และ นาทีหลัง คือนาทีต่อสัปดาห์
+รูปแบบ: ตาราง ตำบล · n · ร้อยละก่อน · ร้อยละหลัง แล้วสรุป 3 บรรทัด
+เกณฑ์: 150 นาทีพอดีนับว่าถึงเกณฑ์ id ซ้ำให้นับครั้งเดียว ใช้เฉพาะคนที่มีข้อมูลเป็นตัวเลขครบทั้งสองรอบ คำนวณโดยรันโค้ดและแสดงโค้ด อย่าสรุปว่าโครงการเป็นสาเหตุ
+ถ้าไม่แน่ใจ: บอกว่าข้อมูลไม่พอ และบอกจำนวนแถวที่ตัดออกพร้อมเหตุผล</pre><pre style="font-size:1.4cqw;line-height:1.3">&lt;ข้อมูล&gt;
+id,ตำบล,นาทีก่อน,นาทีหลัง
+P01,ก,60,180
+P02,ก,120,150
+P03,ก,30,90
+P04,ข,200,240
+P05,ข,0,60
+P06,ข,90,
+P07,ค,150,160
+P08,ค,45,200
+P09,ค,100,ไม่ทราบ
+P10,ง,80,85
+P11,ง,20,20
+P02,ก,120,150
+&lt;/ข้อมูล&gt;</pre></div></div>
+      <div style="display:flex;gap:1.2cqw;align-items:center;flex-wrap:wrap"><button class="rv" data-rev="lab2c">ดูเฉลย</button>
+        <div class="q" style="font-size:1.7cqw">เทียบกับคำตอบของแชต A ในหัวข้อ A ต่างกันไหม · ดูว่าทุกตำบลมี n เท่าไร</div>
+        <div class="ans" style="font-size:1.4cqw;gap:.5cqw;flex-wrap:wrap;align-items:center"><span class="tag y">ก 0% → 67% (n=3)</span><span class="tag y">ข 50% → 50% (n=2)</span><span class="tag y">ค 50% → 100% (n=2)</span><span class="tag y">ง 0% → 0% (n=2)</span><b>รวม 22% → 56% (n=9) · ตัด 3 แถว</b></div>
+      </div>
+    </div>
+    <div class="side" style="justify-content:space-between">
+      <div class="timer" data-min="3"><div class="lb">เวลาลองทำ</div><div class="t">3:00</div><button>เริ่มจับเวลา</button></div>
+      <img class="bear" src="mascot.webp" alt="">
+    </div>
+  </div>
+  <aside class="n">(3 นาที) เฉลย: ตัด P02 ที่ซ้ำ P06 ที่ว่าง และ P09 ที่เป็นข้อความ เหลือ 9 คน ก่อนโครงการถึงเกณฑ์ 2 คน (P04, P07) คือ 22.2% หลังโครงการ 5 คน คือ 55.6% รายตำบล ก 0/3 → 2/3, ข 1/2 → 1/2, ค 1/2 → 2/2, ง 0/2 → 0/2 กับดักของ อ.หมีห้องนี้คือ n ทุกตำบลมีแค่ 2–3 คน ร้อยละจึงกระโดดแรง ตำบล ค ที่ขึ้นเป็น 100% คือคนเพิ่มแค่ 1 คน ถ้า AI ไม่ได้เตือนเรื่องนี้เอง ให้เขียนลงใบตรวจ และถ้าจะเผยแพร่ ตามกฎช่องเล็กของหัวข้อ B ต้องรวมกลุ่มก่อน</aside>
+</section>
+
+<!-- 9 QUESTION LADDER -->
+<section class="s" aria-label="ถามกว้างกับถามแคบ">
+  <h2 data-k="ช่วง 4 · ถามให้แคบ">บันไดคำถาม: ถามให้แคบจนตรวจคำตอบได้</h2>
+  <div class="c wb">
+    <div class="main">
+      <svg class="fl grow" viewBox="0 0 1000 470" role="img" aria-label="บันไดคำถามจากกว้างไปแคบ">
+        <g font-size="25" font-weight="800">
+          <rect x="10" y="20" width="560" height="95" rx="16" fill="#C8102E"/>
+          <text x="35" y="62" fill="#F4CD00" font-size="22">ขั้น 1 · คำถามเชิงสาเหตุ</text><text x="35" y="97" fill="#fff">"โครงการได้ผลไหม"</text>
+          <rect x="590" y="20" width="400" height="95" rx="16" fill="#FDE2E4"/><text x="610" y="62" fill="#C8102E" font-size="22">ข้อมูลก่อน–หลังไม่มีกลุ่มเทียบ</text><text x="610" y="96" fill="#C8102E" font-size="22">ตอบข้อนี้ไม่ได้</text>
+          <rect x="80" y="140" width="560" height="95" rx="16" fill="#8a6d00"/>
+          <text x="105" y="182" fill="#F4CD00" font-size="22">ขั้น 2 · ยังกว้าง</text><text x="105" y="217" fill="#fff">"นาทีออกกำลังกายเพิ่มขึ้นไหม"</text>
+          <rect x="660" y="140" width="330" height="95" rx="16" fill="#FFF6CC"/><text x="680" y="182" fill="#8a6d00" font-size="22">เพิ่มจากอะไร ใครบ้าง</text><text x="680" y="216" fill="#8a6d00" font-size="22">AI ยังต้องเดา</text>
+          <rect x="150" y="260" width="840" height="200" rx="16" fill="#006838"/>
+          <text x="175" y="302" fill="#F4CD00" font-size="22">ขั้น 3 · แคบจนตรวจได้</text>
+          <text x="175" y="342" fill="#fff" font-size="24">"สัดส่วนผู้ที่ ≥150 นาที ก่อนและหลัง แยกตำบล</text>
+          <text x="175" y="378" fill="#fff" font-size="24">ใช้เฉพาะคนที่มีครบ 2 รอบ บอก n ทุกช่อง</text>
+          <text x="175" y="414" fill="#fff" font-size="24">ค่าเกิน 1,500 นาทีให้แยกออกและบอก id</text>
+          <text x="175" y="450" fill="#fff" font-size="24">และอย่าสรุปว่าโครงการเป็นสาเหตุ"</text>
+        </g>
+      </svg>
+      <div style="display:flex;gap:.7cqw;flex-wrap:wrap;align-items:center"><b style="font-size:1.7cqw;color:var(--red)">ทำไมก่อน–หลังหลอกเราได้:</b><span class="chip">📉 คนเริ่มต่ำ ขยับขึ้นเองตามธรรมชาติ</span><span class="chip">🌦️ ฤดูกาล</span><span class="chip">🙂 ตอบให้ดูดี</span><span class="chip">🚪 คนที่หลุดออกไป</span></div>
+    </div>
+    <div class="side"><div class="say">ถามว่าได้ผลไหม AI จะตอบว่าได้ผลมากครับ เพราะเราอยากได้ยินแบบนั้น</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1.5 นาที) จาก The Art of Data Science ของ Peng &amp; Matsui คำถาม "โครงการได้ผลไหม" เป็นคำถามเชิงสาเหตุ แต่ข้อมูลก่อน–หลังที่ไม่มีกลุ่มเทียบตอบได้แค่เชิงพรรณนา ขั้น 3 คือคำถามที่เราตรวจคำตอบได้ด้วยการนับเอง ชิปด้านล่างคือเหตุผลที่ตัวเลขก่อน–หลังอาจดีขึ้นโดยไม่เกี่ยวกับโครงการ ได้แก่ การถดถอยสู่ค่าเฉลี่ย ฤดูกาล การตอบตามความคาดหวัง และคนที่หลุดออก มุกในกล่องคำพูดผูกกับเรื่อง AI ขี้เกรงใจในหัวข้อ A</aside>
+</section>
+
+<!-- 10 WHAT YOU DIDN'T SAY -->
+<section class="s" aria-label="สิ่งที่ไม่ได้บอก">
+  <h2 data-k="ช่วง 4 · ถามให้แคบ">สิ่งที่เราไม่ได้บอก AI = สิ่งที่ AI เลือกแทนเรา</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="card grow" style="padding:1.2cqw 1.6cqw;justify-content:center">
+        <table class="sg" style="font-size:2.15cqw;line-height:2">
+          <tr><th>ถ้าไม่ได้บอก</th><th>AI อาจเลือกเอง</th><th>เติมในคำสั่ง</th></tr>
+          <tr><td>เกณฑ์</td><td class="w">ใช้ 150 หรือ 300 นาที ตามที่เคยเห็น</td><td class="ok">"ตั้งแต่ 150 นาที นับ 150 พอดี"</td></tr>
+          <tr><td>คนที่ตอบรอบเดียว</td><td class="w">เอาไปเฉลี่ยรวม</td><td class="ok">"ใช้เฉพาะคนที่มีครบ 2 รอบ จับคู่ด้วย id"</td></tr>
+          <tr><td>ค่าผิดปกติ</td><td class="w">นับ 999 เป็นนาทีจริง</td><td class="ok">"ค่าเกิน 1,500 ให้แยกออกและบอก id"</td></tr>
+          <tr><td>จำนวนคน</td><td class="w">รายงานแต่ร้อยละ</td><td class="ok">"แสดง n ทุกช่อง"</td></tr>
+          <tr><td>ข้อสรุป</td><td class="w">"โครงการได้ผลดีมาก"</td><td class="ok">"อย่าสรุปว่าโครงการเป็นสาเหตุ"</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="side"><div class="say">ไม่บอกเกณฑ์ ก็เหมือนสั่งยาไม่บอกขนาด</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) อ่านคอลัมน์กลางเร็ว ๆ ทุกช่องสีเหลืองคือสิ่งที่ AI จะเลือกเองอย่างมั่นใจ โดยไม่บอกเราว่าเลือกแล้ว แถวที่สองคือแถวที่เติมใหม่จากผลค้นคว้า ข้อมูลก่อน–หลังต้องจับคู่ด้วย id ไม่ใช่เฉลี่ยทุกคนที่มี</aside>
+</section>
+
+<!-- 11 VOCAB -->
+<section class="s" aria-label="คำศัพท์ที่ใช้สั่งได้">
+  <h2 data-k="ช่วง 5 · คำศัพท์ + คุยต่อ">คำศัพท์ 12 คำ ที่ใช้สั่ง AI ได้ทันที</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g3 grow">
+        <div class="card" style="border-top:.8cqw solid var(--navy)"><h3 style="color:var(--navy)">🔎 สำรวจก่อนสรุป</h3><div><span class="chip"><b>การกระจาย</b> distribution</span><span class="chip"><b>ค่าผิดปกติ</b> outlier</span><span class="chip"><b>ข้อมูลหาย</b> missing</span><span class="chip"><b>สำรวจข้อมูล</b> EDA</span></div></div>
+        <div class="card" style="border-top:.8cqw solid var(--red)"><h3>🧮 คำนวณ</h3><div><span class="chip"><b>ค่าเฉลี่ย</b> mean</span><span class="chip"><b>มัธยฐาน</b> median</span><span class="chip"><b>ร้อยละ</b> percent</span><span class="chip"><b>จับคู่</b> paired</span><span class="chip"><b>แยกตาม</b> group by</span></div></div>
+        <div class="card" style="border-top:.8cqw solid var(--green)"><h3 style="color:var(--green)">📊 แสดงผล</h3><div><span class="chip"><b>ตารางสรุป</b> pivot</span><span class="chip"><b>กราฟแท่ง</b> bar</span><span class="chip"><b>กล่อง</b> box plot</span></div></div>
+      </div>
+      <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">ประโยคเปิดที่ใช้ได้กับทุกไฟล์<button class="cp">คัดลอก</button></div><pre style="font-size:1.8cqw">ก่อนสรุปอะไร ช่วยสำรวจข้อมูลก่อน (EDA): จำนวนแถว ข้อมูลหายแต่ละคอลัมน์ ค่าผิดปกติ และการกระจายของคอลัมน์ตัวเลข แสดงเป็นตาราง</pre></div>
+    </div>
+    <div class="side"><div class="say">ใช้คำถูก AI ก็หยิบเครื่องมือถูก</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) EDA หรือ Exploratory Data Analysis มาจาก Tukey (1977) ภาษาคนคือ "สำรวจข้อมูลก่อนสรุป" ไม่ต้องจำภาษาอังกฤษ ใช้คำไทยก็ได้ แต่คำอังกฤษในวงเล็บช่วยให้ AI เข้าใจตรงขึ้น ประโยคเปิดในกล่องล่างควรใช้ทุกครั้งที่ได้ไฟล์ใหม่ มัธยฐานเหมาะกว่าค่าเฉลี่ยเมื่อมีคนออกกำลังกายมากผิดปกติไม่กี่คน</aside>
+</section>
+
+<!-- 12 MULTI-TURN -->
+<section class="s" aria-label="คุยต่อในแชตเดิม">
+  <h2 data-k="ช่วง 5 · คำศัพท์ + คุยต่อ">คุยต่อในแชตเดิมได้ แต่ถ้า AI เริ่มหลง ให้เปิดแชตใหม่</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)">
+        <div class="card mid-c" style="text-align:center;gap:.8cqw">
+          <div class="big">−39%</div>
+          <div class="mid" style="font-size:2.1cqw">ผลงานเฉลี่ยลดลง เมื่อทยอยให้ข้อมูลทีละรอบ</div>
+          <div class="sm">15 โมเดล · บทสนทนาจำลอง 200,000+ ครั้ง · Laban et al., ICLR 2026</div>
+          <div class="sm" style="font-size:1.6cqw"><b>เลี้ยวผิดแล้ว มักไม่กลับมา</b></div>
+        </div>
+        <svg class="fl" viewBox="0 0 640 470" role="img" aria-label="ผังตัดสินใจคุยต่อหรือเปิดแชตใหม่">
+          <defs><marker id="c12" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1D2D5F"/></marker></defs>
+          <g font-size="23" text-anchor="middle" font-weight="800">
+            <rect x="170" y="5" width="300" height="70" rx="35" fill="#1D2D5F"/><text x="320" y="48" fill="#fff">ได้คำตอบแรกแล้ว</text>
+            <path d="M320 77 V110" stroke="#1D2D5F" stroke-width="4" marker-end="url(#c12)"/>
+            <polygon points="320,115 470,185 320,255 170,185" fill="#FFF6CC" stroke="#1D2D5F" stroke-width="3"/>
+            <text x="320" y="178" fill="#1D2D5F">แค่ปรับรูปแบบ?</text><text x="320" y="208" fill="#1D2D5F" font-size="19">ตาราง ภาษา ความยาว</text>
+            <path d="M168 185 H120 V285" stroke="#1D2D5F" stroke-width="4" fill="none" marker-end="url(#c12)"/><text x="140" y="172" fill="#006838" font-size="21">ใช่</text>
+            <rect x="10" y="290" width="220" height="90" rx="16" fill="#006838"/><text x="120" y="330" fill="#fff">คุยต่อ</text><text x="120" y="362" fill="#fff" font-size="20">ในแชตเดิม</text>
+            <path d="M472 185 H520 V285" stroke="#1D2D5F" stroke-width="4" fill="none" marker-end="url(#c12)"/><text x="500" y="172" fill="#C8102E" font-size="21">ไม่ / เริ่มหลง</text>
+            <rect x="380" y="290" width="255" height="170" rx="16" fill="#C8102E"/><text x="507" y="330" fill="#F4CD00" font-size="21">1 สั่งสรุปข้อกำหนด</text><text x="507" y="370" fill="#fff" font-size="21">2 คัดลอกไปวาง</text><text x="507" y="405" fill="#fff" font-size="21">ในแชตใหม่</text><text x="507" y="440" fill="#fff" font-size="21">พร้อมไฟล์เดิม</text>
+          </g>
+        </svg>
+      </div>
+      <div class="pbox" style="border:.15cqw solid var(--pearl)"><div class="ph">คำสั่งก่อนย้ายแชต<button class="cp">คัดลอก</button></div><pre style="font-size:1.75cqw">สรุปข้อกำหนดทั้งหมดที่เราตกลงกันในแชตนี้ เป็นคำสั่งเดียวที่สมบูรณ์ ครบ บทบาท งาน ข้อมูล รูปแบบ เกณฑ์ และสิ่งที่ห้ามทำ เพื่อให้ฉันนำไปใช้ในแชตใหม่</pre></div>
+    </div>
+    <div class="side"><div class="say">เหมือนคุยโทรศัพท์สายยาวจนลืมว่าโทรมาเรื่องอะไร วางแล้วโทรใหม่ดีกว่า</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) Laban, Hayashi, Zhou &amp; Neville "LLMs Get Lost In Multi-Turn Conversation" (ICLR 2026) ทดสอบ 15 โมเดล พบว่าเมื่อให้ข้อมูลทีละส่วนในหลายรอบ ผลงานเฉลี่ยลดลง 39% และความไม่สม่ำเสมอเพิ่มขึ้นมาก เมื่อโมเดลเลี้ยวผิดแล้วมักไม่กลับมาเอง ข้อสรุปสำหรับห้องนี้ คุยต่อเพื่อปรับรูปแบบได้ แต่ถ้าตัวเลขเริ่มเพี้ยนหรือ AI ลืมเกณฑ์ ให้สรุปข้อกำหนดแล้วเริ่มแชตใหม่</aside>
+</section>
+
+<!-- 13 FREE LIMITS -->
+<section class="s" aria-label="ขีดจำกัดบัญชีฟรี">
+  <h2 data-k="ช่วง 5 · คำศัพท์ + คุยต่อ">บัญชีฟรีอ่านได้ครั้งละประมาณ 50 หน้า: ไฟล์ต้องเล็กและกระชับ</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <div class="card" style="gap:1cqw;justify-content:center">
+          <h3 style="color:var(--navy)">ความจำต่อแชต (context)</h3>
+          <div class="bar" style="grid-template-columns:12cqw minmax(0,1fr) 9cqw"><b>ฟรี</b><i style="width:3.2%;background:var(--red)"></i><span style="color:var(--red)">32k</span></div>
+          <div class="bar" style="grid-template-columns:12cqw minmax(0,1fr) 9cqw"><b>AI Plus</b><i style="width:12.8%;background:var(--gold)"></i><span>128k</span></div>
+          <div class="bar" style="grid-template-columns:12cqw minmax(0,1fr) 9cqw"><b>AI Pro</b><i style="width:100%;background:var(--navy)"></i><span>1M</span></div>
+          <div class="sm">หน่วยเป็น token · บัญชีฟรี ≈ 50 หน้า · Google Help ตามที่ 9to5Google รายงาน ก.ค. 2026</div>
+          <div class="sm" style="font-size:1.6cqw;background:#fff8d6;border-radius:.6cqw;padding:.6cqw .9cqw">ภาษาไทยใช้ token มากกว่าอังกฤษ ข้อความเดียวกันต่างภาษากัน ใช้ token ต่างกันได้หลายเท่า · Petrov et al., NeurIPS 2023</div>
+        </div>
+        <div class="card" style="border-top:.8cqw solid var(--green);gap:1.1cqw">
+          <h3 style="color:var(--green)">ทำให้ไฟล์พอดีถัง</h3>
+          <div style="display:flex;flex-direction:column;gap:1.4cqw;font-size:2.1cqw">
+            <div>📏 ไม่เกินราว <b>200 แถว</b> ต่อครั้ง</div>
+            <div>🏷️ ชื่อคอลัมน์สั้น เช่น <b>min_pre</b></div>
+            <div>🔢 ใช้รหัสแทนข้อความ เช่น 1 = เดิน</div>
+            <div>📚 รายงานภาคสนามยาว ๆ ไปใส่ <b>Gemini Notebook</b></div>
+            <div style="color:var(--red)">⚠️ Gemini ใน Sheets (=AI()) บัญชีฟรีใช้ไม่ได้</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="side"><div class="say">ใส่เกินถัง AI ไม่เตือนนะครับ มันลืมเงียบ ๆ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(1 นาที) ตัวเลข 32,000 token สำหรับบัญชีฟรีมาจากหน้าขีดจำกัดของ Google ตามที่ 9to5Google รายงาน ซึ่งหน้าขีดจำกัดของ Google ยังระบุไว้เท่าเดิม ส่วนรุ่นของบัญชีฟรีตอนนี้คือ 4 Hydrogen ที่ได้ผ่านปุ่ม Auto ตั้งแต่ 12 พ.ย. 2569 เลขนี้อาจเปลี่ยนอีก ควรตรวจก่อนวันงาน ตัวเลข 15 เท่าของ Petrov et al. เป็นกรณีสุดขั้วของภาษาเมียนมาและทมิฬ ไม่ใช่ภาษาไทยโดยตรง จึงพูดแค่ว่าภาษาไทยใช้ token มากกว่า เมื่อไฟล์ยาวเกินถัง AI มักไม่เตือน แต่จะใช้ข้อมูลช่วงกลางได้แย่ลง (Lost in the Middle, Liu et al. 2023) หัวข้อ E จะพาไปใช้ Gemini Notebook กับรายงานภาคสนาม</aside>
+</section>
+
+<!-- 14 RECAP -->
+<section class="s" aria-label="สรุปหัวข้อ C">
+  <h2 data-k="สรุปหัวข้อ C">จำแค่ 2 ประโยค แล้วไปลงมือวิเคราะห์จริง</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="g2 grow">
+        <div class="card mid-c cl" style="gap:1cqw"><div class="big" style="font-size:5cqw">1</div><div class="mid" style="font-size:3cqw">หัวแถวเดียว ไม่ผสาน หนึ่งแถวหนึ่งคน</div><div class="sm" style="font-size:1.9cqw">ล้างใน Sheets ก่อน แล้วให้ AI ตรวจสุขภาพตาราง</div></div>
+        <div class="card mid-c" style="gap:1cqw;border-left:.6cqw solid var(--green)"><div class="big" style="font-size:5cqw;color:var(--green)">2</div><div class="mid" style="font-size:3cqw">สั่งแบบใบมอบหมายงาน 6 ช่อง ถามให้แคบจนตรวจได้</div><div class="sm" style="font-size:1.9cqw">บอกเกณฑ์ บอก n อนุญาตให้ AI บอกว่าไม่รู้</div></div>
+      </div>
+      <div class="banner r">ต่อไป หัวข้อ D: ฝึกวิเคราะห์ข้อมูลเชิงปริมาณของกรณีศึกษา</div>
+    </div>
+    <div class="side"><div class="say">ตารางพร้อม คำสั่งพร้อม ได้เวลาลงสนามจริงแล้ว</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+  <aside class="n">(30 วินาที) ให้ทั้งห้องพูดสองประโยคนี้พร้อมกัน แล้วเชื่อมไปหัวข้อ D ซึ่งจะใช้ตารางกรณีศึกษาและแม่แบบคำสั่งที่เพิ่งได้</aside>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="ควบคุมสไลด์">
+  <button id="prev" aria-label="สไลด์ก่อนหน้า">‹</button>
+  <span id="pos">1</span>
+  <button id="next" aria-label="สไลด์ถัดไป">›</button>
+  <button id="nb">บทพูด (N)</button>
+  <button id="fs">เต็มจอ (F)</button>
+</nav>
+<div class="notes" id="notes" role="region" aria-label="บทพูดของวิทยากร"></div>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.s')];
+const pos=document.getElementById('pos');
+const notes=document.getElementById('notes');
+let cur=0;
+function show(){pos.textContent=(cur+1)+' / '+slides.length;const n=slides[cur].querySelector('.n');notes.innerHTML='<b>บทพูด สไลด์ '+(cur+1)+'</b><br>'+(n?n.innerHTML:'')}
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});show()}
+const seen=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);show()}}},{root:deck,threshold:[.6]});
+slides.forEach(s=>seen.observe(s));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('nb').onclick=()=>notes.classList.toggle('on');
+document.getElementById('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('button')&&e.key===' ')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on')}
+  else if(e.key==='f'||e.key==='F'){document.getElementById('fs').click()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
+});
+addEventListener('resize',()=>slides[cur].scrollIntoView({inline:'center',block:'nearest'}));
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>{
+  const box=b.closest('.pbox');const pre=box&&box.querySelector('pre');
+  const t=b.dataset.t||(pre?pre.textContent:'');
+  const o=b.textContent;
+  try{navigator.clipboard.writeText(t).then(()=>{b.textContent='คัดลอกแล้ว';setTimeout(()=>b.textContent=o,1400)},()=>{b.textContent='คัดลอกไม่ได้'})}catch(e){b.textContent='คัดลอกไม่ได้'}
+}));
+document.querySelectorAll('.timer').forEach(tm=>{
+  const out=tm.querySelector('.t'),btn=tm.querySelector('button');let left=+tm.dataset.min*60,iv=null;
+  const draw=()=>{out.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
+  btn.addEventListener('click',()=>{
+    if(iv){clearInterval(iv);iv=null;btn.textContent='เริ่มต่อ';return}
+    if(left<=0){left=+tm.dataset.min*60;draw()}
+    btn.textContent='หยุด';iv=setInterval(()=>{left--;draw();if(left<=0){clearInterval(iv);iv=null;btn.textContent='เริ่มใหม่';out.textContent='หมดเวลา'}},1000);
+  });
+});
+document.querySelectorAll('[data-rev]').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById(b.dataset.rev);s.classList.toggle('show');b.textContent=s.classList.contains('show')?'ซ่อนเฉลย':'ดูเฉลย'}));
+show();
+}
+</script>
+<script>(function(){var n=document.querySelector('nav.nav');if(!n)return;if(getComputedStyle(n).position==='static')n.style.position='relative';var a=document.createElement('a');a.href='../';a.textContent='☰ สารบัญ';a.setAttribute('aria-label','กลับไปหน้าสารบัญสไลด์');a.style.cssText='position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#ddd;text-decoration:none;font-size:13.5px;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:4px 10px;font-family:inherit';n.appendChild(a)})();</script>
+</body>
+</html>
