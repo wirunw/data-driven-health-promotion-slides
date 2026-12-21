@@ -19,6 +19,27 @@
 html,body{height:100%;margin:0}
 body{background:#1a1a1a;color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.dvg{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;align-items:stretch}
+.dvg .main{justify-content:center;gap:1.6cqw}
+.dvq{background:var(--navy);color:#fff;border-radius:1.4cqw;padding:1.5cqw 2cqw;font-size:2.35cqw;line-height:1.4;font-weight:700}
+.dvq b{display:block;color:var(--gold);font-size:1.4cqw;margin-bottom:.4cqw}
+.dvcue{background:#fff;border:.25cqw solid var(--gold);border-radius:1.4cqw;padding:1.2cqw 1.8cqw;font-size:1.75cqw;line-height:1.45;color:var(--ink)}
+.dvcue b{display:block;color:var(--red);font-size:1.55cqw;margin-bottom:.3cqw}
+.dvcue ul{margin:0;padding-left:2.2cqw}
+.dvo{display:flex;flex-wrap:wrap;gap:.6cqw;align-items:center;font-size:1.3cqw}
+.dvo i{font-style:normal;color:#6b6b6b;margin-right:.4cqw}
+.dvo span{background:#eef1f7;border:.12cqw solid #c9d1e6;border-radius:99px;padding:.2cqw 1cqw;color:var(--navy);font-weight:600}
+.dvs{display:flex;align-items:center;justify-content:center;min-height:0}
+.dvs svg{width:100%;height:auto;max-height:100%}
+.case3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1cqw}
+.case3 div{background:#fff;border:.15cqw solid var(--pearl);border-radius:1cqw;padding:.8cqw 1cqw;font-size:1.4cqw;line-height:1.35;color:var(--ink)}
+.case3 div b{display:block;color:var(--navy);font-size:1.5cqw}
+.bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2cqw}
+.bk div{background:#fff;border:.15cqw solid var(--pearl);border-radius:1.2cqw;padding:1.1cqw 1.4cqw;font-size:1.6cqw;line-height:1.4}
+.bk div b{display:block;color:var(--red);font-size:1.7cqw}
+.bk div i{font-style:normal;color:var(--navy);font-weight:700;white-space:nowrap}
+.fw{background:#fff;border-radius:1.4cqw;padding:1cqw 1.6cqw}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23C8102E%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2236%22%20width%3D%229%22%20height%3D%2216%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2227.5%22%20y%3D%2227%22%20width%3D%229%22%20height%3D%2225%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2216%22%20width%3D%229%22%20height%3D%2236%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M12%2026%20L30%2017%20L40%2021%20L53%209%22%20fill%3D%22none%22%20stroke%3D%22%23F4CD00%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%229%22%20r%3D%224%22%20fill%3D%22%23F4CD00%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -197,16 +218,72 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
 <section class="s cover" aria-label="ปก">
   <div class="logo"><img src="pharmtu-emblem.png" alt="ตราคณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์" style="height:5.6cqw;width:auto;display:block"><span>คณะเภสัชศาสตร์<small>มหาวิทยาลัยธรรมศาสตร์ · Pharm TU</small></span></div>
   <div class="ctitle">
-    <div class="kick">ThaiHealth Academy Open House 2026 · เสวนาช่วงที่ 1</div>
+    <div class="kick" data-k="ช่วงที่ 1 · Opening">ThaiHealth Academy Open House 2026 · เวทีเสวนา 09.00–10.30 น.</div>
     <h1><span style="white-space:nowrap">จากกอง Data</span><br><span style="white-space:nowrap">สู่พลัง Decision</span></h1>
     <div class="rule"></div>
     <p>มุมจากหน้างานภาคี: คนที่ไม่ใช่นักข้อมูล จะใช้ AI อย่างไร<br>ดร.ภก.วิรุณ เวชศิริ (อ.หมี) · 21 ธันวาคม 2569</p>
   </div>
-  <div class="agenda"><span>ช่วงที่ 2 · Data</span><span>ช่วงที่ 3 · Intelligence</span><span>ช่วงที่ 4 · Decision</span><span>ช่วงที่ 5 · Future</span></div>
+  <div class="agenda"><span>1 · Opening</span><span>2 · Data</span><span>3 · Intelligence</span><span>4 · Decision</span><span>5 · Future</span></div>
   <img class="cbear" src="mascot.webp" alt="อ.หมี เภสัชกรหมีโบกมือทักทาย">
 </section>
 
-<!-- A DIKW GAP -->
+<section class="s dv" aria-label="ช่วงที่ 1 Opening">
+  <h2 data-k="ช่วงที่ 1 · Opening">เมื่อมีข้อมูลมากขึ้น เราตัดสินใจได้ดีขึ้นจริงไหม?</h2>
+  <div class="c dvg">
+    <div class="main">
+      <div class="dvq"><b>คำถามหลักของเวที</b>จากองค์กรที่ “มีข้อมูลมาก” ไปสู่องค์กรที่ใช้ข้อมูลเป็น คิดร่วมกับ AI ได้ และตัดสินใจเพื่อสุขภาวะที่ดีขึ้น ได้อย่างไร?</div>
+      <div class="dvcue"><b>จำภาพเดียว: ตาชั่งสมดุลแห่งอนาคต</b><ul><li>Data ทำให้เรา <b style="display:inline;color:var(--navy);font-size:inherit">เห็น</b> ปัญหา</li><li>AI ทำให้เรา <b style="display:inline;color:#8a6d00;font-size:inherit">เข้าใจ</b> และเห็นทางเลือก</li><li>คนเป็น <b style="display:inline;color:var(--red);font-size:inherit">จุดหมุน</b> ที่ตัดสินใจและรับผิดชอบ</li></ul></div>
+      <div class="dvo"><i>ผู้ร่วมเสวนา</i><span>ดร.ภก.วิรุณ เวชศิริ · AI &amp; Future</span><span>พ.ต.ท. ดร.พีระพัฒน์ มังคละศิริ · Dashboard สุขภาพกำลังพล</span><span>ดร.ประกาศิต กายะสิทธิ์ · สสส.</span><span>คุณวรพิชญา ระเบียบโลก · BDI</span></div>
+    </div>
+    <div class="dvs"><svg class="fl grow" viewBox="0 0 1000 420" role="img" aria-label="ตาชั่งสมดุลแห่งอนาคต Data และ AI อยู่บนจาน คนเป็นจุดหมุน เป้าหมายคือสุขภาวะของประชาชน"><g font-family="Sarabun" font-weight="800" text-anchor="middle"><text x="500" y="44" fill="#1D2D5F" font-size="32">⚖️ สมดุลแห่งอนาคต</text><rect x="140" y="80" width="720" height="18" rx="9" fill="#1D2D5F"/><path d="M170 98 L70 150 M170 98 L270 150" stroke="#1D2D5F" stroke-width="3.5" fill="none"/><path d="M830 98 L730 150 M830 98 L930 150" stroke="#1D2D5F" stroke-width="3.5" fill="none"/><g opacity="1"><rect x="10" y="150" width="320" height="160" rx="20" fill="#5b6b8f"/><text x="170" y="198" font-size="38">📊</text><text x="170" y="240" fill="#F4CD00" font-size="36">Data</text><text x="170" y="280" fill="#fff" font-size="25">ทำให้ “เห็น” ปัญหา</text></g><g opacity="1"><rect x="670" y="150" width="320" height="160" rx="20" fill="#8a6d00"/><text x="830" y="198" font-size="38">🤖</text><text x="830" y="240" fill="#fff" font-size="36">AI</text><text x="830" y="280" fill="#fff" font-size="25">ทำให้ “เข้าใจ” ทางเลือก</text></g><g opacity="1"><path d="M500 98 L395 300 L605 300 Z" fill="#C8102E"/><text x="500" y="214" font-size="44">👥</text><text x="500" y="270" fill="#F4CD00" font-size="36">คน</text><text x="500" y="338" fill="#C8102E" font-size="25">จุดหมุน: ตัดสินใจ · รับผิดชอบ · ลงมือ</text></g><rect x="200" y="356" width="600" height="56" rx="28" fill="#006838"/><text x="500" y="393" fill="#fff" font-size="25">❤️ เป้าหมาย: สุขภาวะที่ดีขึ้นของประชาชน</text></g></svg></div>
+  </div>
+</section>
+
+<section class="s dv" aria-label="ช่วงที่ 2 · Data">
+  <h2 data-k="ช่วงที่ 2 · Data">DATA: เรามีข้อมูล แต่ใช้ได้ดีแค่ไหน?</h2>
+  <div class="c dvg">
+    <div class="main">
+      <div class="dvq"><b>คำถามของช่วงนี้</b>องค์กรมีข้อมูลมากขึ้น แต่ทำไมการตัดสินใจยังพึ่งประสบการณ์หรือความรู้สึก? ปัญหาที่แท้จริงอยู่ตรงไหน?</div>
+      <div class="dvcue"><b>🎤 คำถามถึง ดร.วิรุณ</b><ul><li>เราควรเข้าใจ AI อย่างไร?</li><li>AI ช่วยลดช่องว่างระหว่างข้อมูลกับการตัดสินใจได้อย่างไร?</li></ul></div>
+      
+      <div class="dvo"><i>ท่านอื่นในช่วงนี้</i><span>ท่านที่ 2 · จุดเริ่มของ Dashboard ตำรวจ</span><span>ท่านที่ 3 · ข้อมูลสะท้อนพื้นที่ได้แค่ไหน</span><span>ท่านที่ 4 · เชื่อมข้อมูลหลายแหล่ง</span></div>
+    </div>
+    <div class="dvs"><svg class="fl grow" viewBox="0 0 1000 420" role="img" aria-label="ตาชั่งสมดุลแห่งอนาคต Data และ AI อยู่บนจาน คนเป็นจุดหมุน เป้าหมายคือสุขภาวะของประชาชน"><g font-family="Sarabun" font-weight="800" text-anchor="middle"><text x="500" y="44" fill="#1D2D5F" font-size="32">⚖️ สมดุลแห่งอนาคต</text><rect x="140" y="80" width="720" height="18" rx="9" fill="#1D2D5F"/><path d="M170 98 L70 150 M170 98 L270 150" stroke="#1D2D5F" stroke-width="3.5" fill="none"/><path d="M830 98 L730 150 M830 98 L930 150" stroke="#1D2D5F" stroke-width="3.5" fill="none"/><g opacity="1"><rect x="10" y="150" width="320" height="160" rx="20" fill="#5b6b8f"/><text x="170" y="198" font-size="38">📊</text><text x="170" y="240" fill="#F4CD00" font-size="36">Data</text><text x="170" y="280" fill="#fff" font-size="25">ทำให้ “เห็น” ปัญหา</text></g><g opacity=".25"><rect x="670" y="150" width="320" height="160" rx="20" fill="#8a6d00"/><text x="830" y="198" font-size="38">🤖</text><text x="830" y="240" fill="#fff" font-size="36">AI</text><text x="830" y="280" fill="#fff" font-size="25">ทำให้ “เข้าใจ” ทางเลือก</text></g><g opacity=".25"><path d="M500 98 L395 300 L605 300 Z" fill="#C8102E"/><text x="500" y="214" font-size="44">👥</text><text x="500" y="270" fill="#F4CD00" font-size="36">คน</text><text x="500" y="338" fill="#C8102E" font-size="25">จุดหมุน: ตัดสินใจ · รับผิดชอบ · ลงมือ</text></g><rect x="200" y="356" width="600" height="56" rx="28" fill="#006838"/><text x="500" y="393" fill="#fff" font-size="25">❤️ เป้าหมาย: สุขภาวะที่ดีขึ้นของประชาชน</text></g></svg></div>
+  </div>
+</section>
+
+<section class="s" aria-label="เข้าใจ AI ใน 1 ภาพ เด็กฝึกงาน">
+  <h2 data-k="ช่วงที่ 2 · Data">เข้าใจ AI ใน 1 ภาพ: น้องฝึกงานที่อ่านมาทั้งห้องสมุด</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="qc"><b>🎤 คำถาม</b>ในยุคที่ AI ประมวลผลข้อมูลได้มหาศาล เราควรเข้าใจ AI อย่างไร?</div>
+      <svg class="fl grow" viewBox="0 0 1000 360" role="img" aria-label="AI เหมือนน้องฝึกงาน เก่งสามเรื่อง ทำแทนเราไม่ได้สามเรื่อง หน้าที่ของเราคือให้บริบท ให้ข้อมูลจริง และตรวจก่อนใช้">
+        <g font-family="Sarabun" font-weight="800">
+          <rect x="0" y="0" width="360" height="250" rx="18" fill="#e6f2ea" stroke="#006838" stroke-width="3"/>
+          <text x="180" y="40" fill="#006838" font-size="24" text-anchor="middle">✅ เก่งมาก</text>
+          <text x="24" y="92" font-size="20" fill="#2C2C2C">📚 อ่านเร็ว</text><text x="24" y="116" font-size="17" fill="#444" font-weight="600">รายงาน 100 หน้า สรุปได้ในไม่กี่นาที</text>
+          <text x="24" y="160" font-size="20" fill="#2C2C2C">✍️ ร่างเก่ง</text><text x="24" y="184" font-size="17" fill="#444" font-weight="600">ตาราง · สไลด์ · ร่างข้อเสนอ</text>
+          <text x="24" y="226" font-size="20" fill="#2C2C2C">⏱️ ไม่เหนื่อย</text><text x="150" y="226" font-size="17" fill="#444" font-weight="600">ทำซ้ำได้ทั้งวัน</text>
+          <circle cx="500" cy="118" r="92" fill="#fff" stroke="#1D2D5F" stroke-width="4"/>
+          <text x="500" y="146" font-size="84" text-anchor="middle">🧑‍🎓</text>
+          <rect x="400" y="222" width="200" height="36" rx="18" fill="#1D2D5F"/><text x="500" y="247" fill="#F4CD00" font-size="18" text-anchor="middle">AI = น้องฝึกงาน</text>
+          <rect x="640" y="0" width="360" height="250" rx="18" fill="#fde8eb" stroke="#C8102E" stroke-width="3"/>
+          <text x="820" y="40" fill="#C8102E" font-size="24" text-anchor="middle">⚠️ ยังทำแทนเราไม่ได้</text>
+          <text x="664" y="92" font-size="20" fill="#2C2C2C">🗺️ ไม่รู้บริบท</text><text x="664" y="116" font-size="17" fill="#444" font-weight="600">ไม่รู้ว่าพื้นที่ของเราต่างจากที่อื่นอย่างไร</text>
+          <text x="664" y="160" font-size="20" fill="#2C2C2C">🎲 ผิดได้อย่างมั่นใจ</text><text x="664" y="184" font-size="17" fill="#444" font-weight="600">ตอบคล่องแม้ไม่มีข้อมูลรองรับ</text>
+          <text x="664" y="226" font-size="20" fill="#2C2C2C">⚖️ ไม่รับผิดชอบ</text><text x="810" y="226" font-size="17" fill="#444" font-weight="600">ผลของการตัดสินใจ</text>
+          <rect x="0" y="276" width="1000" height="80" rx="16" fill="#1D2D5F"/>
+          <text x="500" y="306" fill="#F4CD00" font-size="19" text-anchor="middle">หน้าที่ของเราในฐานะ “พี่เลี้ยง”</text>
+          <text x="500" y="340" fill="#fff" font-size="22" text-anchor="middle">① บอกเป้าหมายและบริบท  →  ② ให้ข้อมูลจริง  →  ③ ตรวจก่อนใช้</text>
+        </g>
+      </svg>
+      <div class="act"><b>ลงมือ</b>สั่ง AI เหมือนสอนน้องฝึกงานคนใหม่ ไม่ใช่เหมือนถามหมอดู</div>
+      <div class="src">อุปมาน้องฝึกงานเป็นกรอบการสอนของวิทยากร · หลักฐานว่า AI เก่งไม่เท่ากันทุกงาน ดูสไลด์สำรอง (Dell'Acqua et al., 2023)</div>
+    </div>
+    <div class="side"><div class="say">อ่านมาทั้งห้องสมุด แต่ยังไม่เคยลงพื้นที่บ้านเรา</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+</section>
+
 <section class="s" aria-label="ช่องว่างจากข้อมูลถึงการตัดสินใจ">
   <h2 data-k="ช่วงที่ 2 · Data">ช่องว่างจาก Data ถึง Decision: AI ปิดได้ครึ่งทาง</h2>
   <div class="c wb">
@@ -241,7 +318,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
 </section>
 
-<!-- B PRISM -->
 <section class="s" aria-label="PRISM สามปัจจัยการใช้ข้อมูล">
   <h2 data-k="ช่วงที่ 2 · Data">ทำไมมีข้อมูลแต่ไม่ถูกใช้: ปัญหามี 3 ด้าน AI แก้ได้ด้านเดียว</h2>
   <div class="c wb">
@@ -281,7 +357,19 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
 </section>
 
-<!-- C AUTOMATION STAGES -->
+<section class="s dv" aria-label="ช่วงที่ 3 · Intelligence">
+  <h2 data-k="ช่วงที่ 3 · Intelligence">INTELLIGENCE: AI เปลี่ยนข้อมูลให้เป็นความเข้าใจ</h2>
+  <div class="c dvg">
+    <div class="main">
+      <div class="dvq"><b>คำถามของช่วงนี้</b>วันนี้ AI ไม่ได้แค่ค้นหาหรือตอบคำถาม แต่ช่วยวิเคราะห์ สังเคราะห์ และคาดการณ์ได้ แล้ววิธีคิดและวิธีทำงานขององค์กรจะเปลี่ยนไปอย่างไร?</div>
+      <div class="dvcue"><b>🎤 คำถามถึง ดร.วิรุณ (ประเด็นที่ 1 · 6 นาที)</b><ul><li>AI เปลี่ยนวิธีคิดและวิธีทำงานขององค์กรอย่างไร?</li><li>ต่างจากเครื่องมือวิเคราะห์แบบเดิมอย่างไร?</li><li>ใช้ AI ช่วยคิดโดยไม่ฝากความรับผิดชอบไว้กับ AI ได้อย่างไร?</li><li>คนทำงานควรมีทักษะอะไร? (ขยายในช่วงที่ 5)</li></ul></div>
+      
+      <div class="dvo"><i>ท่านอื่นในช่วงนี้</i><span>ประเด็นที่ 2 · Dashboard สุขภาพกำลังพล</span><span>ประเด็นที่ 3 · AI วิเคราะห์ข้อมูลสุขภาพ (BDI)</span></div>
+    </div>
+    <div class="dvs"><svg class="fl grow" viewBox="0 0 1000 420" role="img" aria-label="ตาชั่งสมดุลแห่งอนาคต Data และ AI อยู่บนจาน คนเป็นจุดหมุน เป้าหมายคือสุขภาวะของประชาชน"><g font-family="Sarabun" font-weight="800" text-anchor="middle"><text x="500" y="44" fill="#1D2D5F" font-size="32">⚖️ สมดุลแห่งอนาคต</text><rect x="140" y="80" width="720" height="18" rx="9" fill="#1D2D5F"/><path d="M170 98 L70 150 M170 98 L270 150" stroke="#1D2D5F" stroke-width="3.5" fill="none"/><path d="M830 98 L730 150 M830 98 L930 150" stroke="#1D2D5F" stroke-width="3.5" fill="none"/><g opacity=".25"><rect x="10" y="150" width="320" height="160" rx="20" fill="#5b6b8f"/><text x="170" y="198" font-size="38">📊</text><text x="170" y="240" fill="#F4CD00" font-size="36">Data</text><text x="170" y="280" fill="#fff" font-size="25">ทำให้ “เห็น” ปัญหา</text></g><g opacity="1"><rect x="670" y="150" width="320" height="160" rx="20" fill="#8a6d00"/><text x="830" y="198" font-size="38">🤖</text><text x="830" y="240" fill="#fff" font-size="36">AI</text><text x="830" y="280" fill="#fff" font-size="25">ทำให้ “เข้าใจ” ทางเลือก</text></g><g opacity=".25"><path d="M500 98 L395 300 L605 300 Z" fill="#C8102E"/><text x="500" y="214" font-size="44">👥</text><text x="500" y="270" fill="#F4CD00" font-size="36">คน</text><text x="500" y="338" fill="#C8102E" font-size="25">จุดหมุน: ตัดสินใจ · รับผิดชอบ · ลงมือ</text></g><rect x="200" y="356" width="600" height="56" rx="28" fill="#006838"/><text x="500" y="393" fill="#fff" font-size="25">❤️ เป้าหมาย: สุขภาวะที่ดีขึ้นของประชาชน</text></g></svg></div>
+  </div>
+</section>
+
 <section class="s" aria-label="สี่ขั้นของงานกับระดับที่ให้ AI ทำ">
   <h2 data-k="ช่วงที่ 3 · Intelligence">งาน 4 ขั้น: ยิ่งใกล้การตัดสินใจ ยิ่งต้องให้คนเป็นเจ้าของ</h2>
   <div class="c wb">
@@ -320,7 +408,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
 </section>
 
-<!-- D EXCEL DASHBOARD AI -->
 <section class="s" aria-label="Excel Dashboard และ AI ต่างกันอย่างไร">
   <h2 data-k="ช่วงที่ 3 · Intelligence">Excel · Dashboard · AI: ต่างกันที่ "ใครตั้งคำถาม"</h2>
   <div class="c wb">
@@ -361,7 +448,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
 </section>
 
-<!-- P8 FORMULA -->
 <section class="s" aria-label="สูตรหน้างาน">
   <h2 data-k="ช่วงที่ 3 · Intelligence">หลักง่าย ๆ 5 ขั้น: AI ช่วยคิด แต่ชื่อคนอยู่บนการตัดสินใจ</h2>
   <div class="c wb">
@@ -391,89 +477,19 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
 </section>
 
-<!-- P5 FRONTIER -->
-<section class="s" aria-label="หลักฐาน jagged frontier">
-  <h2 data-k="ช่วงที่ 3 · Intelligence">ทำไมต้องตรวจ: AI เก่งไม่เท่ากันทุกงาน</h2>
-  <div class="c wb">
+<section class="s dv" aria-label="ช่วงที่ 4 · Decision">
+  <h2 data-k="ช่วงที่ 4 · Decision">DECISION: จาก Dashboard สู่นโยบายและพื้นที่</h2>
+  <div class="c dvg">
     <div class="main">
-      <div class="qc"><b>🎤 คำถามต่อยอด</b>AI ตอบผิดได้อย่างมั่นใจ คนทำงานจะรู้ได้อย่างไรว่าคำตอบไหนเชื่อได้?</div>
-      <svg class="fl grow" viewBox="0 0 1000 430" role="img" aria-label="กราฟผลการทดลองที่ปรึกษา 758 คน งานในและนอกขอบความสามารถของ AI">
-        <g font-family="Sarabun" font-weight="800">
-          <text x="250" y="34" fill="#006838" font-size="22" text-anchor="middle">✅ งานที่ AI ถนัด</text>
-          <text x="750" y="34" fill="#C8102E" font-size="22" text-anchor="middle">⚠️ งานที่ AI ไม่ถนัด</text>
-          <line x1="500" y1="10" x2="500" y2="410" stroke="#E8E8E8" stroke-width="3"/>
-          <g text-anchor="middle">
-            <rect x="40" y="250" width="110" height="110" fill="#006838"/><text x="95" y="236" fill="#006838" font-size="30">+12.2%</text><text x="95" y="392" fill="#2C2C2C" font-size="16">งานเสร็จมากขึ้น</text>
-            <rect x="195" y="170" width="110" height="190" fill="#006838"/><text x="250" y="156" fill="#006838" font-size="30">25.1%</text><text x="250" y="392" fill="#2C2C2C" font-size="16">เร็วขึ้น</text>
-            <rect x="350" y="120" width="110" height="240" fill="#006838"/><text x="405" y="106" fill="#006838" font-size="30">&gt;30%</text><text x="405" y="392" fill="#2C2C2C" font-size="16">คุณภาพสูงขึ้น</text>
-            <rect x="580" y="110" width="140" height="250" fill="#1D2D5F"/><text x="650" y="96" fill="#1D2D5F" font-size="28">84.5%</text><text x="650" y="392" fill="#2C2C2C" font-size="16">ไม่ใช้ AI ตอบถูก</text>
-            <rect x="780" y="175" width="140" height="185" fill="#C8102E"/><text x="850" y="161" fill="#C8102E" font-size="28">60–71%</text><text x="850" y="392" fill="#2C2C2C" font-size="16">ใช้ AI ตอบถูก</text>
-            <text x="750" y="62" fill="#C8102E" font-size="19">ถูกน้อยลงราว 19 จุด</text>
-          </g>
-          <line x1="20" y1="360" x2="480" y2="360" stroke="#2C2C2C" stroke-width="2"/><line x1="560" y1="360" x2="960" y2="360" stroke="#2C2C2C" stroke-width="2"/>
-          <text x="500" y="424" fill="#777" font-size="14" font-weight="600" text-anchor="middle">Dell'Acqua และคณะ, Organization Science 2026 · ที่ปรึกษา BCG 758 คน</text>
-        </g>
-      </svg>
-      <div class="act"><b>ลงมือ</b>แยกให้ออกว่างานไหนอยู่ในขอบความถนัดของ AI แล้วตรวจงานนอกขอบทุกครั้ง</div>
-      <div class="src">Dell'Acqua et al. (2026) Navigating the jagged technological frontier. <i>Organization Science</i> · การทดลองภาคสนามกับที่ปรึกษา BCG 758 คน ไม่ใช่คนทำงานสาธารณสุข จึงใช้เป็นหลักคิด</div>
+      <div class="dvq"><b>คำถามของช่วงนี้</b>จากกรณีจริง 3 ระดับ เราจะเชื่อมข้อมูล คน และหน่วยงานให้ทำงานร่วมกันได้อย่างไร?</div>
+      <div class="dvcue"><b>🎤 คำถามถึง ดร.วิรุณ (คำถามเชื่อมท้ายช่วง)</b><ul><li>เทคโนโลยี AI จะช่วยเชื่อมโยงข้อมูลทั้ง 3 ระดับนี้ได้อย่างไร?</li></ul></div>
+      <div class="case3"><div><b>🏢 องค์กร</b>Police Health Dashboard · 4,120 นาย 20 หน่วย</div><div><b>🗺️ พื้นที่</b>MUSYA AI · ข้อมูลพื้นที่สู่ข้อเสนอนโยบาย</div><div><b>🏘️ ชุมชน</b>Healthy Community x AI · นักดิจิทัลท้องถิ่น</div></div>
+      <div class="dvo"><i>ท่านอื่นในช่วงนี้</i><span>ท่านที่ 2 · เงื่อนไขที่ผู้บริหารใช้ข้อมูลจริง</span><span>ท่านที่ 3 · สสส. หนุนภาคีและท้องถิ่น</span><span>ท่านที่ 4 · ระบบสุขภาพที่เชื่อมป้องกัน ดูแล ติดตาม</span></div>
     </div>
-    <div class="side"><div class="say">ยาดีใช้ผิดข้อบ่งใช้ ก็กลายเป็นยาที่ทำร้าย</div><img class="bear" src="mascot.webp" alt=""></div>
+    <div class="dvs"><svg class="fl grow" viewBox="0 0 1000 420" role="img" aria-label="ตาชั่งสมดุลแห่งอนาคต Data และ AI อยู่บนจาน คนเป็นจุดหมุน เป้าหมายคือสุขภาวะของประชาชน"><g font-family="Sarabun" font-weight="800" text-anchor="middle"><text x="500" y="44" fill="#1D2D5F" font-size="32">⚖️ สมดุลแห่งอนาคต</text><rect x="140" y="80" width="720" height="18" rx="9" fill="#1D2D5F"/><path d="M170 98 L70 150 M170 98 L270 150" stroke="#1D2D5F" stroke-width="3.5" fill="none"/><path d="M830 98 L730 150 M830 98 L930 150" stroke="#1D2D5F" stroke-width="3.5" fill="none"/><g opacity=".25"><rect x="10" y="150" width="320" height="160" rx="20" fill="#5b6b8f"/><text x="170" y="198" font-size="38">📊</text><text x="170" y="240" fill="#F4CD00" font-size="36">Data</text><text x="170" y="280" fill="#fff" font-size="25">ทำให้ “เห็น” ปัญหา</text></g><g opacity=".25"><rect x="670" y="150" width="320" height="160" rx="20" fill="#8a6d00"/><text x="830" y="198" font-size="38">🤖</text><text x="830" y="240" fill="#fff" font-size="36">AI</text><text x="830" y="280" fill="#fff" font-size="25">ทำให้ “เข้าใจ” ทางเลือก</text></g><g opacity="1"><path d="M500 98 L395 300 L605 300 Z" fill="#C8102E"/><text x="500" y="214" font-size="44">👥</text><text x="500" y="270" fill="#F4CD00" font-size="36">คน</text><text x="500" y="338" fill="#C8102E" font-size="25">จุดหมุน: ตัดสินใจ · รับผิดชอบ · ลงมือ</text></g><rect x="200" y="356" width="600" height="56" rx="28" fill="#006838"/><text x="500" y="393" fill="#fff" font-size="25">❤️ เป้าหมาย: สุขภาวะที่ดีขึ้นของประชาชน</text></g></svg></div>
   </div>
 </section>
 
-<!-- F VERIFY -->
-<section class="s" aria-label="ตรวจสามชั้นก่อนเชื่อ">
-  <h2 data-k="ช่วงที่ 3 · Intelligence">AI ตอบผิดได้อย่างมั่นใจ: ตรวจ 3 ชั้นก่อนเชื่อ</h2>
-  <div class="c wb">
-    <div class="main">
-      <div class="qc"><b>🎤 คำถามต่อยอด</b>AI ตอบผิดได้อย่างมั่นใจ คนทำงานจะรู้ได้อย่างไรว่าคำตอบไหนเชื่อได้?</div>
-      <svg class="fl grow" viewBox="0 0 1000 420" role="img" aria-label="หลักฐาน automation bias และผังตรวจสามชั้น ที่มา ตัวเลข บริบท">
-        <defs><marker id="mf" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0 0 L16 8 L0 16Z" fill="#1D2D5F"/></marker>
-        <marker id="mfr" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0 0 L16 8 L0 16Z" fill="#C8102E"/></marker></defs>
-        <g font-family="Sarabun" font-weight="800">
-          <rect x="1" y="1" width="298" height="418" rx="16" fill="#fff" stroke="#C8102E" stroke-width="2.5"/>
-          <text x="20" y="40" fill="#C8102E" font-size="21">⚠️ Automation bias</text>
-          <text x="20" y="66" fill="#2C2C2C" font-size="15" font-weight="600">แนวโน้มเชื่อระบบอัตโนมัติ</text>
-          <text x="20" y="88" fill="#2C2C2C" font-size="15" font-weight="600">มากเกินไป จนตรวจน้อยลง</text>
-          <rect x="20" y="104" width="258" height="1.5" fill="#e6c9ce"/>
-          <text x="20" y="134" fill="#1D2D5F" font-size="16">ทบทวนงานวิจัย 74 เรื่อง</text>
-          <text x="20" y="160" fill="#2C2C2C" font-size="15" font-weight="600">คนทำตามคำแนะนำที่ผิด</text>
-          <text x="20" y="182" fill="#2C2C2C" font-size="15" font-weight="600">ของระบบช่วยตัดสินใจได้จริง</text>
-          <text x="20" y="218" fill="#1D2D5F" font-size="16">เกิดง่ายขึ้นเมื่อ</text>
-          <rect x="20" y="230" width="112" height="30" rx="15" fill="#fde8eb"/><text x="76" y="251" fill="#C8102E" font-size="15" text-anchor="middle">งานหนัก</text>
-          <rect x="140" y="230" width="138" height="30" rx="15" fill="#fde8eb"/><text x="209" y="251" fill="#C8102E" font-size="15" text-anchor="middle">งานซับซ้อน</text>
-          <rect x="20" y="268" width="112" height="30" rx="15" fill="#fde8eb"/><text x="76" y="289" fill="#C8102E" font-size="15" text-anchor="middle">เวลาบีบ</text>
-          <rect x="140" y="268" width="138" height="30" rx="15" fill="#fde8eb"/><text x="209" y="289" fill="#C8102E" font-size="15" text-anchor="middle">เชื่อใจระบบมาก</text>
-          <rect x="16" y="318" width="266" height="86" rx="12" fill="#fff7d6"/>
-          <text x="149" y="350" fill="#2C2C2C" font-size="15" text-anchor="middle">ภาคีวันนี้ = งานหนัก + เวลาบีบ</text>
-          <text x="149" y="378" fill="#C8102E" font-size="15" text-anchor="middle">จึงเสี่ยงเชื่อ AI ง่ายเป็นพิเศษ</text>
-          <g text-anchor="middle">
-            <rect x="420" y="0" width="280" height="44" rx="22" fill="#1D2D5F"/><text x="560" y="29" fill="#fff" font-size="18">🤖 คำตอบจาก AI</text>
-            <path d="M560 46 V62" stroke="#1D2D5F" stroke-width="3.5" marker-end="url(#mf)"/>
-            <rect x="380" y="64" width="360" height="64" rx="14" fill="#fff" stroke="#F4CD00" stroke-width="3.5"/><text x="560" y="92" fill="#1D2D5F" font-size="19">① ที่มา</text><text x="560" y="116" fill="#2C2C2C" font-size="14" font-weight="600">ชี้ได้ไหมว่ามาจากแถวหรือหน้าไหนของไฟล์</text>
-            <path d="M560 130 V150" stroke="#1D2D5F" stroke-width="3.5" marker-end="url(#mf)"/><text x="580" y="145" fill="#006838" font-size="13" text-anchor="start">ใช่</text>
-            <rect x="380" y="152" width="360" height="64" rx="14" fill="#fff" stroke="#F4CD00" stroke-width="3.5"/><text x="560" y="180" fill="#1D2D5F" font-size="19">② ตัวเลข</text><text x="560" y="204" fill="#2C2C2C" font-size="14" font-weight="600">นับซ้ำด้วย Sheets หรือสุ่มเช็ก 3 แถว ตรงไหม</text>
-            <path d="M560 218 V238" stroke="#1D2D5F" stroke-width="3.5" marker-end="url(#mf)"/><text x="580" y="233" fill="#006838" font-size="13" text-anchor="start">ใช่</text>
-            <rect x="380" y="240" width="360" height="64" rx="14" fill="#fff" stroke="#F4CD00" stroke-width="3.5"/><text x="560" y="268" fill="#1D2D5F" font-size="19">③ บริบท</text><text x="560" y="292" fill="#2C2C2C" font-size="14" font-weight="600">คนที่รู้พื้นที่ดูแล้ว สมเหตุสมผลไหม</text>
-            <path d="M560 306 V326" stroke="#1D2D5F" stroke-width="3.5" marker-end="url(#mf)"/><text x="580" y="321" fill="#006838" font-size="13" text-anchor="start">ใช่</text>
-            <rect x="330" y="328" width="460" height="90" rx="14" fill="#006838"/><text x="560" y="358" fill="#F4CD00" font-size="19">✅ ใช้ได้ + ใบตรวจ 1 บรรทัด + ชื่อผู้ตรวจ</text><text x="560" y="386" fill="#fff" font-size="14" font-weight="600">"เช็กร้อยละตำบล ก. เทียบ Sheets ตรงกัน</text><text x="560" y="406" fill="#fff" font-size="14" font-weight="600">พื้นที่ยืนยันว่าสมเหตุสมผล · ผู้ตรวจ: สมศรี"</text>
-            <path d="M744 96 H800" stroke="#C8102E" stroke-width="3" marker-end="url(#mfr)"/><text x="772" y="88" fill="#C8102E" font-size="13">ไม่</text>
-            <rect x="804" y="70" width="196" height="54" rx="12" fill="#fde8eb"/><text x="902" y="93" fill="#C8102E" font-size="14">สั่งให้แนบที่มา</text><text x="902" y="113" fill="#C8102E" font-size="14">ถ้ายังไม่ได้ ไม่ใช้</text>
-            <path d="M744 184 H800" stroke="#C8102E" stroke-width="3" marker-end="url(#mfr)"/><text x="772" y="176" fill="#C8102E" font-size="13">ไม่</text>
-            <rect x="804" y="158" width="196" height="54" rx="12" fill="#fde8eb"/><text x="902" y="181" fill="#C8102E" font-size="14">ให้ AI นับด้วยโค้ด</text><text x="902" y="201" fill="#C8102E" font-size="14">แล้วเช็กใหม่</text>
-            <path d="M744 272 H800" stroke="#C8102E" stroke-width="3" marker-end="url(#mfr)"/><text x="772" y="264" fill="#C8102E" font-size="13">ไม่</text>
-            <rect x="804" y="246" width="196" height="54" rx="12" fill="#fde8eb"/><text x="902" y="269" fill="#C8102E" font-size="14">หาคำอธิบายเพิ่ม</text><text x="902" y="289" fill="#C8102E" font-size="14">ก่อนสรุป</text>
-          </g>
-        </g>
-      </svg>
-      <div class="act"><b>ลงมือ</b>ทุกงานที่ AI ช่วย ต้องผ่าน ที่มา · ตัวเลข · บริบท และมีชื่อคนตรวจกำกับ</div>
-      <div class="src">Goddard, Roudsari &amp; Wyatt (2012) Automation bias: a systematic review. <i>JAMIA</i> 19(1):121–7 · ผังตรวจ 3 ชั้นเป็นข้อเสนอของวิทยากร</div>
-    </div>
-    <div class="side"><div class="say">ยิ่ง AI เขียนลื่น ยิ่งต้องตรวจ</div><img class="bear" src="mascot.webp" alt=""></div>
-  </div>
-</section>
-
-<!-- H INTEROP -->
 <section class="s" aria-label="สี่ชั้นการทำงานร่วมกันของข้อมูล">
   <h2 data-k="ช่วงที่ 4 · Decision">จะเชื่อมข้อมูล 3 ระดับได้ ต้องมี 4 ชั้นรองรับใต้ AI</h2>
   <div class="c">
@@ -509,7 +525,19 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
 </section>
 
-<!-- I EXPOSURE EVIDENCE -->
+<section class="s dv" aria-label="ช่วงที่ 5 · Future">
+  <h2 data-k="ช่วงที่ 5 · Future">FUTURE &amp; IMPACT: อนาคตของคนกับ AI</h2>
+  <div class="c dvg">
+    <div class="main">
+      <div class="dvq"><b>คำถามของช่วงนี้</b>ในอีก 3–5 ปี AI จะเปลี่ยนบทบาทของคนทำงานด้านสุขภาพและสังคมอย่างไร และเราต้องเตรียมอะไร?</div>
+      <div class="dvcue"><b>🎤 คำถามถึง ดร.วิรุณ</b><ul><li>ประเด็นที่ 1 · บทบาทคนทำงานใน 3–5 ปี และทักษะที่ควรเริ่มตั้งแต่วันนี้ (5 นาที)</li><li>ประเด็นที่ 4 · ฝาก 1 สิ่งที่ควรเริ่มทำตั้งแต่วันนี้ (1 นาที)</li></ul></div>
+      
+      <div class="dvo"><i>ท่านอื่นในช่วงนี้</i><span>ประเด็นที่ 2 · องค์กรต้องปรับตัวอย่างไร (ท่านที่ 2, 3)</span><span>ประเด็นที่ 3 · ระบบสร้างเสริมสุขภาพเชิงรุก (ท่านที่ 4)</span></div>
+    </div>
+    <div class="dvs"><svg class="fl grow" viewBox="0 0 1000 420" role="img" aria-label="ตาชั่งสมดุลแห่งอนาคต Data และ AI อยู่บนจาน คนเป็นจุดหมุน เป้าหมายคือสุขภาวะของประชาชน"><g font-family="Sarabun" font-weight="800" text-anchor="middle"><text x="500" y="44" fill="#1D2D5F" font-size="32">⚖️ สมดุลแห่งอนาคต</text><rect x="140" y="80" width="720" height="18" rx="9" fill="#1D2D5F"/><path d="M170 98 L70 150 M170 98 L270 150" stroke="#1D2D5F" stroke-width="3.5" fill="none"/><path d="M830 98 L730 150 M830 98 L930 150" stroke="#1D2D5F" stroke-width="3.5" fill="none"/><g opacity="1"><rect x="10" y="150" width="320" height="160" rx="20" fill="#5b6b8f"/><text x="170" y="198" font-size="38">📊</text><text x="170" y="240" fill="#F4CD00" font-size="36">Data</text><text x="170" y="280" fill="#fff" font-size="25">ทำให้ “เห็น” ปัญหา</text></g><g opacity="1"><rect x="670" y="150" width="320" height="160" rx="20" fill="#8a6d00"/><text x="830" y="198" font-size="38">🤖</text><text x="830" y="240" fill="#fff" font-size="36">AI</text><text x="830" y="280" fill="#fff" font-size="25">ทำให้ “เข้าใจ” ทางเลือก</text></g><g opacity="1"><path d="M500 98 L395 300 L605 300 Z" fill="#C8102E"/><text x="500" y="214" font-size="44">👥</text><text x="500" y="270" fill="#F4CD00" font-size="36">คน</text><text x="500" y="338" fill="#C8102E" font-size="25">จุดหมุน: ตัดสินใจ · รับผิดชอบ · ลงมือ</text></g><rect x="200" y="356" width="600" height="56" rx="28" fill="#006838"/><text x="500" y="393" fill="#fff" font-size="25">❤️ เป้าหมาย: สุขภาวะที่ดีขึ้นของประชาชน</text></g></svg></div>
+  </div>
+</section>
+
 <section class="s" aria-label="หลักฐาน AI เปลี่ยนงานย่อย">
   <h2 data-k="ช่วงที่ 5 · Future">หลักฐาน: AI เปลี่ยน "งานย่อย" มากกว่าแทน "คน"</h2>
   <div class="c wb">
@@ -548,7 +576,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
 </section>
 
-<!-- J TASK MAP -->
 <section class="s" aria-label="แผนที่งานโครงการสร้างเสริมสุขภาพ">
   <h2 data-k="ช่วงที่ 5 · Future">แผนที่งานโครงการ: ส่วนไหนให้ AI ส่วนไหนเป็นของคน</h2>
   <div class="c">
@@ -568,7 +595,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
 </section>
 
-<!-- K SKILLS -->
 <section class="s" aria-label="สองทักษะที่ควรเริ่มฝึก">
   <h2 data-k="ช่วงที่ 5 · Future">2 ทักษะที่ควรเริ่มฝึกพรุ่งนี้: ตั้งคำถาม และตรวจคำตอบ</h2>
   <div class="c wb">
@@ -621,9 +647,114 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
 </section>
 
-<!-- P6 SHADOW AI -->
+<section class="s cover" aria-label="ประโยคปิด">
+  <div class="logo"><img src="pharmtu-emblem.png" alt="ตราคณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์" style="height:5.6cqw;width:auto;display:block"><span>คณะเภสัชศาสตร์<small>มหาวิทยาลัยธรรมศาสตร์ · Pharm TU</small></span></div>
+  <div class="ctitle">
+    <div class="kick">ประโยคเดียวที่อยากฝากไว้</div>
+    <h1 style="font-size:3.9cqw;line-height:1.35">AI ไม่ได้แก้ปัญหาขาดนักข้อมูล<br>แต่ทำให้คนหน้างาน<br>ตั้งคำถามและตรวจคำตอบได้เอง</h1>
+    <div class="chips3"><span>1 คำถาม</span><span>1 ตาราง</span><span>1 คนตรวจ</span></div>
+    <div class="rule"></div>
+    <p>พบกันต่อในหลักสูตร Data-Driven Health Promotion · 10.30 น.</p>
+  </div>
+  <img class="cbear" src="mascot.webp" alt="อ.หมี เภสัชกรหมีโบกมือ">
+</section>
+
+<section class="s dv" aria-label="สไลด์สำรอง">
+  <h2 data-k="สำรอง">สไลด์สำรอง: หยิบใช้เมื่อมีคำถามต่อยอด</h2>
+  <div class="c">
+    <div class="main" style="justify-content:center">
+      <div class="bk">
+        <div><b>ถ้าถามว่า “AI เชื่อถือได้แค่ไหน”</b>ทำไมต้องตรวจ: AI เก่งไม่เท่ากันทุกงาน · ตรวจ 3 ชั้นก่อนเชื่อ <i>→ หน้า 19–20</i></div>
+        <div><b>ถ้าถามว่า “องค์กรควรเริ่มอย่างไร”</b>คนทำงานใช้ AI ไปแล้ว แต่องค์กรยังไม่ได้สอนและยังไม่มีกติกา <i>→ หน้า 21</i></div>
+        <div><b>ถ้าถามเรื่อง PDPA และข้อมูลอ่อนไหว</b>ข้อมูลสุขภาพคือข้อมูลอ่อนไหว: ต้องมีกติกาง่าย ๆ <i>→ หน้า 22</i></div>
+        <div><b>ถ้าถามว่า “เริ่มพรุ่งนี้ทำอะไร”</b>ข้อเสนอ: 90 วันแรกของภาคีที่อยากใช้ AI กับข้อมูล <i>→ หน้า 23</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" aria-label="หลักฐาน jagged frontier">
+  <h2 data-k="สำรอง">ทำไมต้องตรวจ: AI เก่งไม่เท่ากันทุกงาน</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="qc"><b>🎤 คำถามต่อยอด</b>AI ตอบผิดได้อย่างมั่นใจ คนทำงานจะรู้ได้อย่างไรว่าคำตอบไหนเชื่อได้?</div>
+      <svg class="fl grow" viewBox="0 0 1000 430" role="img" aria-label="กราฟผลการทดลองที่ปรึกษา 758 คน งานในและนอกขอบความสามารถของ AI">
+        <g font-family="Sarabun" font-weight="800">
+          <text x="250" y="34" fill="#006838" font-size="22" text-anchor="middle">✅ งานที่ AI ถนัด</text>
+          <text x="750" y="34" fill="#C8102E" font-size="22" text-anchor="middle">⚠️ งานที่ AI ไม่ถนัด</text>
+          <line x1="500" y1="10" x2="500" y2="410" stroke="#E8E8E8" stroke-width="3"/>
+          <g text-anchor="middle">
+            <rect x="40" y="250" width="110" height="110" fill="#006838"/><text x="95" y="236" fill="#006838" font-size="30">+12.2%</text><text x="95" y="392" fill="#2C2C2C" font-size="16">งานเสร็จมากขึ้น</text>
+            <rect x="195" y="170" width="110" height="190" fill="#006838"/><text x="250" y="156" fill="#006838" font-size="30">25.1%</text><text x="250" y="392" fill="#2C2C2C" font-size="16">เร็วขึ้น</text>
+            <rect x="350" y="120" width="110" height="240" fill="#006838"/><text x="405" y="106" fill="#006838" font-size="30">&gt;30%</text><text x="405" y="392" fill="#2C2C2C" font-size="16">คุณภาพสูงขึ้น</text>
+            <rect x="580" y="110" width="140" height="250" fill="#1D2D5F"/><text x="650" y="96" fill="#1D2D5F" font-size="28">84.5%</text><text x="650" y="392" fill="#2C2C2C" font-size="16">ไม่ใช้ AI ตอบถูก</text>
+            <rect x="780" y="175" width="140" height="185" fill="#C8102E"/><text x="850" y="161" fill="#C8102E" font-size="28">60–71%</text><text x="850" y="392" fill="#2C2C2C" font-size="16">ใช้ AI ตอบถูก</text>
+            <text x="750" y="62" fill="#C8102E" font-size="19">ถูกน้อยลงราว 19 จุด</text>
+          </g>
+          <line x1="20" y1="360" x2="480" y2="360" stroke="#2C2C2C" stroke-width="2"/><line x1="560" y1="360" x2="960" y2="360" stroke="#2C2C2C" stroke-width="2"/>
+          <text x="500" y="424" fill="#777" font-size="14" font-weight="600" text-anchor="middle">Dell'Acqua และคณะ, Organization Science 2026 · ที่ปรึกษา BCG 758 คน</text>
+        </g>
+      </svg>
+      <div class="act"><b>ลงมือ</b>แยกให้ออกว่างานไหนอยู่ในขอบความถนัดของ AI แล้วตรวจงานนอกขอบทุกครั้ง</div>
+      <div class="src">Dell'Acqua et al. (2026) Navigating the jagged technological frontier. <i>Organization Science</i> · การทดลองภาคสนามกับที่ปรึกษา BCG 758 คน ไม่ใช่คนทำงานสาธารณสุข จึงใช้เป็นหลักคิด</div>
+    </div>
+    <div class="side"><div class="say">ยาดีใช้ผิดข้อบ่งใช้ ก็กลายเป็นยาที่ทำร้าย</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+</section>
+
+<section class="s" aria-label="ตรวจสามชั้นก่อนเชื่อ">
+  <h2 data-k="สำรอง">AI ตอบผิดได้อย่างมั่นใจ: ตรวจ 3 ชั้นก่อนเชื่อ</h2>
+  <div class="c wb">
+    <div class="main">
+      <div class="qc"><b>🎤 คำถามต่อยอด</b>AI ตอบผิดได้อย่างมั่นใจ คนทำงานจะรู้ได้อย่างไรว่าคำตอบไหนเชื่อได้?</div>
+      <svg class="fl grow" viewBox="0 0 1000 420" role="img" aria-label="หลักฐาน automation bias และผังตรวจสามชั้น ที่มา ตัวเลข บริบท">
+        <defs><marker id="mf" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0 0 L16 8 L0 16Z" fill="#1D2D5F"/></marker>
+        <marker id="mfr" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0 0 L16 8 L0 16Z" fill="#C8102E"/></marker></defs>
+        <g font-family="Sarabun" font-weight="800">
+          <rect x="1" y="1" width="298" height="418" rx="16" fill="#fff" stroke="#C8102E" stroke-width="2.5"/>
+          <text x="20" y="40" fill="#C8102E" font-size="21">⚠️ Automation bias</text>
+          <text x="20" y="66" fill="#2C2C2C" font-size="15" font-weight="600">แนวโน้มเชื่อระบบอัตโนมัติ</text>
+          <text x="20" y="88" fill="#2C2C2C" font-size="15" font-weight="600">มากเกินไป จนตรวจน้อยลง</text>
+          <rect x="20" y="104" width="258" height="1.5" fill="#e6c9ce"/>
+          <text x="20" y="134" fill="#1D2D5F" font-size="16">ทบทวนงานวิจัย 74 เรื่อง</text>
+          <text x="20" y="160" fill="#2C2C2C" font-size="15" font-weight="600">คนทำตามคำแนะนำที่ผิด</text>
+          <text x="20" y="182" fill="#2C2C2C" font-size="15" font-weight="600">ของระบบช่วยตัดสินใจได้จริง</text>
+          <text x="20" y="218" fill="#1D2D5F" font-size="16">เกิดง่ายขึ้นเมื่อ</text>
+          <rect x="20" y="230" width="112" height="30" rx="15" fill="#fde8eb"/><text x="76" y="251" fill="#C8102E" font-size="15" text-anchor="middle">งานหนัก</text>
+          <rect x="140" y="230" width="138" height="30" rx="15" fill="#fde8eb"/><text x="209" y="251" fill="#C8102E" font-size="15" text-anchor="middle">งานซับซ้อน</text>
+          <rect x="20" y="268" width="112" height="30" rx="15" fill="#fde8eb"/><text x="76" y="289" fill="#C8102E" font-size="15" text-anchor="middle">เวลาบีบ</text>
+          <rect x="140" y="268" width="138" height="30" rx="15" fill="#fde8eb"/><text x="209" y="289" fill="#C8102E" font-size="15" text-anchor="middle">เชื่อใจระบบมาก</text>
+          <rect x="16" y="318" width="266" height="86" rx="12" fill="#fff7d6"/>
+          <text x="149" y="350" fill="#2C2C2C" font-size="15" text-anchor="middle">ภาคีวันนี้ = งานหนัก + เวลาบีบ</text>
+          <text x="149" y="378" fill="#C8102E" font-size="15" text-anchor="middle">จึงเสี่ยงเชื่อ AI ง่ายเป็นพิเศษ</text>
+          <g text-anchor="middle">
+            <rect x="420" y="0" width="280" height="44" rx="22" fill="#1D2D5F"/><text x="560" y="29" fill="#fff" font-size="18">🤖 คำตอบจาก AI</text>
+            <path d="M560 46 V62" stroke="#1D2D5F" stroke-width="3.5" marker-end="url(#mf)"/>
+            <rect x="380" y="64" width="360" height="64" rx="14" fill="#fff" stroke="#F4CD00" stroke-width="3.5"/><text x="560" y="92" fill="#1D2D5F" font-size="19">① ที่มา</text><text x="560" y="116" fill="#2C2C2C" font-size="14" font-weight="600">ชี้ได้ไหมว่ามาจากแถวหรือหน้าไหนของไฟล์</text>
+            <path d="M560 130 V150" stroke="#1D2D5F" stroke-width="3.5" marker-end="url(#mf)"/><text x="580" y="145" fill="#006838" font-size="13" text-anchor="start">ใช่</text>
+            <rect x="380" y="152" width="360" height="64" rx="14" fill="#fff" stroke="#F4CD00" stroke-width="3.5"/><text x="560" y="180" fill="#1D2D5F" font-size="19">② ตัวเลข</text><text x="560" y="204" fill="#2C2C2C" font-size="14" font-weight="600">นับซ้ำด้วย Sheets หรือสุ่มเช็ก 3 แถว ตรงไหม</text>
+            <path d="M560 218 V238" stroke="#1D2D5F" stroke-width="3.5" marker-end="url(#mf)"/><text x="580" y="233" fill="#006838" font-size="13" text-anchor="start">ใช่</text>
+            <rect x="380" y="240" width="360" height="64" rx="14" fill="#fff" stroke="#F4CD00" stroke-width="3.5"/><text x="560" y="268" fill="#1D2D5F" font-size="19">③ บริบท</text><text x="560" y="292" fill="#2C2C2C" font-size="14" font-weight="600">คนที่รู้พื้นที่ดูแล้ว สมเหตุสมผลไหม</text>
+            <path d="M560 306 V326" stroke="#1D2D5F" stroke-width="3.5" marker-end="url(#mf)"/><text x="580" y="321" fill="#006838" font-size="13" text-anchor="start">ใช่</text>
+            <rect x="330" y="328" width="460" height="90" rx="14" fill="#006838"/><text x="560" y="358" fill="#F4CD00" font-size="19">✅ ใช้ได้ + ใบตรวจ 1 บรรทัด + ชื่อผู้ตรวจ</text><text x="560" y="386" fill="#fff" font-size="14" font-weight="600">"เช็กร้อยละตำบล ก. เทียบ Sheets ตรงกัน</text><text x="560" y="406" fill="#fff" font-size="14" font-weight="600">พื้นที่ยืนยันว่าสมเหตุสมผล · ผู้ตรวจ: สมศรี"</text>
+            <path d="M744 96 H800" stroke="#C8102E" stroke-width="3" marker-end="url(#mfr)"/><text x="772" y="88" fill="#C8102E" font-size="13">ไม่</text>
+            <rect x="804" y="70" width="196" height="54" rx="12" fill="#fde8eb"/><text x="902" y="93" fill="#C8102E" font-size="14">สั่งให้แนบที่มา</text><text x="902" y="113" fill="#C8102E" font-size="14">ถ้ายังไม่ได้ ไม่ใช้</text>
+            <path d="M744 184 H800" stroke="#C8102E" stroke-width="3" marker-end="url(#mfr)"/><text x="772" y="176" fill="#C8102E" font-size="13">ไม่</text>
+            <rect x="804" y="158" width="196" height="54" rx="12" fill="#fde8eb"/><text x="902" y="181" fill="#C8102E" font-size="14">ให้ AI นับด้วยโค้ด</text><text x="902" y="201" fill="#C8102E" font-size="14">แล้วเช็กใหม่</text>
+            <path d="M744 272 H800" stroke="#C8102E" stroke-width="3" marker-end="url(#mfr)"/><text x="772" y="264" fill="#C8102E" font-size="13">ไม่</text>
+            <rect x="804" y="246" width="196" height="54" rx="12" fill="#fde8eb"/><text x="902" y="269" fill="#C8102E" font-size="14">หาคำอธิบายเพิ่ม</text><text x="902" y="289" fill="#C8102E" font-size="14">ก่อนสรุป</text>
+          </g>
+        </g>
+      </svg>
+      <div class="act"><b>ลงมือ</b>ทุกงานที่ AI ช่วย ต้องผ่าน ที่มา · ตัวเลข · บริบท และมีชื่อคนตรวจกำกับ</div>
+      <div class="src">Goddard, Roudsari &amp; Wyatt (2012) Automation bias: a systematic review. <i>JAMIA</i> 19(1):121–7 · ผังตรวจ 3 ชั้นเป็นข้อเสนอของวิทยากร</div>
+    </div>
+    <div class="side"><div class="say">ยิ่ง AI เขียนลื่น ยิ่งต้องตรวจ</div><img class="bear" src="mascot.webp" alt=""></div>
+  </div>
+</section>
+
 <section class="s" aria-label="คนใช้แล้ว องค์กรตามไม่ทัน">
-  <h2 data-k="ช่วงที่ 5 · Future">คนทำงานใช้ AI ไปแล้ว แต่องค์กรยังไม่ได้สอนและยังไม่มีกติกา</h2>
+  <h2 data-k="สำรอง">คนทำงานใช้ AI ไปแล้ว แต่องค์กรยังไม่ได้สอนและยังไม่มีกติกา</h2>
   <div class="c wb">
     <div class="main">
       <div class="qc"><b>🎤 ช่วงแลกเปลี่ยน</b>องค์กรต้องปรับตัวอย่างไร เมื่อคนทำงานใช้ AI กันเองไปแล้ว?</div>
@@ -645,9 +776,8 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
 </section>
 
-<!-- P7 RISK -->
 <section class="s" aria-label="ความเสี่ยงที่ต้องคุม">
-  <h2 data-k="ช่วงที่ 5 · Future">ข้อมูลสุขภาพคือข้อมูลอ่อนไหว: ต้องมีกติกาง่าย ๆ</h2>
+  <h2 data-k="สำรอง">ข้อมูลสุขภาพคือข้อมูลอ่อนไหว: ต้องมีกติกาง่าย ๆ</h2>
   <div class="c wb">
     <div class="main">
       <div class="qc"><b>🎤 ช่วงแลกเปลี่ยน (ต่อ)</b>อะไรที่ต้องมีก่อนให้คนทำงานใช้ AI กับข้อมูลสุขภาพ?</div>
@@ -664,9 +794,8 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
   </div>
 </section>
 
-<!-- N ROADMAP -->
 <section class="s" aria-label="ข้อเสนอ 90 วันแรก">
-  <h2 data-k="ช่วงที่ 5 · Future">ข้อเสนอ: 90 วันแรกของภาคีที่อยากใช้ AI กับข้อมูล</h2>
+  <h2 data-k="สำรอง">ข้อเสนอ: 90 วันแรกของภาคีที่อยากใช้ AI กับข้อมูล</h2>
   <div class="c wb">
     <div class="main">
       <div class="qc"><b>🎤 ช่วงแลกเปลี่ยน</b>องค์กรและเครือข่ายต้องปรับตัวอย่างไร ให้ใช้ Data และ AI ได้ต่อเนื่อง ไม่ใช่โครงการระยะสั้น?</div>
@@ -699,19 +828,6 @@ mark.t{background:#ffd8dc;color:#a0001c;font-weight:700;border-radius:.3cqw;padd
     </div>
     <div class="side"><div class="say">อบรมวันเดียวไม่พอ ต้องมีกติกาและพี่เลี้ยงต่อ</div><img class="bear" src="mascot.webp" alt=""></div>
   </div>
-</section>
-
-<!-- P10 CLOSE -->
-<section class="s cover" aria-label="ประโยคปิด">
-  <div class="logo"><img src="pharmtu-emblem.png" alt="ตราคณะเภสัชศาสตร์ มหาวิทยาลัยธรรมศาสตร์" style="height:5.6cqw;width:auto;display:block"><span>คณะเภสัชศาสตร์<small>มหาวิทยาลัยธรรมศาสตร์ · Pharm TU</small></span></div>
-  <div class="ctitle">
-    <div class="kick">ประโยคเดียวที่อยากฝากไว้</div>
-    <h1 style="font-size:3.9cqw;line-height:1.35">AI ไม่ได้แก้ปัญหาขาดนักข้อมูล<br>แต่ทำให้คนหน้างาน<br>ตั้งคำถามและตรวจคำตอบได้เอง</h1>
-    <div class="chips3"><span>1 คำถาม</span><span>1 ตาราง</span><span>1 คนตรวจ</span></div>
-    <div class="rule"></div>
-    <p>พบกันต่อในหลักสูตร Data-Driven Health Promotion · 10.30 น.</p>
-  </div>
-  <img class="cbear" src="mascot.webp" alt="อ.หมี เภสัชกรหมีโบกมือ">
 </section>
 </main>
 
